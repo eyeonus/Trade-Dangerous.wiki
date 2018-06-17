@@ -13,7 +13,7 @@ The TRO is a heavy hitter that can calculate complex routes with multiple-
 stops while taking into account the profits you make along the route.
 
 The price data in TradeDangerous is either manually entered or
-crowd sourced (e.g. http://www.davek.com.au/td).
+crowd sourced (e.g. http://elite.ripz.org/).
 
 = What can it do for me? =
 
@@ -21,9 +21,9 @@ You're at Mokosh/Bethe Station with 5000cr, room for 8 cargo units and a
 ship that can go 8.56ly per jump fully loaded. At a command prompt we
 enter the following command:
 
-{{{
+```
     trade.py run --from Mokosh/Bethe --credits 5000 --capacity 8 --ly-per 8.56
-}}}
+```
 or in abbreviated form:
 {{{
     trade.py run --fr Mok/Beth --cr 5000 --cap 8 --ly 8.56
