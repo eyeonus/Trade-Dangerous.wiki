@@ -10,9 +10,9 @@
 
 ## Install Python ##
 
-At the time of writing, the current version of Python is 3.6.5. 
-You can obtain the Python installer here: https://www.python.org/downloads/
-Trade Dangerous *should* also work with versions of Python higher than 3.6.5, but the **absolute minimum** version is 3.4.2. Trade dangerous will not work with any version earlier than this.
+At the time of writing, the current version of Python is 3.6.5.  
+You can obtain the Python installer here: https://www.python.org/downloads/  
+Trade Dangerous *should* also work with versions of Python higher than 3.6.5, but the **absolute minimum** version is 3.4.2. Trade dangerous will not work with any version earlier than this.  
 The 64-bit version is recommended, don't be confused by the filename, the amd64 release is for all 64-bit processors.
 
 You can install this a number of ways, but we recommend the following if possible
@@ -22,7 +22,7 @@ You can install this a number of ways, but we recommend the following if possibl
 
 ![Python installer screen 1](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/pyins1.png)
 
-All boxes will likely be ticked on the next screen. In particular ensure pip is ticked. This is not currently a requirement for TD, but may well save you from a headache later if you use other python apps, or something changes with TD.
+All boxes will likely be ticked on the next screen.In particular ensure pip is ticked. This is not currently a requirement for TD, but may well save you from a headache later if you use other python apps, or something changes with TD.
 
 ![Python installer screen 2](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/pyins2.png)
 
@@ -30,7 +30,7 @@ Finally, before pressing "Install" ensure that "Install for all users" is ticked
 
 ![Python installer screen 3](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/pyins3.png)
 
-### Checking that it installed correctly###
+### Checking that it installed correctly ###
 
 Once the installation is complete, open a Command Prompt window (If you've never done this before, press the Windows key and type 'cmd'), at the prompt, type `python --version` and verify that it reports a version number matching that which you just installed (e.g. 3.6.5 or higher).
 
