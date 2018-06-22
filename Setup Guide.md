@@ -8,27 +8,34 @@
 
 # Windows Users #
 
-## Install Python 3.4.2 ##
+## Install Python ##
 
+At the time of writing, the current version of Python is 3.6.5. 
 You can obtain the Python installer here: https://www.python.org/downloads/
-TD should also work with versions of Python higher than 3.4.2, but it will *not* work with earlier versions.
+Trade Dangerous *should* also work with versions of Python higher than 3.6.5, but the **absolute minimum** version is 3.4.2. Trade dangerous will not work with any version earlier than this.
+The 64-bit version is recommended, don't be confused by the filename, the amd64 release is for all 64-bit processors.
 
-- The 64-bit version is recommended,
-- Select the option to "Install for All Users" if possible,
+You can install this a number of ways, but we recommend the following if possible
+- Run the installer as adminstrator
+- Use Customize installation
+- Tick both boxes
 
-![pyins1.jpg](https://bitbucket.org/repo/9A9dGk/images/2830621993-pyins1.jpg)
+![Python installer screen 1](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/pyins1.png)
 
-- Use the default install path (C:\Python##\) for minimal headaches,
-- At the "Customize Python" screen, click the "Python" entry in the tree view and select "Entire Feature"; this will add Python to the "path", a system-wide way of finding programs which primarily affects command-line tools like TradeDangerous.
+All boxes will likely be ticked on the next screen. In particular ensure pip is ticked. This is not currently a requirement for TD, but may well save you from a headache later if you use other python apps, or something changes with TD.
 
-![pyins2.jpg](https://bitbucket.org/repo/9A9dGk/images/2012709541-pyins2.jpg)
+![Python installer screen 2](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/pyins2.png)
 
-### Checking that it installed ###
+Finally, before pressing "Install" ensure that "Install for all users" is ticked. This will change the install location to a sensible location as in the image shown.
 
-Open a Command Prompt window (If you've never done this before, either press the Windows key and type 'cmd'), at the prompt, type `python --version` and verify that it reports a version number matching what you just installed (i.e. 3.4.2 or higher).
+![Python installer screen 3](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/pyins3.png)
 
-![pyins4.jpg](https://bitbucket.org/repo/9A9dGk/images/2936053392-pyins4.jpg)
-(Screenshot taken with Windows 10 TP, so it may look a little different)
+### Checking that it installed correctly###
+
+Once the installation is complete, open a Command Prompt window (If you've never done this before, press the Windows key and type 'cmd'), at the prompt, type `python --version` and verify that it reports a version number matching that which you just installed (e.g. 3.6.5 or higher).
+
+![Screenshot showing python version](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/pycmd.png)
+(Screenshot taken using Windows 10, so it may look a little different)
 
 ## Get TradeDangerous ##
 
