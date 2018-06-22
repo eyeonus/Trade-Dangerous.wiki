@@ -227,7 +227,7 @@ If you have a URL for price data, you can use the URL:
 ```
 $ trade.py import http://kfs.org/td/prices
 ```
-*Note: The prices at this url are very old and the prices are out of date, don't actually use them!*
+_Note: The prices at this url are very old and the prices are out of date, don't actually use them!_
 
 Lastly, if you are using a supported crowd-sourced/public prices site, you can import data using a plugin -- see the plugins directory or obtain a plugin from a third party:
 
