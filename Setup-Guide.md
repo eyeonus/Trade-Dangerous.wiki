@@ -93,9 +93,10 @@ If you run into problems:
 Proceed to the "Getting Started" section below.
 
 <a name="macusers" />
-# Mac Users #
 
-### OSX and Python 3.4.2 ###
+# Mac Users
+
+### OSX and Python 3.4.2
 
 As of 10.9, OS X ships with Python 2.7.6. DO NOT "upgrade" your system to 3.4.2. I used "homebrew" to install Python 3.4.2, `brew install python3`, this installed python 3.4 into /usr/local/bin as `python3` which unfortunately means having to prefix all the TradeDangerous commands with `python3 trade.py ...`.
 
@@ -141,13 +142,13 @@ $ gotd
 $ trade.py help
 ```
 
-## Installing TradeDangerous ##
+## Installing TradeDangerous
 
 There is no installer, it's all command line. You can download and unzip the repository here: https://bitbucket.org/kfsone/tradedangerous/downloads, click the "Download Repository" link.
 
 Or you can use a git client to fetch the latest code. To avoid your experience of Elite Dangerous being "I plied the galaxy and learned to use the git command line", I recommend [Atlassian Sourcetree](http://www.sourcetreeapp.com/) as an awesome front-end for GIT. The repository is here: https://bitbucket.org/kfsone/tradedangerous/ or http://kfs.org/td/source for short.
 
-## Checking it works ##
+## Checking it works
 
 Open a shell and cd to the directory that contains the "trade.py" file from the source. Once you've found it, verify that it works by typing:
 
@@ -162,7 +163,8 @@ It should respond with basic usage instructions.
 Proceed to the "Getting Started" section below
 
 <a name="linuxusers" />
-# Linux Users #
+
+# Linux Users
 
 No. You figure it out yourself. https://github.com/eyeonus/Trade-Dangerous  
 As a note though, do be careful. Many distributions (still!) come by default with python 2 installed.
@@ -170,7 +172,8 @@ If you confuse your system into trying to use a new python install, many things 
 If you are at all unsure, install your own copy of Python as an unprivileged user.
 
 <a name="gettingstarted" />
-# Getting Started #
+
+# Getting Started
 
 You can explore what TD can do just by invoking the command using the help system.
 
@@ -190,7 +193,7 @@ You can obtain price data by:
 2. Obtaining a ".prices" file from a friend,
 3. Downloading a crowd-sourced ".prices" file
 
-### Entering your own price data ###
+### Entering your own price data
 
 To use the built-in (and frankly, a bit crap) UI:
 ```
@@ -213,7 +216,7 @@ There are also several options that will let you use a text editor instead. See
 $ trade.py update --help
 ```
 
-### Using someone else's price data ###
+### Using someone else's price data
 
 There are a number of crowd and small-group sources maintaining their own ".prices" file.
 
