@@ -4,8 +4,8 @@
 ### Contents ###
 * [Windows Users](#windowsusers)
 * [Mac Users](#macusers)
-* [Linux Users] (#linuxusers)
-* [Getting Started] (#gettingstarted)
+* [Linux Users](#linuxusers)
+* [Getting Started](#gettingstarted)
 ---
 
 <a name="windowsusers" />
