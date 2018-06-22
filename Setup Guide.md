@@ -1,19 +1,23 @@
 [[Home]] | [[Setup Guide]] | [[User Guide]] | [[CookBook]] | [[Technical Documentation]] |  [[Price Data]] 
 
-***
+---
+### Contents ###
+* [Windows Users](#windowsusers)
+* [Mac Users](#macusers)
+* [Linux Users] (#linuxusers)
+* [Getting Started] (#gettingstarted)
+---
 
-[TOC]
-
-***
-
+<a name="windowsusers" />
 # Windows Users #
 
 ## Install Python ##
 
 At the time of writing, the current version of Python is 3.6.5.  
-You can obtain the Python installer here: https://www.python.org/downloads/  
 Trade Dangerous *should* also work with versions of Python higher than 3.6.5, but the **absolute minimum** version is 3.4.2. Trade dangerous will not work with any version earlier than this.  
+
 The 64-bit version is recommended, don't be confused by the filename, the amd64 release is for all 64-bit processors.
+You can obtain the Python installer here: https://www.python.org/downloads/  
 
 You can install this a number of ways, but we recommend the following if possible
 - Run the installer as adminstrator
@@ -43,21 +47,21 @@ Once the installation is complete, open a Command Prompt window (If you've never
 
 There is no installer or auto-updated for TD because there's no ".exe" file; instead it's all Python code. If you've installed Python correctly, your system will recognize this and you'll be able to use TD without special incantations.
 
-You can download the latest snapshot from here: https://bitbucket.org/kfsone/tradedangerous/downloads, click the "Download Repository" link.
+You can download the latest snapshot from here: https://github.com/eyeonus/Trade-Dangerous  Click the "Clone or download" link and then "Download zip"
 
-This will download a .zip file, extract the contents to somewhere on your system. I recommend C:\trade\. When you're done, if you browse to the folder, you should see a file called "trade.py" in it.
+This will (no surprise!) download a .zip file, extract the contents to somewhere on your system. For example C:\trade\. When you're done, if you browse to the folder, you should see a file called "trade.py" in it.
 
-*The downside to this approach is that you will have to periodically refresh your copy of TD by hand*
+The downside to this approach is that you will have to periodically refresh your copy of TD by hand. The upside is that it requires no additional knowledge or software.
 
 ### Option 2: Use GIT to pull the repository ###
 
 **Don't know git? Don't want to? But would like regular updates?** Check out [Atlassian Sourcetree](http://www.sourcetreeapp.com/). It's free and it makes it a breeze to use Git for basic stuff.
 
-Git users wanting to pull TD from source can clone the repository: https://bitbucket.org/kfsone/tradedangerous/ or http://kfs.org/td/source for short.
+Git users wanting to pull TD from source can clone the repository: https://github.com/eyeonus/Trade-Dangerous
 
 ## Check that it works ##
 
-Open a Command Prompt window (Windows XP: Start -> Run -> "cmd", Windows 7 and above: Start -> Cmd). You should see a prompt like:
+Open a Command Prompt window as above. For these notes we'll assume you unpacked TD to c:\trade, otherwise substitude the correct folder name.
 
 ```
 C:\Users\UserName>
@@ -82,12 +86,12 @@ Usage: trade.py <command>
 
 If you run into problems:
 
-. Check your directory,
-. Check your python installation
+- Check your directory,
+- Check your python installation
 
 Proceed to the "Getting Started" section below.
 
-
+<a name="macusers" />
 # Mac Users #
 
 ### OSX and Python 3.4.2 ###
@@ -156,11 +160,15 @@ It should respond with basic usage instructions.
 
 Proceed to the "Getting Started" section below
 
-
+<a name="linuxusers" />
 # Linux Users #
 
-No. You figure it out yourself. http://kfs.org/td/source/
+No. You figure it out yourself. https://github.com/eyeonus/Trade-Dangerous  
+As a note though, do be careful. Many distributions (still!) come by default with python 2 installed.
+If you confuse your system into trying to use a new python install, many things can and will break, for example, on Redhat or Centos your package manager (yum) will die.  
+If you are at all unsure, install your own copy of Python as an unprivileged user.
 
+<a name="gettingstarted" />
 # Getting Started #
 
 You can explore what TD can do just by invoking the command using the help system.
@@ -206,7 +214,7 @@ $ trade.py update --help
 
 ### Using someone else's price data ###
 
-There are a number of crowd and small-group sources maintaining their own ".prices" file, one example is Maddavo's site: http://www.davek.com.au/td/.
+There are a number of crowd and small-group sources maintaining their own ".prices" file.
 
 The "import" sub-command takes a file name or a URL. If you have downloaded .prices from someone and saved them as "shiny-new-data.prices" in your trade directory, or if you have a saved ".prices" fragment from an editor session, or if you have written "shiny-new-data.prices" yourself in notepad by hand, you can import with:
 
@@ -223,17 +231,23 @@ $ trade.py import http://kfs.org/td/prices
 Lastly, if you are using a supported crowd-sourced/public .prices site, you can import data using a plugin -- see the plugins directory or obtain a plugin from the crowd-source:
 
 ```
-$ trade.py import --plug=maddavo
+$ trade.py import --plug=eddblink 
 ```
 
 When importing data from a 3rd party, you may get "Unknown Station" or "Unknown Item" errors, you can ignore these with the "-i" option. The errors will still be reported but processing will continue. Use "-q" to silence them entirely.
 
-The maddavo plugin options to merge his System and Station data into your local database, but this pulls rather a lot of data down:
-
+The eddblink plugin has options to pull all available data into your local database. When running this plugin for the first time, you must use (one time only).  
 ```
-$ trade.py import --plug=maddavo --opt=systems --opt=stations
+$ trade.py import --plug=eddblink -opt=clean
 ```
+This completes the initial setup for the plugin and downloads what could be a rather large amount of data, inserting it into the TD database.  
+This command can also be used to completely regenerate and download all the data from scratch if you run into any issues such as a corrupted database.
 
-This is a *merge* so any local systems/stations you have added will not be lost; if you have filled in a value that is still blank/unknown in maddavo's data, your value will be kept. However, if there is a conflict, for example if maddavo's says "Abraham Lincoln" is 150 ls-from-star and your db says it is 120, your local value will be overwritten.
+For subsequent imports use
+```
+$ trade.py import --plug=eddblink -opt=all
+```
+This will only download files if they are newer than your current versions. 
+This is a *merge* so any local systems/stations you have added will not be lost; if you have filled in a value that is still blank/unknown in the eddb data, your value will be kept. However, if there is a conflict, for example if eddb says "Abraham Lincoln" is 150 ls-from-star and your db says it is 120, your local value will be overwritten.
 
 [[Home]] | [[Setup Guide]] | [[User Guide]] | [[CookBook]] | [[Technical Documentation]] |  [[Price Data]] 
