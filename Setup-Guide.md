@@ -1,7 +1,7 @@
 [[Home]] | [[Setup Guide]] | [[User Guide]] | [[CookBook]] | [[Technical Documentation]] |  [[Price Data]] 
 
 ---
-### Contents ###
+### Contents
 * [Windows Users](#windowsusers)
 * [Mac Users](#macusers)
 * [Linux Users](#linuxusers)
@@ -9,9 +9,9 @@
 ---
 
 <a name="windowsusers" />
-# Windows Users #
+# Windows Users
 
-## Install Python ##
+## Install Python
 
 At the time of writing, the current version of Python is 3.6.5.  
 Trade Dangerous *should* also work with versions of Python higher than 3.6.5, but the **absolute minimum** version is 3.4.2. Trade dangerous will not work with any version earlier than this.  
@@ -34,16 +34,16 @@ Finally, before pressing "Install" ensure that "Install for all users" is ticked
 
 ![Python installer screen 3](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/pyins3.png)
 
-### Checking that it installed correctly ###
+### Checking that it installed correctly
 
 Once the installation is complete, open a Command Prompt window (If you've never done this before, press the Windows key and type 'cmd'), at the prompt, type `python --version` and verify that it reports a version number matching that which you just installed (e.g. 3.6.5 or higher).
 
 ![Screenshot showing python version](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/pycmd.png)
 (Screenshot taken using Windows 10, so it may look a little different)
 
-## Get TradeDangerous ##
+## Get TradeDangerous
 
-### Option 1: Download a snapshot ###
+### Option 1: Download a snapshot
 
 There is no installer or auto-updated for TD because there's no ".exe" file; instead it's all Python code. If you've installed Python correctly, your system will recognize this and you'll be able to use TD without special incantations.
 
@@ -53,13 +53,13 @@ This will (no surprise!) download a .zip file, extract the contents to somewhere
 
 The downside to this approach is that you will have to periodically refresh your copy of TD by hand. The upside is that it requires no additional knowledge or software.
 
-### Option 2: Use GIT to pull the repository ###
+### Option 2: Use GIT to pull the repository
 
 **Don't know git? Don't want to? But would like regular updates?** Check out [Atlassian Sourcetree](http://www.sourcetreeapp.com/). It's free and it makes it a breeze to use Git for basic stuff.
 
 Git users wanting to pull TD from source can clone the repository: https://github.com/eyeonus/Trade-Dangerous
 
-## Check that it works ##
+## Check that it works
 
 Open a Command Prompt window as above. For these notes we'll assume you unpacked TD to c:\trade, otherwise substitude the correct folder name.
 
