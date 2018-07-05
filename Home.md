@@ -136,4 +136,4 @@ So you installed TD and you got crazy and you asked it to calculate 150 hops for
 # TradeDangerous: Setup
 At the moment, the primary interface to TradeDangerous' goodness is through a command line tool, "trade.py". I've built TD in a modular, open source way so that other programmers can use it to power their own tools; hopefully tools with web or graphical interfaces.
 
-For instructions on how to get setup see the [guide](https://github.com/eyeonus/Trade-Dangerous/wiki/Setup-Guide "Setup Guide").
+For instructions on how to get setup see the [setup guide](https://github.com/eyeonus/Trade-Dangerous/wiki/Setup-Guide "Setup Guide").
