@@ -87,8 +87,8 @@ to enable other people to incorporate into their own systems. I'm good
 at writing the number-crunching parts of systems but I'm just lousy
 at creating people-friendly user interfaces.
 
-You might also like to try the [TDHelper](https://github.com/MarkAusten/TDHelper "TDHelper")
-a gui tool for Trade Dangerous currently maintained by Mark Austen.
+You might also like to try the [TDHelper](https://github.com/MarkAusten/TDHelper "TDHelper")  
+This is a gui frontend to Trade Dangerous currently maintained by Mark Austen.
 
 There is also "scripts" folder, which provides a set of
 short-cuts for a lot of the really common stuff and a way to avoid

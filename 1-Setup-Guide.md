@@ -1,5 +1,3 @@
-[[Home]] | [[Setup Guide]] | [[User Guide]] | [[CookBook]] | [[Technical Documentation]] |  [[Price Data]] 
-
 ---
 ### Contents
 * [Windows Users](#windowsusers)
