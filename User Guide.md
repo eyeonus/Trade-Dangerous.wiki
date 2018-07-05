@@ -1,13 +1,6 @@
-[[Home]] | [[Setup Guide]] | [[User Guide]] | [[CookBook]] | [[Technical Documentation]] |  [[Price Data]] 
+# Getting Started!
 
-Table of Contents:
-
-[TOC]
-
-
-# Getting Started! #
-
-## The Basics ##
+## The Basics
 
 The core of the TD system is "trade.py", which you invoke from the command line:
 
@@ -18,7 +11,7 @@ C:\Trade\> trade.py
 
 Mac/Linux/Bash:
 ```
-$ trade.py
+$ ./trade.py
 ```
 
 TradeDangerous is command-line based which means that after the "trade.py"
@@ -31,7 +24,7 @@ a trade run.
 
 After the sub-command you'll provide parameters for the request you're making.
 
-## Command Line Parameters 101 ##
+## Command Line Parameters 101
 
 There are some parameters that are required for a command to work, for instance
 the "local" command needs a System name to base its query on:
@@ -66,7 +59,7 @@ $ trade.py local -v --ly 12 Mokosh/BetheStation
 *Expert note: you can stack short-form arguments, "-A -B -C -C -D" can
 be written as "-ABCCD".*
 
-## Nobody can hear your spaces... ##
+## Nobody can hear your spaces...
 
 If you run into problems with names/words with spaces in them, you can
 either leave the space out (*BetheStation*) or use quotes:
@@ -77,7 +70,7 @@ $ trade.py local -v --ly=12 "mokosh/bethe station"
 $ trade.py local -v --ly=12 'mokosh/bethe station'
 ```
 
-## There is help... ##
+## There is help...
 
 trade.py has a lot of help, if you have a problem with a command, try
 
@@ -87,14 +80,17 @@ e.g.
 $ trade.py local --help
 ```
 
-## Do I really have to type all this crap? ##
+## Do I really have to type all this crap?
 
 TradeDangerous is written in Python and made Open Source and modular
 to enable other people to incorporate into their own systems. I'm good
 at writing the number-crunching parts of systems but I'm just lousy
 at creating people-friendly user interfaces.
 
-That said: there is a "scripts" folder, which provides a set of
+You might also like to try the [TDHelper](https://github.com/MarkAusten/TDHelper "TDHelper")
+a gui tool for Trade Dangerous currently maintained by Mark Austen.
+
+There is also "scripts" folder, which provides a set of
 short-cuts for a lot of the really common stuff and a way to avoid
 having to keep repeating things like your ship's carrying capacity,
 max light years, etc.
@@ -102,16 +98,16 @@ max light years, etc.
 I would recommend getting used to trade.py without that first.
 
 
-# Conventions used in TradeDangerous #
+# Conventions used in TradeDangerous
 
-## Terms ##
+## Terms
 
 We use the term "hop" to mean picking up cargo from station A, travelling
 to station B and selling your cargo there.
 
 A "jump" is entering hyperspace to travel between two different systems.
 
-## Conventions ##
+## Conventions
 
 TD generally indicates a SYSTEM NAME by displaying it in upper case while
 station names are displayed as a proper noun ("McDivitt Station").
@@ -119,7 +115,7 @@ station names are displayed as a proper noun ("McDivitt Station").
 The convention of SYSTEM/Station is used to qualify a station in a specific
 system.
 
-## You don't have to type all of it ... ##
+## You don't have to type all of it ...
 
 TD tries to save you typing by looking things up for you, the only limit
 is how uniquely the thing you type identifies what you're trying to
@@ -139,7 +135,7 @@ $ trade.py local phoenix
 ./trade.py: System/Station lookup: "phoenix" could match BW PHOENIX or CHI ERIDANI/The Ascending Phoenix
 ```
 
-## Disambiguation ##
+## Disambiguation
 
 If a system name is conflicting with a station name, you can prefix it
 with an '@' sign
@@ -148,7 +144,7 @@ with an '@' sign
 $ trade.py local @phoenix
 ```
 
-will lookup a system maching "phoneix" (at time of writing, that's BW PHOENIX)
+will lookup a system maching "phoenix" (at time of writing, that's BW PHOENIX)
 
 You can indicate a station by prefixing it with a "/"
 
@@ -170,12 +166,12 @@ $ trade.py local @chi/phoen
 This looks up all the systems that match "chi" and then searches their stations
 for matches with "phoen".
 
-# Let there be data #
+# Let there be data
 
 In order to do *anything* with TradeDangerous, you're going to need some price
 data.
 
-## Enter it yourself ###
+## Enter it yourself
 
 You can manually enter or refresh data for stations as you visit them by using
 the "update" sub-command.
@@ -196,37 +192,32 @@ When you are done editing, a copy of your changes is written to a file called
 "updated.prices" and then the data is loaded into the main TradeDangerous
 database (or "cache").
 
-## Download someone else's ##
+## Download someone else's
 
 The other way to get data is to import it from someone else. TD has an
 "import" command for this purpose. You can specify a local ".prices" file
 (you can read about prices file in the [[Price Data]] wiki page), or
 you can specify a web url to download.
 
-Another option is to use one of the supported plugins. The plugin system
-is new in TradeDangerous and currently the only supported plugin is to
-fetch data from "maddavo"s site (http://www.davek.com.au/td/).
+Another option is to use a plugin. Currently the only supported plugin is EDDBlink  
+The plugin gets its data from [Tromador's server](http://elite.ripz.org/ "Tromador's Trading Dangerously"),
+but if for any reason that site goes down it will automatically fallback to downloading directly from EDDB.io's API.
 
 ```
-$ trade.py import --plug=maddavo
+$ trade.py import --plug=eddblink --opt=clean
 ```
 
-See
-
-```
-$ trade.py import --plug=maddavo --opt=help
-```
-
-for options supported by this plugin. For example, you can merge System and Station data from his site into your local database by adding `--opt=systems` and/or `--opt=stations`.
+See [EDDBlink Plugin](https://github.com/eyeonus/Trade-Dangerous/wiki/EDDBlink-plugin "EDDBlink Plugin") for options supported by this plugin.  
+For example, you can update System or Station data into your local database by adding `--opt=systems` and/or `--opt=stations`.
 
 If you want to use a different 3rd party .prices source, you may be able to
 obtain a plugin module from them.
 
 Once you have some data, you're about ready to start *using* TD.
 
-# Using TradeDangerous #
+# Using TradeDangerous
 
-## "run" sub-command: planning a trade run ##
+## "run" sub-command: planning a trade run
 
 Let's assume you're at Bethe Station in Mokosh System and your
 hold will carry 16 units of cargo, your ship can jump 8.56ly at
@@ -301,7 +292,7 @@ Final CR:     36,755
   Finish at BD+23 3151/Houssay Port gaining 16,755cr => est 36,755cr total
 ```
 
-## How did TD decide on this route? ##
+## How did TD decide on this route?
 
 **An important note** Everything TradeDangerous does is *data driven*.
 It's showing us an in-station trade here because when TD crunched all
@@ -397,9 +388,9 @@ MOKOSH/Bethe Station -> GD 219/Mckee Ring:
 
 In just 5 hops, we've more than doubled our money.
 
-## Some key options of "run" ##
+## Some key options of "run"
 
-### --from and --to ###
+### --from and --to
 
 These let you specify the start and end station or system.
 
@@ -413,7 +404,7 @@ and find out the most profitable newbie route in the game. It may
 take a really long time, though.
 
 
-### --hops and --jumps ###
+### --hops and --jumps
 
 "--hops" controls how many legs there are, where you stop at a
 station and sell your current cargo and pick up a new one.
@@ -427,7 +418,7 @@ allow between station stops. So if you say "--hops 2 --jumps 3"
 you may have to jump 6 times in total to complete a route.
 
 
-### --avoid and --via ###
+### --avoid and --via
 
 These both accept stations or systems, individually or comma separated.
 In addition, "--avoid" also accepts the names of items.
@@ -446,7 +437,7 @@ When a system is specified: "--avoid" will guarantee you do not
 pass through or stop a station in that system; "--via" will do
 the opposite.
 
-### --start-jumps (aka -s) ###
+### --start-jumps (aka -s)
 
 Sometimes you wind up at a station that has crap to sell and the
 only places that buy it sell more crap that you can only sell
@@ -470,7 +461,7 @@ without "-s".
 whether it should tell you what to take with you to the first
 station, because that's basically like adding another --hop.
 
-### "--max-days" (aka --max) ###
+### "--max-days" (aka --max)
 
 You can restrict TD to using recent data by setting an
 upper age limit (in days), e.g.
@@ -479,6 +470,3 @@ upper age limit (in days), e.g.
 $ trade.py run --max-days=7  # data must be <= 7 days old
 $ trade.py run --max 0.5 # data must be <= 1/2 day (12 hours) old
 ```
-
-
-[[Home]] | [[Setup Guide]] | [[User Guide]] | [[CookBook]] | [[Technical Documentation]] |  [[Price Data]] 
