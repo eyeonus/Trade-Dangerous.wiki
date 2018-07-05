@@ -1,4 +1,4 @@
-![Trade Dangerous Crest](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/TradeDangerousCrest.png "Trade Dangerous Crest")# What is Trade Dangerous?
+<img align="right" src="https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/TradeDangerousCrest.png" alt="Trade Dangerous Crest"> # What is Trade Dangerous?
 
 TradeDangerous is set of powerful trading tools for Elite Dangerous, organized around one of the most powerful trade run optimizers (TRO) available.
 
