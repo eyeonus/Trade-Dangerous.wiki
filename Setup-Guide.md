@@ -109,9 +109,10 @@ You will be asked to enter your admin password once the installation has started
 
 ## Installing TradeDangerous
 
-There is no installer, it's all command line. You can download and unzip the repository here: https://bitbucket.org/kfsone/tradedangerous/downloads, click the "Download Repository" link.
+You can download the latest snapshot from here: https://github.com/eyeonus/Trade-Dangerous  Click the "Clone or download" link and then "Download zip".  
+This will (no surprise!) download a .zip file, which you can then extract to somewhere on your system.
 
-Or you can use a git client to fetch the latest code. To avoid your experience of Elite Dangerous being "I plied the galaxy and learned to use the git command line", I recommend [Atlassian Sourcetree](http://www.sourcetreeapp.com/) as an awesome front-end for GIT. The repository is here: https://bitbucket.org/kfsone/tradedangerous/ or http://kfs.org/td/source for short.
+Alternatively you can use a git client to fetch the latest code. To avoid your experience of Elite Dangerous being "I plied the galaxy and learned to use the git command line", I recommend [Atlassian Sourcetree](http://www.sourcetreeapp.com/) as an awesome front-end for GIT. The repository is here: https://github.com/eyeonus/Trade-Dangerous.
 
 ### Check that it works
 
