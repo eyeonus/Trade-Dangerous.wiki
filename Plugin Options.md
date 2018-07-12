@@ -1,7 +1,15 @@
-# EDDBlink
-A plugin for TradeDangerous to update market data using EDDB's api files & collected data from a EDDN listener.
+---
+### Currently the only supported plugin is EDDBlink. Others are included 'as is'. 
+If anything bad happens as a result of using them, your data gets ruined, or your dog gets pregnant,
+please don't ask us for help. If anyone wants to assume responsibility for any given plugin, we
+will be glad to consider it supported.
+---
 
-The plugin gets its data from [Tromador's server](http://elite.ripz.org/ "Tromador's Trading Dangerously"), but if for any reason that site goes down it will automatically fallback to downloading directly from EDDB.io's API.
+# EDDBlink
+EDDBlink updates market data using mirrored copies of EDDB's api files & collected data from an
+EDDN listener, currently running on [Tromador's server](http://elite.ripz.org/ "Tromador's Trading Dangerously").
+
+If for any reason the EDDBlink server goes down it will automatically fallback to downloading directly from EDDB.io's API.
 
 ### Basic usage:
 

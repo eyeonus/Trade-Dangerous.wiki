@@ -206,8 +206,8 @@ Another option is to use a plugin. We include a number of plugins which have
 variously been written for TD over the years, but the only one we currently 
 support is EDDBlink.
 
-EDDBlink downloads [Tromador's server](http://elite.ripz.org/ "Tromador's Trading Dangerously"), which maintains a copy of the 
-most recent overnight data from EDDB and also listens to the EDDN stream, providing an up to the minute snapshot of current pricing data.
+EDDBlink updates market data using mirrored copies of EDDB's api files & collected data from an
+EDDN listener, currently running on [Tromador's server](http://elite.ripz.org/ "Tromador's Trading Dangerously").
 
 ```
 $ trade.py import --plug=eddblink --opt=clean
