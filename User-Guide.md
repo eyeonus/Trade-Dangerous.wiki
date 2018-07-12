@@ -1,3 +1,15 @@
+---
+### Contents
+* [Getting Started](#gettingstarted)
+* [Conventions](#conventions)
+* [Using Trade Dangerous](#usingtd)
+* [Shortcuts](#shortcuts)
+* [Local Price Data](#localprices)
+* [Programming](#programming)
+---
+
+<a name="gettingstarted" />
+
 # Getting Started!
 
 ## The Basics
@@ -80,6 +92,8 @@ $ trade.py cmdyourstuckwith --help
 e.g.
 $ trade.py local --help
 ```
+
+<a name="conventions" />
 
 # Conventions used in TradeDangerous
 
@@ -197,6 +211,8 @@ If you want to use a different 3rd party .prices source, you may be able to
 obtain a plugin module from them.
 
 Once you have some data, you're about ready to start *using* TD.
+
+<a name="usingtd" />
 
 # Using TradeDangerous
 
@@ -454,22 +470,16 @@ $ trade.py run --max-days=7  # data must be <= 7 days old
 $ trade.py run --max 0.5 # data must be <= 1/2 day (12 hours) old
 ```
 
-## Do I really have to type all this crap?
+<a name="shortcuts" />
+
+# Do I really have to type all this crap?
 
 TradeDangerous is written in Python and made Open Source and modular
-to enable other people to incorporate into their own systems. I'm good
-at writing the number-crunching parts of systems but I'm just lousy
-at creating people-friendly user interfaces.
+to enable other people to incorporate into their own systems.
 
-You might also like to try the [TDHelper](https://github.com/MarkAusten/TDHelper "TDHelper")  
-This is a gui frontend to Trade Dangerous currently maintained by Mark Austen.
-
-There is also "scripts" folder, which provides a set of
-short-cuts for a lot of the really common stuff and a way to avoid
-having to keep repeating things like your ship's carrying capacity,
-max light years, etc.
-
-I would recommend getting used to trade.py without that first.
+If you are a windows user, you might like to try the [TDHelper](https://github.com/MarkAusten/TDHelper "TDHelper")  
+This is a gui frontend to Trade Dangerous which simplifies remembering the numerous options
+by providing a convenient form, with load/save options and similar.
 
 Other useful methods for saving on the typing include "Fromfiles" and ".tdrc" files.
 
@@ -519,6 +529,18 @@ TD will behave as though you gave the command line:
 Which is equivalent to:
 
     trade.py nav --empty-ly 30 sol waruts -vvv --ly=21
+
+## Scripts
+
+There is a "scripts" folder, which provides a set of
+short-cuts for a lot of the really common stuff and a way to avoid
+having to keep repeating things like your ship's carrying capacity,
+max light years, etc. See the README.txt in that folder for more
+information.
+
+I would recommend getting used to trade.py without that first.	
+
+<a name="localprices" />
 
 # Adding or Changing Local Price Data
 
@@ -614,6 +636,7 @@ To **navigate**
 
 To **add** items to a station, use the "-A" switch and leave the items you don't want empty.
 
+<a name="programming" />
 
 # That's nice, but I'm a programmer and I want to …
 
