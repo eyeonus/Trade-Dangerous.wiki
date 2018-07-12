@@ -96,49 +96,28 @@ Proceed to the "Getting Started" section below.
 
 ### OSX and Python 3.4.2
 
-As of 10.9, OS X ships with Python 2.7.6. DO NOT "upgrade" your system to 3.4.2. I used "homebrew" to install Python 3.4.2, `brew install python3`, this installed python 3.4 into /usr/local/bin as `python3` which unfortunately means having to prefix all the TradeDangerous commands with `python3 trade.py ...`.
+Mac OS and Python
 
-There are many ways to work around this, but perhaps the most elegant and cleanest is `virtualenv`.
+As of 10.9, OS X ships with Python 2.7.6. DO NOT "upgrade" your system to the latest version (3.7 at the time of writing).  
+Instead download the latest python installer for MacOs from https://www.python.org/downloads/.   
+Once it has downloaded run the installer by locating the downloded file in the Filer and double-clicking the .pkg file or right-click on the file and choose 'Open'.
 
-1. Install virtualenv with python's `pip` installer:
-```
-$ pip3 install virtualenv
-```
-2. Create a python 'virtualenv' inside the tradedangerous directory:
-```
-$ cd /where/i/put/trade
-$ virtualenv venv
-```
-(you don't *have* to call it venv, but that's where mine is so you know it'll never suddenly become a module name)
-3. Activate the virtual environment when using TradeDangerous:
-```
-$ cd /where/i/put/trade
-$ source venv/bin/activate
-$ trade.py help
-```
-4. The virtual env goes away when you close the shell session or give the `deactivate` command:
-```
-$ deactivate
-```
+Click on the 'Continue' button and the 'Agree' button where necessary until the last screen is reached where you press the 'Install' button and python will be installed.  
+![Python mac installer screen 3](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/pyinsmac.png "Python for Mac installer screen")
+You will be asked to enter your admin password once the installation has started.
 
-If you're as lazy as I am, you'll want to make it easier to do this by adding the following to `~/.profile`:
-```
-#!bash
+### Check that it works
 
-# Function to enable the TradeDangerous python environment
-gotd() {
-  cd /where/i/put/trade
-  source venv/bin/activate
-  echo "Go, go, gadget trade!"
-}
+Open a terminal window and cd to the directory that contains the "trade.py" file from the source.  
+Once you've found it, verify that it works by typing:
 ```
+$ python3.7 trade.py help
+```
+It should respond with basic usage instructions.
 
-close and re-open the terminal window and make ready for trading with
+If you have installed a different version simply change the 3.7 to the version that you just installed.
 
-```
-$ gotd
-$ trade.py help
-```
+Proceed to the "Getting Started" section below
 
 ## Installing TradeDangerous
 
