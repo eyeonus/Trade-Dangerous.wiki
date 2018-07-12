@@ -219,5 +219,3 @@ $ trade.py import --plug=eddblink -opt=all
 ```
 This will only download files if they are newer than your current versions. 
 This is a *merge* so any local systems/stations you have added will not be lost; if you have filled in a value that is still blank/unknown in the eddb data, your value will be kept. However, if there is a conflict, for example if eddb says "Abraham Lincoln" is 150 ls-from-star and your db says it is 120, your local value will be overwritten.
-
-[[Home]] | [[Setup Guide]] | [[User Guide]] | [[CookBook]] | [[Technical Documentation]] |  [[Price Data]] 

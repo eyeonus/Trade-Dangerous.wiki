@@ -1,6 +1,4 @@
-[[Home]] | [[Setup Guide]] | [[User Guide]] | [[CookBook]] | [[Technical Documentation]] |  [[Price Data]] 
-
-Practical examples of using TradeDangerous in common or unusual situations
+# Practical examples of using TradeDangerous in common or unusual situations
 
 Please note; the first line always has everything written out fully,
 the following variants are short-cuts to do the same thing, this
@@ -9,7 +7,6 @@ more useful.
 
 Recipes:
 
-[TOC]
 
 ***
 
@@ -87,7 +84,7 @@ If you are using Bash Scripts: `tdrun sol --ju 0 --hops 8 --uni`
 
 ***
 
-# Tell me which stars are within a few light years of the *Lave* System? #
+# Tell me which stars are within a few light years of the *Lave* System?
 
 Assuming you are in 'Lave':
 
@@ -120,146 +117,16 @@ MOKOSH              0.00
   /  Lubin Orbital                             ?     0.86    ?   ?
 ```
 
-*There are two stations in the system, someone has reported the
+* There are two stations in the system, someone has reported the
 distance to Bethe Station as being 2500ls from the nav beacon.*
 
-*The data for Bethe is over 8 days old, it has a confirmed black
+* The data for Bethe is over 8 days old, it has a confirmed black
 market but can only accomodate ships that need small/medium
 landing pads.*
 
-*Lubin Orbital's distance is unknown, its data is less
+* Lubin Orbital's distance is unknown, its data is less
 than a day old, but we don't know if it has a black market or what
 pad size it supports.*
-
-# After an Update how can I upload the prices I just changed? #
-
-When you use the `update` command with either a text editor or
-the built-in UI, a text file called `updated.prices` is created:
-
-```
-$ trade.py update -GF WhiteOrbital
-NOTE:
-. The Update UI is still somewhat experimental.
-. Press CTRL-C here to abort editing, or else just close the window to save.
-. Use '-q' to hide this message,
-. '-F' to make the update window appear infront of Elite: Dangerous (Windowed),
-. '-A' to force all items to show if stuff is missing from a station.
-< you make your edits >
-- Copy of changes saved as 'updated.prices'
-```
-
-You should be able to upload this file to your favorite site.
-
-***
-
-# My update edit was bad, how do I avoid retyping it all? #
-
-When you use one of the text-editor options to `update`, e.g.
-
-```
-C:\Dev\Trade\> trade.py update --notepad whiteorb
-```
-
-It creates a temporary file, `prices.tmp`, which you can edit
-and import:
-
-```
-C:\Dev\Trade\> trade.py update --notepad whiteorb
-< you accidentally type 'herp' into a demand column >
-ERROR: prices.tmp:19 Unrecognized line/syntax,
-got: 'Hydrogen Fuel 102 107 derp ?'.
-*** YOUR UPDATES WILL BE SAVED AS prices.last ***
-```
-
-To recover, edit the file with a text editor and use the
-`import` command to load the data.
-
-```
-C:\Dev\Trade\> start notepad prices.last
-< edit the data >
-C:\Dev\Trade\> trade.py import prices.last
-```
-
-***
-
-# How can I add a missing station? #
-
-*Caveat Emptor - Buyer Beware*
-
-*This is an area where TradeDangerous needs some improvement, work that is being done at the moment.*
-
-*If you add, update or remove stations locally, you may want to consider contributing them to TD either by using a git 'fork' of the repository and submitting a 'pull request', or by adding to the [Station updates ticket](https://bitbucket.org/kfsone/tradedangerous/issue/105/collect-distance-black-market-and-pad-size)*
-
-To add a station to your local system, use the `station` sub-command.
-
-```
-$ trade.py station --add i bootis / fake port --ls-from-star 1234 --blackmarket y --pad m
-or for short
-$ trade.py station -a i bootis/fake port --ls 1234 --bm y --pad m
-```
-If you know them, you can specify the station's distance from it's host start (`--ls-from-star` or `--ls` for short), indicate whether it has a black market (`--blackmarket` or `--bm` with a value of 'Y' if you know it has a black market or 'N' if you know it doesn't) or specify the maximum pad size the station supports (`--pad` with a value of 'S' for small, 'M' for medium or 'L' for large).
-
-**Beware: This is one fo the few times where TD requires you to enter the complete station name accurately.**
-
-Note that you don't have to use the long switch names TD is very aggressive at doing best-guess matching.
-```
-$ trade.py st -a --ls 123 "sys/stn"    (don't know the bm or pad)
-$ trade.py st -u --bm y "sys/stn"     (just want to update the bm flag)
-```
-
-
-If you are adding a station that looks roughly similar to an existing station, you may be told to use a confirmation code.
-
-```
-$ trade.py station --add i bootis/chinga
-./trade.py: ERROR: "I BOOTIS" contains similar station names:
-  CHANGO DOCK
-
-If you want to add this station anyway, re-run the command and add:
-  --conf 3C29
-```
-
-Do exactly as the messages suggests, it is not case sensitive:
-
-```
-$ trade.py station --add i bootis/chinga --conf 3c29
-```
-
-**N.B. This only updates your local .db and .csv files; if you overwrite your .csv file later without first contributing your additions, your changes will be lost
-
-Users who choose to obtain their .csv files from other sources - such as maddavos - should check whether that source has a mechanism for contributing additions. Maddavo, for instance, allows you to upload your Station.csv.**
-
-***
-
-# How can I correct the pad/blackmarket/distance of a station? #
-
-*This is an area where TradeDangerous needs some improvement, work that is being done at the moment.*
-
-*If you add, update or remove stations locally, you may want to consider contributing them to TD either by using a git 'fork' of the repository and submitting a 'pull request', or by adding to the [Station updates ticket](https://bitbucket.org/kfsone/tradedangerous/issue/105/collect-distance-black-market-and-pad-size)*
-
-So you've noticed that the "Oliver Station" in "SMITH" system is actually 100ls from the star, not 10,000; or perhaps you've visited a station that had '?' for the pad or blackmarket values and you want to correct that?
-
-You can use the `station --update` command (or `station -u` for short):
-
-```
-$ trade.py station --update smith / oliver station --ls-from-star=100
-or for short
-$ trade.py station -u smith/oliver station --ls 100
-```
-
-# How can I remove a station? #
-
-*This is an area where TradeDangerous needs some improvement, work that is being done at the moment.*
-
-*If you add, update or remove stations locally, you may want to consider contributing them to TD either by using a git 'fork' of the repository and submitting a 'pull request', or by adding to the [Station updates ticket](https://bitbucket.org/kfsone/tradedangerous/issue/105/collect-distance-black-market-and-pad-size)*
-
-To add a station to your local system, use the `station` sub-command.
-
-```
-$ trade.py station --remove i bootis / fake port
-or for short
-$ trade.py station -rm i bootis/fake port
-```
 
 # How can I make a circular route trade run?
 
@@ -325,6 +192,138 @@ ALIOTH/Golden Gate -> ALIOTH/Donaldson (score: 457097.461440)
 
 ***
 
-*** WORK IN PROGRESS ***
+# IMPORTANT NOTICE  
 
-[[Home]] | [[Setup Guide]] | [[User Guide]] | [[CookBook]] | [[Technical Documentation]] |  [[Price Data]] 
+
+The following options (everything below here) should be considered deprecated.  
+In the early days of E:D we did not have tools which hooked directly into the API for easy and automatic 
+uploading of price and navigation data. We would highly recommend using a tool such as [Elite Dangerous Market Connector (EDMC)](https://github.com/Marginal/EDMarketConnector "EDMC")
+or [EDDiscovery](https://github.com/EDDiscovery/EDDiscovery) to add to the EDDN crowdsourced pricing database.  
+The commands listed below reflect the state of play circa 2015 and a lot has changed since then.
+
+## After an Update how can I upload the prices I just changed?
+
+When you use the `update` command with either a text editor or
+the built-in UI, a text file called `updated.prices` is created:
+
+```
+$ trade.py update -GF WhiteOrbital
+NOTE:
+. The Update UI is still somewhat experimental.
+. Press CTRL-C here to abort editing, or else just close the window to save.
+. Use '-q' to hide this message,
+. '-F' to make the update window appear infront of Elite: Dangerous (Windowed),
+. '-A' to force all items to show if stuff is missing from a station.
+< you make your edits >
+- Copy of changes saved as 'updated.prices'
+```
+
+You should be able to upload this file to your favorite site.
+
+***
+
+## My update edit was bad, how do I avoid retyping it all?
+
+When you use one of the text-editor options to `update`, e.g.
+
+```
+C:\Dev\Trade\> trade.py update --notepad whiteorb
+```
+
+It creates a temporary file, `prices.tmp`, which you can edit
+and import:
+
+```
+C:\Dev\Trade\> trade.py update --notepad whiteorb
+< you accidentally type 'herp' into a demand column >
+ERROR: prices.tmp:19 Unrecognized line/syntax,
+got: 'Hydrogen Fuel 102 107 derp ?'.
+*** YOUR UPDATES WILL BE SAVED AS prices.last ***
+```
+
+To recover, edit the file with a text editor and use the
+`import` command to load the data.
+
+```
+C:\Dev\Trade\> start notepad prices.last
+< edit the data >
+C:\Dev\Trade\> trade.py import prices.last
+```
+
+***
+
+## How can I add a missing station?
+
+*Caveat Emptor - Buyer Beware*
+
+*This is an area where TradeDangerous needs some improvement, work which is unlikely to ever happen.*
+
+To add a station to your local system, use the `station` sub-command.
+
+```
+$ trade.py station --add i bootis / fake port --ls-from-star 1234 --blackmarket y --pad m
+or for short
+$ trade.py station -a i bootis/fake port --ls 1234 --bm y --pad m
+```
+If you know them, you can specify the station's distance from it's host start (`--ls-from-star` or `--ls` for short), indicate whether it has a black market (`--blackmarket` or `--bm` with a value of 'Y' if you know it has a black market or 'N' if you know it doesn't) or specify the maximum pad size the station supports (`--pad` with a value of 'S' for small, 'M' for medium or 'L' for large).
+
+**Beware: This is one of the few times where TD requires you to enter the complete station name accurately.**
+
+Note that you don't have to use the long switch names TD is very aggressive at doing best-guess matching.
+```
+$ trade.py st -a --ls 123 "sys/stn"    (don't know the bm or pad)
+$ trade.py st -u --bm y "sys/stn"     (just want to update the bm flag)
+```
+
+
+If you are adding a station that looks roughly similar to an existing station, you may be told to use a confirmation code.
+
+```
+$ trade.py station --add i bootis/chinga
+./trade.py: ERROR: "I BOOTIS" contains similar station names:
+  CHANGO DOCK
+
+If you want to add this station anyway, re-run the command and add:
+  --conf 3C29
+```
+
+Do exactly as the messages suggests, it is not case sensitive:
+
+```
+$ trade.py station --add i bootis/chinga --conf 3c29
+```
+
+**N.B. This only updates your local .db and .csv files; if you overwrite your .csv file later without first contributing your additions, your changes will be lost
+
+Users who choose to obtain their .csv files from other sources - such as eddb - should check whether that source has a mechanism for contributing additions. eddb, for instance, allows you to edit systems using the ROSS backend.**
+
+***
+
+## How can I correct the pad/blackmarket/distance of a station? 
+
+*This is an area where TradeDangerous needs some improvement, work which is unlikely to ever happen.*
+
+So you've noticed that the "Oliver Station" in "SMITH" system is actually 100ls from the star, not 10,000; or perhaps you've visited a station that had '?' for the pad or blackmarket values and you want to correct that?
+
+You can use the `station --update` command (or `station -u` for short):
+
+```
+$ trade.py station --update smith / oliver station --ls-from-star=100
+or for short
+$ trade.py station -u smith/oliver station --ls 100
+```
+
+## How can I remove a station? 
+
+*This is an area where TradeDangerous needs some improvement, work which is unlikely to ever happen.*
+
+To add a station to your local system, use the `station` sub-command.
+
+```
+$ trade.py station --remove i bootis / fake port
+or for short
+$ trade.py station -rm i bootis/fake port
+```
+
+
+***

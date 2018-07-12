@@ -11,8 +11,9 @@ C:\Trade\> trade.py
 
 Mac/Linux/Bash:
 ```
-$ ./trade.py
+$ python3.6 trade.py
 ```
+(or similar, dependant upon your python version)
 
 TradeDangerous is command-line based which means that after the "trade.py"
 you are going to supply the parameters of the question you have, such as
