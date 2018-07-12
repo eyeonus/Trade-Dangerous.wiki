@@ -1,5 +1,3 @@
-[[Home]] | [[Setup Guide]] | [[User Guide]] | [[CookBook]] | [[Technical Documentation]] |  [[Price Data]] 
-
 TradeDangerous uses a database of stars, stations, items and most importantly prices (how much will Beagle 2 pay for Fish?).
 
 There are two sides to this database (db): A human readable form, ".prices" and a machine-readable SQLite database, ".db". Both are in the "data" sub-directory of the TradeDangerous folder.
@@ -113,6 +111,3 @@ you want to be forced to populate all fields.
 
 To do this, use the "--force-na" option, but be aware that items you leave
 flagged as n/a ('-') will not be ignored by the trade calculator.
-
-[[Home]] | [[Setup Guide]] | [[User Guide]] | [[CookBook]] | [[Technical Documentation]] |  [[Price Data]] 
-
