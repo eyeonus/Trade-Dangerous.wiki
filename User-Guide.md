@@ -3,6 +3,7 @@
 * [Getting Started](#gettingstarted)
 * [Conventions](#conventions)
 * [Using Trade Dangerous](#usingtd)
+* [Obtaining Data](#data)
 * [Shortcuts](#shortcuts)
 * [Local Price Data](#localprices)
 * [Programming](#programming)
@@ -163,6 +164,8 @@ $ trade.py local @chi/phoen
 This looks up all the systems that match "chi" and then searches their stations
 for matches with "phoen".
 
+<a name="data" />
+
 # Let there be data
 
 In order to do *anything* with TradeDangerous, you're going to need some price
@@ -189,6 +192,9 @@ When you are done editing, a copy of your changes is written to a file called
 "updated.prices" and then the data is loaded into the main TradeDangerous
 database (or "cache").
 
+If you plan to maintain your own personal set of data, you might want to read the section
+entitled [Local Price Data](#localprices) below.
+
 ## Download someone else's
 
 The other way to get data is to import it from someone else. TD has an
@@ -196,16 +202,18 @@ The other way to get data is to import it from someone else. TD has an
 (you can read about prices file in the [[Price Data]] wiki page), or
 you can specify a web url to download.
 
-Another option is to use a plugin. Currently the only supported plugin is EDDBlink  
-The plugin gets its data from [Tromador's server](http://elite.ripz.org/ "Tromador's Trading Dangerously"),
-but if for any reason that site goes down it will automatically fallback to downloading directly from EDDB.io's API.
+Another option is to use a plugin. We include a number of plugins which have 
+variously been written for TD over the years, but the only one we currently 
+support is EDDBlink.
+
+EDDBlink downloads [Tromador's server](http://elite.ripz.org/ "Tromador's Trading Dangerously"), which maintains a copy of the 
+most recent overnight data from EDDB and also listens to the EDDN stream, providing an up to the minute snapshot of current pricing data.
 
 ```
 $ trade.py import --plug=eddblink --opt=clean
 ```
 
-See [EDDBlink Plugin](https://github.com/eyeonus/Trade-Dangerous/wiki/EDDBlink-plugin "EDDBlink Plugin") for options supported by this plugin.  
-For example, you can update System or Station data into your local database by adding `--opt=systems` and/or `--opt=stations`.
+See [Plugin Options](https://github.com/eyeonus/Trade-Dangerous/wiki/Plugin-Options) for options supported by this and other plugins.
 
 If you want to use a different 3rd party .prices source, you may be able to
 obtain a plugin module from them.
@@ -479,7 +487,7 @@ to enable other people to incorporate into their own systems.
 
 If you are a windows user, you might like to try the [TDHelper](https://github.com/MarkAusten/TDHelper "TDHelper")  
 This is a gui frontend to Trade Dangerous which simplifies remembering the numerous options
-by providing a convenient form, with load/save options and similar.
+by providing a convenient form, with load/save options and other useful functionality.
 
 Other useful methods for saving on the typing include "Fromfiles" and ".tdrc" files.
 
