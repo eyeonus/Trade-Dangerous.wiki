@@ -527,7 +527,7 @@ One way to do this is to use the [Elite Dangerous Market Connector (EDMC)](https
 .prices files for every station you visit, which you can add to the database using the import command, either for each file or using wildcards
 
     trade.py import mystation.prices
-	trade.py import \*.prices
+	trade.py import *.prices
 
 ## Other ways of editing Price Data
 
