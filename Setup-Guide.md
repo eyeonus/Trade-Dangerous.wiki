@@ -88,7 +88,7 @@ If you run into problems:
 - Check your directory,
 - Check your python installation
 
-Proceed to the "Getting Started" section below.
+Proceed to the "[Getting Started](#gettingstarted)" section below.
 
 <a name="macusers" />
 
@@ -103,10 +103,9 @@ Instead download the latest python installer for MacOs from https://www.python.o
 Once it has downloaded run the installer by locating the downloded file in the Filer and double-clicking the .pkg file or right-click on the file and choose 'Open'.
 
 Click on the 'Continue' button and the 'Agree' button where necessary until the last screen is reached where you press the 'Install' button and python will be installed.  
+
 ![Python mac installer screen 3](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/pyinsmac.png "Python for Mac installer screen")  
 You will be asked to enter your admin password once the installation has started.
-
-Proceed to the "Getting Started" section below
 
 ## Installing TradeDangerous
 
@@ -125,6 +124,7 @@ It should respond with basic usage instructions.
 
 If you have installed a different version simply change the 3.7 to the version that you just installed.
 
+Proceed to the "[Getting Started](#gettingstarted)" section below
 <a name="linuxusers" />
 
 # Linux Users
