@@ -99,7 +99,8 @@ Proceed to the "[Getting Started](#gettingstarted)" section below.
 Mac OS and Python
 
 As of 10.9, OS X ships with Python 2.7.6. DO NOT "upgrade" your system to the latest version (3.7 at the time of writing). 
-Instead download the latest python installer for MacOs from https://www.python.org/downloads/.   
+Instead download the latest python installer for MacOs from https://www.python.org/downloads/. 
+  
 Once it has downloaded run the installer by locating the downloded file in the Filer and double-clicking the .pkg file or right-click on the file and choose 'Open'.
 
 Click on the 'Continue' button and the 'Agree' button where necessary until the last screen is reached where you press the 'Install' button and python will be installed.  
