@@ -103,8 +103,16 @@ Instead download the latest python installer for MacOs from https://www.python.o
 Once it has downloaded run the installer by locating the downloded file in the Filer and double-clicking the .pkg file or right-click on the file and choose 'Open'.
 
 Click on the 'Continue' button and the 'Agree' button where necessary until the last screen is reached where you press the 'Install' button and python will be installed.  
-![Python mac installer screen 3](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/pyinsmac.png "Python for Mac installer screen")
+![Python mac installer screen 3](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/pyinsmac.png "Python for Mac installer screen")  
 You will be asked to enter your admin password once the installation has started.
+
+Proceed to the "Getting Started" section below
+
+## Installing TradeDangerous
+
+There is no installer, it's all command line. You can download and unzip the repository here: https://bitbucket.org/kfsone/tradedangerous/downloads, click the "Download Repository" link.
+
+Or you can use a git client to fetch the latest code. To avoid your experience of Elite Dangerous being "I plied the galaxy and learned to use the git command line", I recommend [Atlassian Sourcetree](http://www.sourcetreeapp.com/) as an awesome front-end for GIT. The repository is here: https://bitbucket.org/kfsone/tradedangerous/ or http://kfs.org/td/source for short.
 
 ### Check that it works
 
@@ -116,28 +124,6 @@ $ python3.7 trade.py help
 It should respond with basic usage instructions.
 
 If you have installed a different version simply change the 3.7 to the version that you just installed.
-
-Proceed to the "Getting Started" section below
-
-## Installing TradeDangerous
-
-There is no installer, it's all command line. You can download and unzip the repository here: https://bitbucket.org/kfsone/tradedangerous/downloads, click the "Download Repository" link.
-
-Or you can use a git client to fetch the latest code. To avoid your experience of Elite Dangerous being "I plied the galaxy and learned to use the git command line", I recommend [Atlassian Sourcetree](http://www.sourcetreeapp.com/) as an awesome front-end for GIT. The repository is here: https://bitbucket.org/kfsone/tradedangerous/ or http://kfs.org/td/source for short.
-
-## Checking it works
-
-Open a shell and cd to the directory that contains the "trade.py" file from the source. Once you've found it, verify that it works by typing:
-
-```
-$ ./trade.py help
-or
-$ python3 trade.py help
-```
-
-It should respond with basic usage instructions.
-
-Proceed to the "Getting Started" section below
 
 <a name="linuxusers" />
 
