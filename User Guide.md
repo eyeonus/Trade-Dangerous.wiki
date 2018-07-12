@@ -81,24 +81,6 @@ e.g.
 $ trade.py local --help
 ```
 
-## Do I really have to type all this crap?
-
-TradeDangerous is written in Python and made Open Source and modular
-to enable other people to incorporate into their own systems. I'm good
-at writing the number-crunching parts of systems but I'm just lousy
-at creating people-friendly user interfaces.
-
-You might also like to try the [TDHelper](https://github.com/MarkAusten/TDHelper "TDHelper")  
-This is a gui frontend to Trade Dangerous currently maintained by Mark Austen.
-
-There is also "scripts" folder, which provides a set of
-short-cuts for a lot of the really common stuff and a way to avoid
-having to keep repeating things like your ship's carrying capacity,
-max light years, etc.
-
-I would recommend getting used to trade.py without that first.
-
-
 # Conventions used in TradeDangerous
 
 ## Terms
@@ -471,3 +453,219 @@ upper age limit (in days), e.g.
 $ trade.py run --max-days=7  # data must be <= 7 days old
 $ trade.py run --max 0.5 # data must be <= 1/2 day (12 hours) old
 ```
+
+## Do I really have to type all this crap?
+
+TradeDangerous is written in Python and made Open Source and modular
+to enable other people to incorporate into their own systems. I'm good
+at writing the number-crunching parts of systems but I'm just lousy
+at creating people-friendly user interfaces.
+
+You might also like to try the [TDHelper](https://github.com/MarkAusten/TDHelper "TDHelper")  
+This is a gui frontend to Trade Dangerous currently maintained by Mark Austen.
+
+There is also "scripts" folder, which provides a set of
+short-cuts for a lot of the really common stuff and a way to avoid
+having to keep repeating things like your ship's carrying capacity,
+max light years, etc.
+
+I would recommend getting used to trade.py without that first.
+
+Other useful methods for saving on the typing include "Fromfiles" and ".tdrc" files.
+
+## Fromfiles: Options in a can
+A "fromfile" is a plain text file with TD command line options. For instance,
+you could create a file for each ship specifying the --ly, --cap, --empty, etc.
+
+You specify a fromfile on the command line by prefixing the filename with a '+'
+
+So if you want to read "sidewinder.tdf" you would type
+
+    trade.py nav +sidewinder.tdf
+
+Of course, that's a lot to type, and we're trying to be lazy, so just go ahead
+and call the file "sw" :)
+
+    trade.py nav +sw
+
+## Contents of a fromfile
+A fromfile is simple: each line must correspond to one position on the
+command line. So, "--empty-ly 30" becomes *two lines* while "--ly=20" is one.
+
+    --empty-ly
+    30
+    --ly=20
+
+## Default defaults: .tdrc files
+Each TD command automatically looks for a file called ".tdrc_<command>", e.g.
+".tdrc_shipvendor". Note the leading dot. If this file exists, the options are
+read at the start of the command line.
+
+So if you have the following .tdrc_nav
+
+    --empty-ly
+    30
+    --ly=20
+    -v
+
+and you type:
+
+    trade.py nav sol waruts -vv -ly=21
+
+TD will behave as though you gave the command line:
+
+    trade.py nav --empty-ly 30 --ly=20 -v sol waruts -vv --ly=21
+
+Which is equivalent to:
+
+    trade.py nav --empty-ly 30 sol waruts -vvv --ly=21
+
+# Adding or Changing Local Price Data
+
+Some Commanders may well wish to use TD to keep track of their own price data, without using crowdsourced data such as is available via eddb and similar.  
+One way to do this is to use the [Elite Dangerous Market Connector (EDMC)](https://github.com/Marginal/EDMarketConnector "EDMC") to automatically create 
+.prices files for every station you visit, which you can add to the database using the import command, either for each file or using wildcards
+
+    trade.py import mystation.prices
+	trade.py import \*.prices
+
+## Other ways of editing Price Data
+
+TradeDangerous uses a human-readable text format for price information. This is designed to closely resemble what we see in the market screens in-game.
+
+To edit the data for a single station, use the `update` sub-command, e.g.
+
+    trade.py update --notepad beagle2
+
+This will open notepad with the data for Aulin, which will look something like:
+
+    @ I BOOTIS/Beagle 2 Landing
+     + Chemicals
+        Explosives                 50      0        ?      -
+        Hydrogen Fuels             19      0        ?      -
+        Mineral Oil               100      0        ?      -
+        Pesticides                 21      0        ?      -
+     + Consumer Items
+        Clothing                  300      0        ?      -
+        Consumer Tech            1112   1111        ?    30L
+
+"@" lines specify a system/station.
+
+"+" lines specify a category.
+
+The remaining lines are items, such as
+
+    Explosives    50    0    ?    -
+
+
+The fields used to populate items are:
+
+ * `<item name>`
+ * `<sale price>` (how much the station pays)
+ * `<buying price>` (how much the station charges)
+ * `<demand>` ('?' means "we don't care")
+ * `<stock>`  ('-' means "not available")
+
+So you can see the only item this station is selling is Consumer Tech, which the station wants 1111 credits for. The demand wasn't recorded (we generally aren't interested in demand levels since E:D doesn't seem to use them) and
+the items wasn't available for purchase *from* the station.
+
+TD will use the 'stock' values to limit how many units it can buy. For example, if you have money to buy 30 units from a station but the `.prices` data says only 10 are available, TD only tell you to buy 10 units and it will fill the rest of your hold up with other stuff.
+
+Demand and Stock both take a "supply level" value which is either "?", "-" or the number of units followed by the level: L for Low, M for Medium, H for High or ? for "don't care".
+
+    ?
+    -
+    1L
+    23M
+    3402H
+    444?
+
+Best Practice:
+
+ * Leave demand as ?, neither E:D or TD use it
+ * Stock quantities over 10k are usually irrelevant; you may leave them as ?,
+
+For more details of the .prices format, see the wiki page: [https://github.com/eyeonus/Trade-Dangerous/wiki/Price-Data](https://github.com/eyeonus/Trade-Dangerous/wiki/Price-Data)
+
+NOTE: The order items are listed within their category is saved between edits, so if you switch "Explosives" and "Hydrogen Fuels" and then save it, they will show that way when you edit this station again.
+
+See `trade.py update -h` for more help with the update command.
+
+## Experimental GUI
+
+There is an experimental GUI for updating prices, however it is currently deprecated and has some issues,
+in particular you currently have to manually size and scroll the window.
+
+To use it, simply type:
+
+    trade.py update Aulin
+
+or whichever station you need to update. While it is in experimental status, you'll be asked to provide an extra switch.
+
+To **save** your changes, click the window's close button, *don't* alt-f4 or command-q.
+
+To **remove** an item, set the 'paying' and 'asking' values to 0
+
+To **navigate**
+
+ * Use tab/shift-tab to cycle through cells
+ * Use up/down arrows to move between rows
+ * Press ENTER to move to the first column of the next line
+
+To **add** items to a station, use the "-A" switch and leave the items you don't want empty.
+
+
+# That's nice, but I'm a programmer and I want to …
+
+TradeDangerous is organized into modules, the key of which are:
+
+ * trade.tradedb.TradeDB
+   * Presents the main database API; it loads stations, systems, ships, items and provides query APIs for these.
+ * trade.tradeenv.TradeEnv
+   * Container for a bag of "properties" used across TD, such as debug level.
+ * trade.tradecalc.TradeCalc
+   * The best profit calculator
+ * trade.tradeexcept.TradeExcept
+   * Exception definitions
+ * trade.mfd & trade.mfd.saitek
+   * Multi-function display wrappers
+ * trade.commands.commandenv.CommandEnv
+   * Arg-parsing variant of TradeEnv
+ * trade.commands.parsing
+   * Helpers for creating argument lists for sub-commands
+ * trade.commands.exceptions
+   * Exceptions for sub-commands
+ * trade.formatting:
+   * Helper classes for presenting result sets
+
+Minimalist usage example:
+
+    import trade
+    tdb = trade.TradeDB()
+
+This creates a TradeDB instance using all-default parameters. It will take a while to complete because it loads the /entire/ database.
+
+You can override the environment by passing a "TradeEnv", which itself can be initialized with an argparse namespace or by passing default overrides:
+
+    import tradeenv
+    # Defaulted:
+    tdenv = TradeEnv()
+    # Use with argparse to use command-line switches for defaults
+    tdenv = TradeEnv(my_parser.parse())
+    # Override defaults directly
+    tdenv = TradeEnv(debug=1, detail=2)
+
+    import tradedb
+    tdb = tradedb.TradeDB(tdenv)
+
+Construction of a wholly-default TradeDB can take a while because it loads a lot of data that you often probably won't need. You can speed it up by disabling the bulk of this with:
+
+    tdb = TradeDB(tdenv, loadTrades=False)
+
+If you subsequently need this data, call
+
+    tdb.loadTrades()
+
+As of TD 6.0 you should need to load this data less and less. A lot of work went into refactoring the SQLite DB and introducing more "lazy loading" by functions like `TradeCalc.getBestHops()`.
+
+When TradeDB and TradeCalc do not currently provide built-in queries for the information you need, you can revert to the SQL Database with the `TradeDB.query()` and `TradeDB.fetch_all()` commands.
