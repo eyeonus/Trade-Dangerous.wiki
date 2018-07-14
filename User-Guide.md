@@ -441,7 +441,7 @@ a trading point, although it may pass through the system.
 station.
 
 When a system is specified: "--avoid" will guarantee you do not
-pass through or stop a station in that system; "--via" will do
+pass through or stop at a station in that system; "--via" will do
 the opposite.
 
 ### --start-jumps (aka -s)
