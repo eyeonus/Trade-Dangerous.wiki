@@ -1,8 +1,6 @@
 ---
 ### Currently the only supported plugin is EDDBlink. Others are included 'as is'. 
-#### If anything bad happens as a result of using them, your data gets ruined, or your dog gets pregnant,
-please don't ask us for help. If anyone wants to assume responsibility for any given plugin, we
-will be glad to consider it supported.
+#### If anything bad happens as a result of using them, your data gets ruined, or your dog gets pregnant,please don't ask us for help. If anyone wants to assume responsibility for any given plugin, we will be glad to consider it supported.
 ---
 
 # EDDBlink
