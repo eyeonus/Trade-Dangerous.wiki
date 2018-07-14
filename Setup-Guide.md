@@ -208,7 +208,7 @@ When importing data from a 3rd party, you may get "Unknown Station" or "Unknown 
 
 The eddblink plugin has options to pull all available data into your local database. 
 
-It is recommended to use '-O clean,skipvend' on slower computers when doing a clean run, including the first run. This command can also be used to completely regenerate and download all the data from scratch if you run into any issues such as a corrupted database. Faster computers (or patient users) may skip this step and need not use skipvend if they need to rebuild from scratch
+It is recommended to use '-O clean,skipvend' on slower computers when doing a clean run, including the first run. This command can also be used to completely regenerate and download all the data from scratch if you run into any issues such as a corrupted database. Faster computers (or patient users) may skip this step and need not use skipvend if they need to rebuild from scratch.
 ```
 $ trade.py import --plug=eddblink -opt=clean,skipvend
 ```
