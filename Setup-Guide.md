@@ -206,17 +206,17 @@ $ trade.py import --plug=eddblink
 
 When importing data from a 3rd party, you may get "Unknown Station" or "Unknown Item" errors, you can ignore these with the "-i" option. The errors will still be reported but processing will continue. Use "-q" to silence them entirely.
 
-The eddblink plugin has options to pull all available data into your local database. When running this plugin for the first time, you must use (one time only).  
+The eddblink plugin has options to pull all available data into your local database. 
 
+It is recommended to use '-O clean,skipvend' on slower computers when doing a clean run, including the first run. This command can also be used to completely regenerate and download all the data from scratch if you run into any issues such as a corrupted database. Faster computers (or patient users) may skip this step and need not use skipvend if they need to rebuild from scratch
 ```
-$ trade.py import --plug=eddblink -opt=clean
+$ trade.py import --plug=eddblink -opt=clean,skipvend
 ```
-This completes the initial setup for the plugin and downloads what could be a rather large amount of data, inserting it into the TD database.  
-This command can also be used to completely regenerate and download all the data from scratch if you run into any issues such as a corrupted database.
 
-For subsequent imports use
+On faster computers, or any computer after the first run, it is recommended to use '-O listings'.
 ```
-$ trade.py import --plug=eddblink -opt=all
+$ trade.py import --plug=eddblink -opt=listings
 ```
+
 This will only download files if they are newer than your current versions. 
 This is a *merge* so any local systems/stations you have added will not be lost; if you have filled in a value that is still blank/unknown in the eddb data, your value will be kept. However, if there is a conflict, for example if eddb says "Abraham Lincoln" is 150 ls-from-star and your db says it is 120, your local value will be overwritten.
