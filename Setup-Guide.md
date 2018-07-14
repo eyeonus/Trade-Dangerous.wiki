@@ -50,7 +50,7 @@ You can download the latest snapshot from here: https://github.com/eyeonus/Trade
 
 This will (no surprise!) download a .zip file, extract the contents to somewhere on your system. For example C:\trade\. When you're done, if you browse to the folder, you should see a file called "trade.py" in it.
 
-The downside to this approach is that you will have to periodically refresh your copy of TD by hand. The upside is that it requires no additional knowledge or software.
+The downside to this approach is that you will have to periodically refresh your copy of TD by hand (i.e., whenever there's an update to TD on github). The upside is that it requires no additional knowledge or software.
 
 ### Option 2: Use GIT to pull the repository
 
