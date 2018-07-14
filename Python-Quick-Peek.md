@@ -50,7 +50,7 @@ How did I know the command was 'lookupSystem'? I found it in the TradeDB help: d
 help(tdb)
 ```
 
-The `sol` thing, what's that then? Well, its the station that was looked up.
+The `sol` thing, what's that then? Well, its the system that was looked up.
 
 ```
 #!python
