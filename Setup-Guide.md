@@ -19,13 +19,13 @@ The 64-bit version is recommended, don't be confused by the filename, the amd64 
 You can obtain the Python installer here: https://www.python.org/downloads/  
 
 You can install this a number of ways, but we recommend the following if possible
-- Run the installer as adminstrator
+- Run the installer as administrator
 - Use Customize installation
 - Tick both boxes
 
 ![Python installer screen 1](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/pyins1.png "Python installer screen 1")
 
-All boxes will likely be ticked on the next screen.In particular ensure pip is ticked. This is not currently a requirement for TD, but may well save you from a headache later if you use other python apps, or something changes with TD.
+All boxes will likely be ticked on the next screen. In particular ensure pip is ticked. This is not currently a requirement for TD, but may well save you from a headache later if you use other python apps, or something changes with TD.
 
 ![Python installer screen 2](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/pyins2.png "Python installer screen 2")
 
@@ -60,7 +60,7 @@ Git users wanting to pull TD from source can clone the repository: https://githu
 
 ## Check that it works
 
-Open a Command Prompt window as above. For these notes we'll assume you unpacked TD to c:\trade, otherwise substitude the correct folder name.
+Open a Command Prompt window as above. For these notes we'll assume you unpacked TD to c:\trade, otherwise substitute the correct folder name.
 
 ```
 C:\Users\UserName>
@@ -77,7 +77,7 @@ Once you are in the right directory and can see "trade.py" you should be able to
 
 ```
 C:\trade\> trade.py
-trade.py: TradeDangerous provides a set of trade database facilities for Elite:Dangerous.
+trade.py: TradeDangerous provides a set of trade database facilities for Elite: Dangerous.
 
 Usage: trade.py <command>
 ...
@@ -101,7 +101,7 @@ Mac OS and Python
 As of 10.9, OS X ships with Python 2.7.6. DO NOT "upgrade" your system to the latest version (3.7 at the time of writing). 
 Instead download the latest python installer for MacOs from https://www.python.org/downloads/. 
   
-Once it has downloaded run the installer by locating the downloded file in the Filer and double-clicking the .pkg file or right-click on the file and choose 'Open'.
+Once it has downloaded run the installer by locating the downloaded file in the Filer and double-clicking the .pkg file or right-click on the file and choose 'Open'.
 
 Click on the 'Continue' button and the 'Agree' button where necessary until the last screen is reached where you press the 'Install' button and python will be installed.  
 
@@ -196,7 +196,7 @@ If you have a URL for price data, you can use the URL:
 ```
 $ trade.py import http://kfs.org/td/prices
 ```
-_Note: The prices at this url are very old and the prices are out of date, don't actually use them!_
+_Note: The prices at this URL are very old and the prices are out of date, don't actually use them!_
 
 Lastly, if you are using a supported crowd-sourced/public prices site, you can import data using a plugin -- see the plugins directory or obtain a plugin from a third party:
 
