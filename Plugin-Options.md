@@ -1,6 +1,6 @@
 ---
 ### Currently the only supported plugin is EDDBlink. Others are included 'as is'. 
-#### If anything bad happens as a result of using them, your data gets ruined, or your dog gets pregnant,please don't ask us for help. If anyone wants to assume responsibility for any given plugin, we will be glad to consider it supported.
+#### If anything bad happens as a result of using them, your data gets ruined, or your dog gets pregnant, please don't ask us for help. If anyone wants to assume responsibility for any given plugin, we will be glad to consider it supported.
 ---
 
 # EDDBlink
@@ -20,9 +20,11 @@ If for any reason the EDDBlink server goes down it will automatically fallback t
       listed in the ".json" files mirrored from EDDB by Tromador
       Then imports prices.
 
-It is recommended to include the 'skipvend' option (, as for example, '-O clean,skipvend',) on slower computers when doing any run, including the first run. It is recommended to pass no options after the first run, as by default eddblink imports just the listings, (updating the item, system, and station lists if needed,) and to use '-O all' whenever changes to the game have been made (such as the addition of new ships, or the removal of commodities).
+It is recommended to include the 'skipvend' option (, as for example, '-O clean,skipvend',) on slower computers when doing any run, including the first run.
+ 
+It is recommended to pass no options after the first run, as by default eddblink imports just the listings, (updating the item, system, and station lists if needed,) and to use '-O all' whenever changes to the game have been made (such as the addition of new ships, or the removal of commodities).
 
-'-O clean' will COMPLETELY WIPE the database and rebuild it from scratch using the downloaded dump files.
+'-O clean' will COMPLETELY WIPE the database and rebuild it from scratch using the downloaded dump files. This may be useful if your database has become corrupted for any reason.
 
 ### Options (-O):
 
