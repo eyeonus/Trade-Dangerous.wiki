@@ -183,7 +183,10 @@ $ trade.py update --help
 
 ### Using someone else's price data
 
-There are a number of crowd and small-group sources maintaining their own ".prices" file.
+There are a number of crowd and small-group sources maintaining their own ".prices" file, or you can use your own. In either case, you may well need to create the base data files containing the lists of ships, commodities and so forth currently in the game. It is therefore recommended that before you use any prices data you run the eddblink plugin with some special options.
+If you plan to use the EDDBlink plugin to get all pricing data (see below) you can skip this step (though it won't do any harm).
+```
+$ trade.py import --plug=eddblink --options=all,solo
 
 The "import" sub-command takes a file name or a URL. If you have downloaded .prices from someone and saved them as "shiny-new-data.prices" in your trade directory, or if you have a saved ".prices" fragment from an editor session, or if you have written "shiny-new-data.prices" yourself in notepad by hand, you can import with:
 
@@ -194,9 +197,9 @@ $ trade.py import shiny-new-data.prices
 If you have a URL for price data, you can use the URL:
 
 ```
-$ trade.py import http://kfs.org/td/prices
+$ trade.py import http://elite.ripz.org/files/TradeDangerous.prices
 ```
-_Note: The prices at this URL are very old and the prices are out of date, don't actually use them!_
+(This prices file will be recent though semi static but will probably work unless a megaship has recently moved).
 
 Lastly, if you are using a supported crowd-sourced/public prices site, you can import data using a plugin -- see the plugins directory or obtain a plugin from a third party:
 
