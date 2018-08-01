@@ -150,16 +150,35 @@ $ trade.py buy --help
 # outputs help on the "buy" command
 ```
 
-But before you can do anything useful with TradeDangerous, you'll need price data.
+## Getting Data
 
-You can obtain price data by:
+Before you can do anything useful with TradeDangerous, you'll need price data. Our recommended way of obtaining this is to use the included EDDBlink plugin
+
+The eddblink plugin has options to pull all available data into your local database. 
+
+It is recommended to include the 'skipvend' option (, as for example, '-O clean,skipvend',) on slower computers when doing any run, including the first run.
+```
+$ trade.py import --plug=eddblink -opt=clean,skipvend
+```
+It is recommended to pass no options after the first run, as by default eddblink imports just the listings, (updating the item, system, and station lists if needed,) and to use '-O all' whenever changes to the game have been made (such as the addition of new ships, or the removal of commodities.)
+```
+$ trade.py import --plug=eddblink 
+```
+This will only download files if they are newer than your current versions. 
+This is a *merge* so any local systems/stations you have added will not be lost; if you have filled in a value that is still blank/unknown in the eddb data, your value will be kept. However, if there is a conflict, for example if eddb says "Abraham Lincoln" is 150 ls-from-star and your db says it is 120, your local value will be overwritten.
+
+Other plugins are available and we include a number in the plugins directory, but they are legacy and unsupported. Feel free to try at your own risk.
+
+## Other Data Sources 
+
+You can also obtain price data by:
 
 1. Entering it yourself as you fly,
 2. Obtaining a ".prices" file from a friend.
 3. Downloading a crowd-sourced ".prices" file.
-4. Importing data with a plugin.
 
-For the first three options, you may well need to create the base data files containing the lists of ships, commodities and so forth currently in the game. It is therefore recommended that before you use any prices data you run the eddblink plugin with some special options. If you are using a plugin, check the instructions for that plugin. (You do NOT need to do this if you are using the recommended EDDBlink plugin, though it will do no harm).
+If you wish to use these methods you will likely need to create the base data framework, lists of ships, tradeable commodities and so forth. To do this, run the following command, to ensure you have the latest available data.
+
 ```
 $ trade.py import --plug=eddblink --options=all,solo
 ```
@@ -197,32 +216,10 @@ The "import" sub-command takes a file name or a URL. If you have downloaded .pri
 $ trade.py import shiny-new-data.prices
 ```
 
-If you have a URL for price data, you can use the URL:
+If you have a URL for price data, you can use that URL:
 
 ```
 $ trade.py import http://elite.ripz.org/files/TradeDangerous.prices
 ```
-(This prices file will be recent though semi static but will probably work unless a megaship has recently moved).
+(This example prices file will be semi static but will probably work unless a megaship has recently moved).
 
-Lastly, if you are using a supported crowd-sourced/public prices site, you can import data using a plugin -- see the plugins directory or obtain a plugin from a third party:
-
-```
-$ trade.py import --plug=eddblink 
-```
-
-When importing data from a 3rd party, you may get "Unknown Station" or "Unknown Item" errors, you can ignore these with the "-i" option. The errors will still be reported but processing will continue. Use "-q" to silence them entirely.
-
-The eddblink plugin has options to pull all available data into your local database. 
-
-It is recommended to use '-O clean,skipvend' on slower computers when doing a clean run, including the first run. This command can also be used to completely regenerate and download all the data from scratch if you run into any issues such as a corrupted database. Faster computers (or patient users) may skip this step and need not use skipvend if they need to rebuild from scratch.
-```
-$ trade.py import --plug=eddblink -opt=clean,skipvend
-```
-
-On faster computers, or any computer after the first run, it is recommended to use '-O listings'.
-```
-$ trade.py import --plug=eddblink -opt=listings
-```
-
-This will only download files if they are newer than your current versions. 
-This is a *merge* so any local systems/stations you have added will not be lost; if you have filled in a value that is still blank/unknown in the eddb data, your value will be kept. However, if there is a conflict, for example if eddb says "Abraham Lincoln" is 150 ls-from-star and your db says it is 120, your local value will be overwritten.
