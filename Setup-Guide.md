@@ -158,6 +158,12 @@ You can obtain price data by:
 2. Obtaining a ".prices" file from a friend,
 3. Downloading a crowd-sourced ".prices" file
 
+For the first two options, you may well need to create the base data files containing the lists of ships, commodities and so forth currently in the game. It is therefore recommended that before you use any prices data you run the eddblink plugin with some special options.
+If you plan to use the EDDBlink plugin to get all pricing data (see below) you can skip this step (though it won't do any harm).
+```
+$ trade.py import --plug=eddblink --options=all,solo
+```
+
 ### Entering your own price data
 
 To use the built-in (and frankly, a bit crap) UI:
@@ -183,10 +189,7 @@ $ trade.py update --help
 
 ### Using someone else's price data
 
-There are a number of crowd and small-group sources maintaining their own ".prices" file, or you can use your own. In either case, you may well need to create the base data files containing the lists of ships, commodities and so forth currently in the game. It is therefore recommended that before you use any prices data you run the eddblink plugin with some special options.
-If you plan to use the EDDBlink plugin to get all pricing data (see below) you can skip this step (though it won't do any harm).
-```
-$ trade.py import --plug=eddblink --options=all,solo
+There are a number of crowd and small-group sources maintaining their own ".prices" file, or you can use your own. 
 
 The "import" sub-command takes a file name or a URL. If you have downloaded .prices from someone and saved them as "shiny-new-data.prices" in your trade directory, or if you have a saved ".prices" fragment from an editor session, or if you have written "shiny-new-data.prices" yourself in notepad by hand, you can import with:
 
