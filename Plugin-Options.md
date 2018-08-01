@@ -42,6 +42,7 @@ It is recommended to pass no options after the first run, as by default eddblink
 	force:        Force regeneration of selected items even if source file not updated since previous run.
 				  (Useful for updating Vendor tables if they were skipped during a '-O clean' run.)
 	fallback:     Fallback to using EDDB.io if Tromador's mirror isn't working.
+        solo:         Don't download crowd-sourced market data. Supercedes '-O all', '-O clean', '-O listings'.
 
 ## Elite Dangerous Mobile API import plugin:
 
