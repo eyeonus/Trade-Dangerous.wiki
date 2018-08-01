@@ -155,11 +155,11 @@ But before you can do anything useful with TradeDangerous, you'll need price dat
 You can obtain price data by:
 
 1. Entering it yourself as you fly,
-2. Obtaining a ".prices" file from a friend,
-3. Downloading a crowd-sourced ".prices" file
+2. Obtaining a ".prices" file from a friend.
+3. Downloading a crowd-sourced ".prices" file.
+4. Importing data with a plugin.
 
-For the first two options, you may well need to create the base data files containing the lists of ships, commodities and so forth currently in the game. It is therefore recommended that before you use any prices data you run the eddblink plugin with some special options.
-If you plan to use the EDDBlink plugin to get all pricing data (see below) you can skip this step (though it won't do any harm).
+For the first three options, you may well need to create the base data files containing the lists of ships, commodities and so forth currently in the game. It is therefore recommended that before you use any prices data you run the eddblink plugin with some special options. If you are using a plugin, check the instructions for that plugin. (You do NOT need to do this if you are using the recommended EDDBlink plugin, though it will do no harm).
 ```
 $ trade.py import --plug=eddblink --options=all,solo
 ```
