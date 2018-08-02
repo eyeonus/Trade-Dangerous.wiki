@@ -185,7 +185,25 @@ $ trade.py import --plug=eddblink --options=all,solo
 
 ### Entering your own price data
 
-To use the built-in (and frankly, a bit crap) UI:
+Many Commanders prefer to build up their own price data as they explore. We believe the best way to do this is to use the excellent Elite: Dangerous Market Connector (EDMC).
+https://github.com/Marginal/EDMarketConnector/wiki
+
+This will create .prices files as you fly, which can be imported with 
+
+```
+$ trade.py import myfile.prices
+```
+
+Some third party groups may maintain .prices files which you can download and import in the same way. 
+
+The import command will also accept a URL, if you know of a source of .prices information kept online, for example:
+
+```
+$ trade.py import http://elite.ripz.org/files/TradeDangerous.prices
+```
+(This example prices file is semi static but will probably work unless a megaship has recently moved).
+
+Alternatively you could use the built-in (and frankly, a bit crap) UI:
 ```
 $ trade.py update -G star/station
 e.g.
@@ -206,20 +224,4 @@ There are also several options that will let you use a text editor instead. See
 $ trade.py update --help
 ```
 
-### Using someone else's price data
-
-There are a number of crowd and small-group sources maintaining their own ".prices" file, or you can use your own. 
-
-The "import" sub-command takes a file name or a URL. If you have downloaded .prices from someone and saved them as "shiny-new-data.prices" in your trade directory, or if you have a saved ".prices" fragment from an editor session, or if you have written "shiny-new-data.prices" yourself in notepad by hand, you can import with:
-
-```
-$ trade.py import shiny-new-data.prices
-```
-
-If you have a URL for price data, you can use that URL:
-
-```
-$ trade.py import http://elite.ripz.org/files/TradeDangerous.prices
-```
-(This example prices file will be semi static but will probably work unless a megaship has recently moved).
 
