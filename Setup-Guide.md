@@ -191,7 +191,7 @@ You will need to enable Trade Dangerous output as shown in the screenshot below.
 
 ![Screenshot of EDMC setup screen](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/EDMC.png "Screenshot of EDMC setup screen.")
 
-This will create .prices files as you fly, which can be imported with 
+EDMC will then create .prices files as you fly, which can be imported with 
 
 ```
 $ trade.py import myfile.prices
