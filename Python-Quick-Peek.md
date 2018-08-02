@@ -1,5 +1,3 @@
-[[Home]] | [[Setup Guide]] | [[User Guide]] | [[CookBook]] | [[Technical Documentation]] |  [[Price Data]] 
-
 Curious about what it takes to command the power of Trade Dangerous to your own nefarious or perfectly legitimate and under supported needs? Or, now that you've installed the "Python" thing, perhaps you'd just like to know wtf that was?
 
 *Based on http://pastebin.com/EB6FYskA*
