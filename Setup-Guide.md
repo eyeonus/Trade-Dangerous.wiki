@@ -186,7 +186,9 @@ $ trade.py import --plug=eddblink --options=all,solo
 ### Entering your own price data
 
 Many Commanders prefer to build up their own price data as they explore. We believe the best way to do this is to use the excellent Elite: Dangerous Market Connector (EDMC).
-https://github.com/Marginal/EDMarketConnector/wiki
+https://github.com/Marginal/EDMarketConnector/wiki . You will need to enable Trade Dangerous output as shown in the screenshot below.
+
+![Screenshot of EDMC setup screen](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/EDMC.png "Screenshot of EDMC setup screen.")
 
 This will create .prices files as you fly, which can be imported with 
 
