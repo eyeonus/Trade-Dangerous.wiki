@@ -18,7 +18,7 @@ If for any reason the EDDBlink server goes down it will automatically fallback t
     trade.py import -P eddblink -O all
       Starts by checking for new Systems, Stations, ShipVendors, etc,
       listed in the ".json" files mirrored from EDDB by Tromador
-      Then imports prices.
+      Then imports prices from Tromador's EDDBlink server.
 
 It is recommended to include the 'skipvend' option (, as for example, '-O clean,skipvend',) on slower computers when doing any run, including the first run.
  
