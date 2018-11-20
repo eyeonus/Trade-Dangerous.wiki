@@ -56,7 +56,7 @@ trade.py import -P edmc_batch -O files=test.prices;..\test2\test2.prices
 trade.py import -P edmc_batch -O files="test.prices;..\test2\test2.prices;..\test3\test with space.prices"
 trade.py import -P edmc_batch -O folder=C:\Users\eyeonus\Documents\EDMC
 trade.py import -P edmc_batch -O folder="L:\custom EDMC logging folder"
-trade.py import -P edmc_batch -O files="test.prices;..\test2\test2.prices;..\test3\test with space.prices" folder="C:\Users\eyeonus\Documents\EDMC"
+trade.py import -P edmc_batch -O folder="C:\Users\eyeonus\Documents\EDMC" files="test.prices;..\test2\test2.prices;..\test3\test with space.prices"
 ```
 ## Elite Dangerous Mobile API import plugin:
 
