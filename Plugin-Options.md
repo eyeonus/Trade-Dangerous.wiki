@@ -50,14 +50,14 @@ This plugin is designed to import multiple Elite Dangerous Market Connector .pri
 Accepts two options: "files", a ';' separated list of files; and "folder", which contains a single path. For both options, if the folder or any of the files have one or more spaces in the path, the entirety must be enclosed in quotes.
 
 Examples:
-
-`trade.py import -P edmc_batch -O files=test.prices`
-`trade.py import -P edmc_batch -O files=test.prices;..\test2\test2.prices`
-`trade.py import -P edmc_batch -O files="test.prices;..\test2\test2.prices;..\test3\test with space.prices"`
-`trade.py import -P edmc_batch -O folder=C:\Users\eyeonus\Documents\EDMC`
-`trade.py import -P edmc_batch -O folder="L:\custom EDMC logging folder"`
-`trade.py import -P edmc_batch -O files="test.prices;..\test2\test2.prices;..\test3\test with space.prices" folder="C:\Users\eyeonus\Documents\EDMC"`
-
+```
+trade.py import -P edmc_batch -O files=test.prices
+trade.py import -P edmc_batch -O files=test.prices;..\test2\test2.prices
+trade.py import -P edmc_batch -O files="test.prices;..\test2\test2.prices;..\test3\test with space.prices"
+trade.py import -P edmc_batch -O folder=C:\Users\eyeonus\Documents\EDMC
+trade.py import -P edmc_batch -O folder="L:\custom EDMC logging folder"
+trade.py import -P edmc_batch -O files="test.prices;..\test2\test2.prices;..\test3\test with space.prices" folder="C:\Users\eyeonus\Documents\EDMC"
+```
 ## Elite Dangerous Mobile API import plugin:
 
 Frontier provides an API for their mobile app. This can be used to report accurate information about your currently docked station such as market prices, shipyard, and other station information. The "edapi" plugin provides a way to accurately import this information into your prices file and optionally report the market prices to EDDN.
