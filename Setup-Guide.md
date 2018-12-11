@@ -158,7 +158,7 @@ The eddblink plugin has options to pull all available data into your local datab
 
 It is recommended to include the 'skipvend' option (, as for example, '-O clean,skipvend',) on slower computers when doing any run, including the first run.
 ```
-$ trade.py import --plug=eddblink -opt=clean,skipvend
+$ trade.py import --plug=eddblink --opt=clean,skipvend
 ```
 It is recommended to pass no options after the first run, as by default eddblink imports just the listings, (updating the item, system, and station lists if needed,) and to use '-O all' whenever changes to the game have been made (such as the addition of new ships, or the removal of commodities.)
 ```
