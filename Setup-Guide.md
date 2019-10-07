@@ -99,7 +99,7 @@ For those who would like a graphical interface to git, we recommend [Atlassian S
 In order to run TD when installed in the 'portable' manner, the CWD *must* be the folder that contains the file 'trade.py'.
 The command to run TD when installed in the 'portable' manner is `trade.py`, followed by the command line options desired.
 If that command does not work, it may be `python trade.py`.
-If even that does not work, it may also require the version number, such as `python37 trade.py` or `python2.7 trade.py`
+If even that does not work, it may also require the version number, such as `python37 trade.py` or `python3.7 trade.py`
 
 ## Check that it works
 
