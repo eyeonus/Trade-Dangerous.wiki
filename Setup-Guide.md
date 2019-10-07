@@ -72,7 +72,7 @@ If you are at all unsure, install your own copy of Python as an unprivileged use
 
 <a name="install" />
 
-#Installing Trade-Dangerous
+# Installing Trade-Dangerous
 
 ## Using 'pip'
 
