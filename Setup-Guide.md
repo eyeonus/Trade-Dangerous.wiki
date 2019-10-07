@@ -179,7 +179,7 @@ You can also obtain price data by:
 If you wish to use these methods you will likely need to create the base data framework, lists of ships, tradeable commodities and so forth. To do this, run the following command, to ensure you have the latest available data.
 
 ```
-$ trade.py import --plug=eddblink --options=all,solo
+$ trade.py import -P eddblink -O all,solo
 ```
 
 ### Entering your own price data
