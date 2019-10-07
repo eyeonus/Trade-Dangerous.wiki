@@ -141,21 +141,30 @@ You can explore what TD can do just by invoking the command using the help syste
 -- outputs help on the "buy" command
 
 ## Getting Data
+Before you can do anything useful with TradeDangerous, you'll need price data. Our recommended way of obtaining this is to use the included EDDBlink plugin.
 
-Before you can do anything useful with TradeDangerous, you'll need price data. Our recommended way of obtaining this is to use the included EDDBlink plugin
+The eddblink plugin has options to pull all available data into your local database.
 
-The eddblink plugin has options to pull all available data into your local database. 
+It is recommended to pass no options when running the eddblink plugin.
+By default, eddblink imports the latest available listings data, updating the item, system, and station lists, if needed, as well.
+In all cases, if the data you have gathered yourself is newer than the data from the eddblink update server, your data will be kept.
+```
+$ trade.py import -P eddblink
+```
 
-It is recommended to include the 'skipvend' option (, as for example, '-O clean,skipvend',) on slower computers when doing any run, including the first run.
+It is recommended to include the 'skipvend' option (, as for example, '-O clean,skipvend',) on slower computers when doing any run, including the first run. The 'skipvend' option tells TD not to get the data for Ship Vendors and Upgrade Vendors, two very large tables that together are larger than the entire rest of the database.
 ```
-$ trade.py import --plug=eddblink --opt=clean,skipvend
+$ trade.py import -P eddblink -O skipvend
 ```
-It is recommended to pass no options after the first run, as by default eddblink imports just the listings, (updating the item, system, and station lists if needed,) and to use '-O all' whenever changes to the game have been made (such as the addition of new ships, or the removal of commodities.)
+
+When game changes have been made, such as ships, items, etc. being added or removed from the game, it is recommended to use the 'all' option, which will cause TD to update the database to reflect those changes.
 ```
-$ trade.py import --plug=eddblink 
+$ trade.py import -P eddblink -O all
+
+or
+
+$ trade.py import -P eddblink -O all,skipvend
 ```
-This will only download files if they are newer than your current versions. 
-This is a *merge* so any local systems/stations you have added will not be lost; if you have filled in a value that is still blank/unknown in the eddb data, your value will be kept. However, if there is a conflict, for example if eddb says "Abraham Lincoln" is 150 ls-from-star and your db says it is 120, your local value will be overwritten.
 
 Other plugins are available and we include a number in the plugins directory, but they are legacy and unsupported. Feel free to try at your own risk.
 
