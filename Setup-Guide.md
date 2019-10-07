@@ -1,8 +1,10 @@
 ---
 ### Contents
-* [Windows Users](#windowsusers)
-* [Mac Users](#macusers)
-* [Linux Users](#linuxusers)
+* Installing Python
+  - [Windows Users](#windowsusers)
+  - [Mac Users](#macusers)
+  - [Linux Users](#linuxusers)
+* [Installing Trade-Dangerous ("TD")](#install)
 * [Getting Started](#gettingstarted)
 ---
 
@@ -40,56 +42,6 @@ Once the installation is complete, open a Command Prompt window (If you've never
 ![Screenshot showing python version](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/pycmd.png "Screenshot showing python version")
 (Screenshot taken using Windows 10, so it may look a little different)
 
-## Get TradeDangerous
-
-### Option 1: Download a snapshot
-
-There is no installer or auto-updated for TD because there's no ".exe" file; instead it's all Python code. If you've installed Python correctly, your system will recognize this and you'll be able to use TD without special incantations.
-
-You can download the latest snapshot from here: https://github.com/eyeonus/Trade-Dangerous  Click the "Clone or download" link and then "Download zip"
-
-This will (no surprise!) download a .zip file, extract the contents to somewhere on your system. For example C:\trade\. When you're done, if you browse to the folder, you should see a file called "trade.py" in it.
-
-The downside to this approach is that you will have to periodically refresh your copy of TD by hand (i.e., whenever there's an update to TD on github). The upside is that it requires no additional knowledge or software.
-
-### Option 2: Use GIT to pull the repository
-
-**Don't know git? Don't want to? But would like regular updates?** Check out [Atlassian Sourcetree](http://www.sourcetreeapp.com/). It's free and it makes it a breeze to use Git for basic stuff.
-
-Git users wanting to pull TD from source can clone the repository: https://github.com/eyeonus/Trade-Dangerous
-
-## Check that it works
-
-Open a Command Prompt window as above. For these notes we'll assume you unpacked TD to c:\trade, otherwise substitute the correct folder name.
-
-```
-C:\Users\UserName>
-```
-
-Change directory to the directory you put TradeDangerous in (the one with the trade.py file)
-
-```
-C:\Users\UserName> cd \trade
-C:\trade\> dir trade.py
-```
-
-Once you are in the right directory and can see "trade.py" you should be able to run the program just by typing it's name:
-
-```
-C:\trade\> trade.py
-trade.py: TradeDangerous provides a set of trade database facilities for Elite: Dangerous.
-
-Usage: trade.py <command>
-...
-```
-
-If you run into problems:
-
-- Check your directory,
-- Check your python installation
-
-Proceed to the "[Getting Started](#gettingstarted)" section below.
-
 <a name="macusers" />
 
 # Mac Users
@@ -108,33 +60,75 @@ Click on the 'Continue' button and the 'Agree' button where necessary until the 
 ![Python mac installer screen 3](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/pyinsmac.png "Python for Mac installer screen")  
 You will be asked to enter your admin password once the installation has started.
 
-## Installing TradeDangerous
 
-You can download the latest snapshot from here: https://github.com/eyeonus/Trade-Dangerous  Click the "Clone or download" link and then "Download zip".  
-This will (no surprise!) download a .zip file, which you can then extract to somewhere on your system.
-
-Alternatively you can use a git client to fetch the latest code. To avoid your experience of Elite Dangerous being "I plied the galaxy and learned to use the git command line", I recommend [Atlassian Sourcetree](http://www.sourcetreeapp.com/) as an awesome front-end for GIT. The repository is here: https://github.com/eyeonus/Trade-Dangerous.
-
-### Check that it works
-
-Open a terminal window and cd to the directory that contains the "trade.py" file from the source.  
-Once you've found it, verify that it works by typing:
-```
-$ python3.7 trade.py help
-```
-It should respond with basic usage instructions.
-
-If you have installed a different version simply change the 3.7 to the version that you just installed.
-
-Proceed to the "[Getting Started](#gettingstarted)" section below
 <a name="linuxusers" />
 
 # Linux Users
 
-No. You figure it out yourself. https://github.com/eyeonus/Trade-Dangerous  
+You're on Linux and should be able to figure it out for yourself. Your package manager probably has it in a repo.
 As a note though, do be careful. Many distributions (still!) come by default with python 2 installed.
 If you confuse your system into trying to use a new python install, many things can and will break, for example, on Redhat or Centos your package manager (yum) will die.  
 If you are at all unsure, install your own copy of Python as an unprivileged user.
+
+<a name="install" />
+
+#Installing Trade-Dangerous
+
+## Using 'pip'
+
+Once Python3.* is installed, TD can be installed using 'pip':
+`pip install tradedangerous`
+
+'pip' can also upgrade existing installations when a new version is released:
+`pip install --upgrade tradedangerous`
+
+When installed in this manner, TD can be run while in any directory, the current working directory ("CWD") is assumed to be the place to store TD's data.
+Running TD from a different CWD will create a new database in the new CWD unless TD is specifically told otherwise using the command line arguments.
+The command to run TD when installed via 'pip' is `trade`, followed by the command line options desired.
+
+## 'Portable'
+A 'portable' installation can be obtained in either of two ways:
+
+You can download the latest snapshot from here: https://github.com/eyeonus/Trade-Dangerous
+Click the "Clone or download" link and then "Download zip"
+This will (no surprise!) download a .zip file, extract the contents to somewhere on your computer.
+
+Alternatively you can use a git client to fetch the latest code.
+The repository is here: https://github.com/eyeonus/Trade-Dangerous
+For those who would like a graphical interface to git, we recommend [Atlassian Sourcetree](http://www.sourcetreeapp.com/) as an awesome front-end for GIT. 
+
+'Portable' installations can be installed onto a portable device and be run on any machine with access to that device and the ability to execute Python3 code.
+In order to run TD when installed in the 'portable' manner, the CWD *must* be the folder that contains the file 'trade.py'.
+The command to run TD when installed in the 'portable' manner is `trade.py`, followed by the command line options desired.
+If that command does not work, it may be `python trade.py`.
+If even that does not work, it may also require the version number, such as `python37 trade.py` or `python2.7 trade.py`
+
+## Check that it works
+
+For the sake of convenience, by convention all example commands will use `trade.py`. Your command may differ depending on how you installed TD and which OS you are using, as detailed above.
+
+Open the command line window, using whichever you prefer of PowerShell, Command Prompt, Terminal, etc.
+
+If using a 'portable' installation, navigate to the folder it is installed in, using `cd <path to TD's installation folder>`.
+If using a 'pip' installation, navigate to the folder you desire to have TD build the database within.
+In both cases this will be referred to as the "TD folder".
+
+While in the "TD folder", run TD:
+
+```
+> trade.py
+trade.py: TradeDangerous provides a set of trade database facilities for Elite: Dangerous.
+
+Usage: trade.py <command>
+...
+```
+
+The help text for TD should be printed in your command line window.
+
+If you run into problems:
+
+- Check your directory
+- Check your python installation
 
 <a name="gettingstarted" />
 
@@ -142,13 +136,11 @@ If you are at all unsure, install your own copy of Python as an unprivileged use
 
 You can explore what TD can do just by invoking the command using the help system.
 
-```
-$ trade.py --help
-# outputs general trade.py help
+`trade.py` or `trade.py --help`
+-- outputs general trade.py help
 
-$ trade.py buy --help
-# outputs help on the "buy" command
-```
+`trade.py buy` or `trade.py buy --help`
+-- outputs help on the "buy" command
 
 ## Getting Data
 
