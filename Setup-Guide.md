@@ -10,9 +10,7 @@
 
 <a name="windowsusers" />
 
-# Windows Users
-
-## Install Python
+## Windows Users
 
 At the time of writing, the current version of Python is 3.6.5.  
 Trade Dangerous *should* also work with versions of Python higher than 3.6.5, but the **absolute minimum** version is 3.4.2. Trade dangerous will not work with any version earlier than this.  
@@ -44,7 +42,7 @@ Once the installation is complete, open a Command Prompt window (If you've never
 
 <a name="macusers" />
 
-# Mac Users
+## Mac Users
 
 ### OSX and Python 3.4.2
 
@@ -63,7 +61,7 @@ You will be asked to enter your admin password once the installation has started
 
 <a name="linuxusers" />
 
-# Linux Users
+## Linux Users
 
 You're on Linux and should be able to figure it out for yourself. Your package manager probably has it in a repo.
 As a note though, do be careful. Many distributions (still!) come by default with python 2 installed.
