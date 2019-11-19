@@ -96,6 +96,8 @@ The repository is here: https://github.com/eyeonus/Trade-Dangerous
 For those who would like a graphical interface to git, we recommend [Atlassian Sourcetree](http://www.sourcetreeapp.com/) as an awesome front-end for GIT. 
 
 'Portable' installations can be installed onto a portable device and be run on any machine with access to that device and the ability to execute Python3 code.
+TD has a gui mode `trade.py gui` that depends on the python module "appJar". When TD is installed using pip this dependency is automatically taken care of, but that is not the case with portable installations. Please keep this in mind.
+
 In order to run TD when installed in the 'portable' manner, the CWD *must* be the folder that contains the file 'trade.py'.
 The command to run TD when installed in the 'portable' manner is `trade.py`, followed by the command line options desired.
 If that command does not work, it may be `python trade.py`.
