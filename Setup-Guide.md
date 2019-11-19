@@ -25,7 +25,7 @@ You can install this a number of ways, but we recommend the following if possibl
 
 ![Python installer screen 1](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/pyins1.png "Python installer screen 1")
 
-All boxes will likely be ticked on the next screen. In particular ensure pip is ticked. This is not currently a requirement for TD, but may well save you from a headache later if you use other python apps, or something changes with TD.
+All boxes will likely be ticked on the next screen. In particular ensure pip is ticked.
 
 ![Python installer screen 2](https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/pyins2.png "Python installer screen 2")
 
@@ -80,7 +80,7 @@ Once Python3.* is installed, TD can be installed using 'pip':
 'pip' can also upgrade existing installations when a new version is released:
 `pip install --upgrade tradedangerous`
 
-When installed in this manner, TD can be run while in any directory, the current working directory ("CWD") is assumed to be the place to store TD's data.
+When installed in this manner, TD can be run while in any directory, and the directory it is being run from, also known as the current working directory ("CWD"), is assumed to be the place to store TD's data.
 Running TD from a different CWD will create a new database in the new CWD unless TD is specifically told otherwise using the command line arguments.
 The command to run TD when installed via 'pip' is `trade`, followed by the command line options desired.
 
