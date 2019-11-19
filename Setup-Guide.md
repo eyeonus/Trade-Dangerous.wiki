@@ -176,11 +176,12 @@ You can also obtain price data by:
 2. Obtaining a ".prices" file from a friend.
 3. Downloading a crowd-sourced ".prices" file.
 
-If you wish to use these methods you will likely need to create the base data framework, lists of ships, tradeable commodities and so forth. To do this, run the following command, to ensure you have the latest available data.
+If you wish to use these methods you will need to create the base data framework, lists of ships, tradeable commodities and so forth. TD does not come with a pre-built database and will not work without first building one. To do this, run the following command, to ensure you have the latest available data.
 
 ```
 $ trade.py import -P eddblink -O all,solo
 ```
+The 'all' option downloads all the data that's needed for TD to work correctly, while the 'solo' option prevents the EDDBlink plugin from downloading any crowd-sourced market data. Refer to [the EDDBLink documentation](https://github.com/eyeonus/Trade-Dangerous/wiki/Plugin-Options#eddblink) for more details on how to use EDDBlink.
 
 ### Entering your own price data
 
