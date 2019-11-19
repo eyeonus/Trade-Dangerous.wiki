@@ -196,12 +196,14 @@ EDMC will then create .prices files as you fly, which can be imported with
 $ trade.py import myfile.prices
 ```
 
+.prices files can be imported in bulk, rather than only one at a time, with the [EDMC_batch](https://github.com/eyeonus/Trade-Dangerous/wiki/Plugin-Options#edmc_batch) import plugin.
+
 Some third party groups may maintain .prices files which you can download and import in the same way. 
 
 The import command will also accept a URL, if you know of a source of .prices information kept online, for example:
 
 ```
-$ trade.py import http://elite.ripz.org/files/TradeDangerous.prices
+$ trade.py import http:///elite.tromador.com/files/TradeDangerous.prices
 ```
 (This example prices file is semi static but will probably work unless a megaship has recently moved).
 
