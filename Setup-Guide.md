@@ -72,7 +72,7 @@ If you are at all unsure, install your own copy of Python as an unprivileged use
 
 # Installing Trade-Dangerous
 
-## Using 'pip'
+## Using 'pip' (recommended)
 
 Once Python3.* is installed, TD can be installed using 'pip':
 `pip install tradedangerous`
