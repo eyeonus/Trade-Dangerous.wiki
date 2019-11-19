@@ -97,7 +97,7 @@ For those who would like a graphical interface to git, we recommend [Atlassian S
 
 'Portable' installations can be installed onto a portable device and be run on any machine with access to that device and the ability to execute Python3 code.
 
-TD has a gui mode `trade.py gui` that depends on the python module "[appJar](https://github.com/jarvisteach/appJar)", and as such TD will crash if that module is not installed. When TD is installed using pip this dependency is automatically taken care of, but that is not the case with portable installations. Please keep this in mind. It is possible to put the appJar module into a portable TD installation, however, how to do this is beyond the scope of this document.
+TD has a gui mode `trade.py gui` that depends on the python module "[appJar](https://github.com/jarvisteach/appJar)", and as such TD will crash if that module is not installed. When TD is installed using pip this dependency is automatically taken care of, but that is not the case with portable installations. Please keep this in mind. It is possible to put the appJar module into a portable TD installation so that it does not need to be installed via pip when running on a new machine, however, how to do this is beyond the scope of this document.
 
 In order to run TD when installed in the 'portable' manner, the CWD *must* be the folder that contains the file 'trade.py'.
 The command to run TD when installed in the 'portable' manner is `trade.py`, followed by the command line options desired.
