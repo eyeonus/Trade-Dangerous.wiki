@@ -88,7 +88,8 @@ The command to run TD when installed via 'pip' is `trade`, followed by the comma
 A 'portable' installation can be obtained in either of two ways:
 
 You can download the latest snapshot from here: https://github.com/eyeonus/Trade-Dangerous
-Click the "Clone or download" link and then "Download zip"
+Click the "Clone or download" link and then "Download zip".
+
 This will (no surprise!) download a .zip file, extract the contents to somewhere on your computer.
 
 Alternatively you can use a git client to fetch the latest code.
