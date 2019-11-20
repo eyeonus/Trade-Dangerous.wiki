@@ -5,7 +5,7 @@
 
 # EDDBlink
 EDDBlink updates market data using mirrored copies of EDDB's api files & collected data from an
-EDDN listener, currently running on [Tromador's server](http://elite.ripz.org/ "Tromador's Trading Dangerously").
+EDDN listener, currently running on [Tromador's server](http://elite.tromador.com/ "Tromador's Trading Dangerously").
 
 If for any reason the EDDBlink server goes down it will automatically fallback to downloading directly from EDDB.io's API.
 
