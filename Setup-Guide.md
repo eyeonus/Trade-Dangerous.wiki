@@ -179,7 +179,7 @@ Keep in mind the files that are stored here are useful both in terms of not havi
 the database if using a new container, as well as making TD-generated files which are intended
 for the user to be able to access, able to be accessed outside of the container.
 
-Note that this method has been tested as working on Linux and /not/ working on Windows
+Note that this method has been tested as working on Linux and *not* working on Windows
 by eyeonus. On Windows it is possible to run the CLI version in interactive mode, but
 the GUI fails for reasons beyond the scope of this document. If you want to try to get
 the GUI working on a Windows Docker install, you're on your own, but do tell us how you
