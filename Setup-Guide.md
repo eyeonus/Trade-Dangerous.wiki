@@ -5,6 +5,7 @@
   - [Mac Users](#macusers)
   - [Linux Users](#linuxusers)
 * [Installing Trade-Dangerous ("TD")](#install)
+* [Installing TD with Docker](#docker)
 * [Getting Started](#gettingstarted)
 ---
 
@@ -131,6 +132,63 @@ If you run into problems:
 
 - Check your directory
 - Check your python installation
+
+<a name="docker" />
+
+## Installing TD with Docker
+Copy the following files to your computer:
+
+Dockerfile:
+
+```
+FROM python:3.6
+ENV DISPLAY=host.docker.internal:0 TD_DATA=/home/traded/data TD_TMP=/home/traded/tmp
+RUN pip install --upgrade tradedangerous
+RUN trade import -P eddblink -O skipvend
+ENTRYPOINT [ "trade", "gui"]
+
+```
+
+docker-compose.yml
+
+```
+version: "2"
+services:
+  td:
+    image: trade-dangerous:local
+    build:
+      context: .
+    network_mode: host
+    volumes: 
+      - $HOME/traded:/home/traded:rw
+      - $HOME/.Xauthority:/root/.Xauthority:rw
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    environment: 
+      - DISPLAY=${HOSTNAME}:0
+
+```
+
+Open a terminal at the location you have the above files and run `docker-compose up`.
+Once installation has finished, a TD GUI window will open.
+
+TD data will be stored in your $HOME, under the 'traded' folder.
+You can change this to any location you like by changing the '$HOME/traded' part of the
+first 'volumes' entry to your desired location.
+
+Keep in mind the files that are stored here are useful both in terms of not having to rebuild
+the database if using a new container, as well as making TD-generated files which are intended
+for the user to be able to access, able to be accessed outside of the container.
+
+Note that this method has been tested as working on Linux and /not/ working on Windows
+by eyeonus. On Windows it is possible to run the CLI version in interactive mode, but
+the GUI fails for reasons beyond the scope of this document. If you want to try to get
+the GUI working on a Windows Docker install, you're on your own, but do tell us how you
+succeeded if you manage to.
+
+Reported as working on Mac as well by jonathan-irvin.
+
+
+Installation issues
 
 <a name="gettingstarted" />
 
