@@ -187,9 +187,6 @@ succeeded if you manage to.
 
 Reported as working on Mac as well by jonathan-irvin.
 
-
-Installation issues
-
 <a name="gettingstarted" />
 
 # Getting Started
