@@ -83,8 +83,9 @@ Once Python3.* is installed, TD can be installed using 'pip':
 
 When installed in this manner, TD can be run while in any directory, and the directory it is being run from, also known as the current working directory ("CWD"), is assumed to be the place to store TD's data.
 Running TD from a different CWD will create a new database in the new CWD unless TD is specifically told otherwise using the command line arguments.
-The command to run TD when installed via 'pip' is `trade`, followed by the command line options desired.
 
+### IMPORTANT: 
+For pip installs,you use the command `trade` followed by the command line options desired.
 ## 'Portable'
 A 'portable' installation can be obtained in either of two ways:
 
