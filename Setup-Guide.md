@@ -86,6 +86,7 @@ Running TD from a different CWD will create a new database in the new CWD unless
 
 ### IMPORTANT: 
 For pip installs,you use the command `trade` followed by the command line options desired.
+
 ## 'Portable'
 A 'portable' installation can be obtained in either of two ways:
 
@@ -109,7 +110,7 @@ If even that does not work, it may also require the version number, such as `pyt
 
 ## Check that it works
 
-For the sake of convenience, by convention all example commands will use `trade.py`. Your command may differ depending on how you installed TD and which OS you are using, as detailed above.
+For the sake of convenience, by convention all example commands will use `trade.py`. Your command may differ depending on how you installed TD and which OS you are using, as detailed above, e.g. `trade` rather than `trade.py`.
 
 Open the command line window, using whichever you prefer of PowerShell, Command Prompt, Terminal, etc.
 
