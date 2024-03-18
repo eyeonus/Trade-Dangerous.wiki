@@ -3,6 +3,26 @@
 #### If anything bad happens as a result of using them, your data gets ruined, or your dog gets pregnant, please don't ask us for help. If anyone wants to assume responsibility for any given plugin, we will be glad to consider it supported.
 ---
 
+# Spansh
+
+The Spansh plugin imports market data from https://spansh.co.uk/dumps/galaxy_stations.json.gz.
+
+## Basic Usage
+
+```bash
+# download the data from the default location:
+$ trade import -P spansh
+
+# download the data from an alternate location:
+$ trade import -P spansh -O url=https://example.com/alternate/source/galaxy_stations.json
+
+# import the data from a previously downloaded file:
+$ trade import -P spansh -O file=previously/downloaded/galaxy_stations.json
+
+# increase verbosity (use `-vv` for even more details):
+$ trade import -P spansh -v
+```
+
 # EDDBlink
 EDDBlink updates market data using mirrored copies of EDDB's api files & collected data from an
 EDDN listener, currently running on [Tromador's server](http://elite.tromador.com/ "Tromador's Trading Dangerously").
