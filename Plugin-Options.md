@@ -18,9 +18,6 @@ $ trade import -P spansh -O url=https://example.com/alternate/source/galaxy_stat
 
 # import the data from a previously downloaded file:
 $ trade import -P spansh -O file=previously/downloaded/galaxy_stations.json
-
-# increase verbosity (use `-vv` for even more details):
-$ trade import -P spansh -v
 ```
 
 # EDDBlink
