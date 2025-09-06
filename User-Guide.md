@@ -557,7 +557,7 @@ One way to do this is to use the [Elite Dangerous Market Connector (EDMC)](https
 ```
 trade.py import mystation.prices
 ```
-or multiple files at once using the edmc_batch import plugin:
+or multiple files at once using the [edmc_batch import plugin](https://github.com/eyeonus/Trade-Dangerous/wiki/Plugin-Options#edmc_batch):
 ```
 trade.py import -P edmc_batch -O folder=C:\Users\eyeonus\Documents\EDMC
 ```
