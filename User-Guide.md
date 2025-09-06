@@ -553,11 +553,14 @@ I would recommend getting used to trade.py without that first.
 # Adding or Changing Local Price Data
 
 Some Commanders may well wish to use TD to keep track of their own price data, without using crowdsourced data such as is available via eddb and similar.  
-One way to do this is to use the [Elite Dangerous Market Connector (EDMC)](https://github.com/Marginal/EDMarketConnector "EDMC") to automatically create 
-.prices files for every station you visit, which you can add to the database using the import command, either for each file or using wildcards
-
-    trade.py import mystation.prices
-	trade.py import *.prices
+One way to do this is to use the [Elite Dangerous Market Connector (EDMC)](https://github.com/Marginal/EDMarketConnector "EDMC") to automatically create .prices files for every station you visit, which you can add to the database using the import command, either for each file individually:
+```
+trade.py import mystation.prices
+```
+or multiple files at once using the edmc_batch import plugin:
+```
+trade.py import -P edmc_batch -O folder=C:\Users\eyeonus\Documents\EDMC
+```
 
 ## Other ways of editing Price Data
 
