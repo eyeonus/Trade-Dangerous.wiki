@@ -13,10 +13,10 @@
 
 ## Windows Users
 
-At the time of writing, the current version of Python is 3.6.5.  
-Trade Dangerous *should* also work with versions of Python higher than 3.6.5, but the **absolute minimum** version is 3.4.2. Trade dangerous will not work with any version earlier than this.  
+At the time of writing, the current version of Python is 3.14.0 
+Trade Dangerous *should* also work with versions of Python higher than 3.10.0. Trade dangerous will not work with any version earlier than this.  
 
-The 64-bit version is recommended, don't be confused by the filename, the amd64 release is for all 64-bit processors.
+The 64-bit version is recommended, no idea if it will even work with the 32-bit.
 You can obtain the Python installer here: https://www.python.org/downloads/  
 
 You can install this a number of ways, but we recommend the following if possible
@@ -143,7 +143,7 @@ Copy the following files to your computer:
 Dockerfile:
 
 ```
-FROM python:3.6
+FROM python:3.12
 ENV DISPLAY=host.docker.internal:0 TD_DATA=/home/traded/data TD_TMP=/home/traded/tmp
 RUN pip install --upgrade tradedangerous
 RUN trade import -P eddblink -O skipvend
