@@ -1,207 +1,266 @@
 ---
-### Currently the only supported plugins are EDDBlink and EDMC_batch. Others are included 'as is'. 
-#### If anything bad happens as a result of using them, your data gets ruined, or your dog gets pregnant, please don't ask us for help. If anyone wants to assume responsibility for any given plugin, we will be glad to consider it supported.
+### Currently supported TD import plugins are `eddblink` and `spansh`.
+#### For nearly all end users, `eddblink` is the recommended choice.
+#### `spansh` is fully supported and an important current part of the TD ecosystem, especially for bulk/server-side authoritative imports, but it is usually slower and less convenient for ordinary user machines.
+#### `edmc_batch` still works for legacy `.prices` workflows, but it is deprecated. Solo players (people who only want TD to reflect their own travels) should now prefer [bgol's UpdateTD plugin](https://github.com/bgol/bgol) for [EDMarketConnector (EDMC)](https://github.com/EDCD/EDMarketConnector).
+#### Other plugins are included "as is". If anything bad happens as a result of using them, your data gets ruined, or your dog gets pregnant, please don't ask us for help.
 ---
 
-# Spansh
+You can get plugin-specific help at any time with:
 
-The Spansh plugin imports market data from https://spansh.co.uk/dumps/galaxy_stations.json.gz.
-
-## Basic Usage
-
-```bash
-# download the data from the default location:
-$ trade import -P spansh
-
-# download the data from an alternate location:
-$ trade import -P spansh -O url=https://example.com/alternate/source/galaxy_stations.json
-
-# import the data from a previously downloaded file:
-$ trade import -P spansh -O file=previously/downloaded/galaxy_stations.json
-```
+    trade.py import -P <plugin> -O help
 
 # EDDBlink
-EDDBlink updates market data using mirrored copies of EDDB's api files & collected data from an
-EDDN listener, currently running on [Tromador's server](http://elite.tromador.com/ "Tromador's Trading Dangerously").
 
-If for any reason the EDDBlink server goes down it will automatically fallback to downloading directly from EDDB.io's API.
+Despite the historical name, `eddblink` no longer talks to EDDB. The old EDDB website is now defunct, but we continued to supply files in the same format, so that users could continue with their existing workflow. This has now become our standard import plugin and we've kept the name.
+It updates TD using data files served from [Tromador's Trading Dangerously server](https://elite.tromador.com/), including listings derived from TD's current import pipeline.
+
+For nearly all end users, this is the recommended import plugin.
 
 ### Basic usage:
 
     trade.py import -P eddblink
-      This will check for and import new data from EDDB. If
-      you have newer data of your own, it will not be overwritten.
+      The normal/recommended update path for most users.
 
     trade.py import -P eddblink -O all
-      Starts by checking for new Systems, Stations, ShipVendors, etc,
-      listed in the ".json" files mirrored from EDDB by Tromador
-      Then imports prices from Tromador's EDDBlink server.
+      Refresh everything from the current server-side dump files.
 
-It is recommended to include the 'skipvend' option (, as for example, '-O clean,skipvend',) on slower computers when doing any run, including the first run.
- 
-It is recommended to pass no options after the first run, as by default eddblink imports just the listings, (updating the item, system, and station lists if needed,) and to use '-O all' whenever changes to the game have been made (such as the addition of new ships, or the removal of commodities).
+    trade.py import -P eddblink -O all,skipvend
+      Like `-O all`, but skips the vendor tables. This can help on slower machines.
 
-'-O clean' will COMPLETELY WIPE the database and rebuild it from scratch using the downloaded dump files. This may be useful if your database has become corrupted for any reason.
+    trade.py import -P eddblink -O clean,skipvend
+      Wipes the database and rebuilds it from the downloaded files.
+      This is the "nuclear option" and is only for when you really mean it.
 
-### Options (-O):
+    trade.py import -P eddblink -O solo
+      Refreshes the static/reference data without downloading crowd-sourced
+      market listings.
 
-	item:         Regenerate Categories and Items using latest commodities.json dump.
-	system:       Regenerate Systems using latest system-populated.jsonl dump.
-	station:      Regenerate Stations using latest stations.jsonl dump. (Implies '-O system')
-	ship:         Regenerate Ships using latest coriolis.io json dump.
-	shipvend:     Regenerate ShipVendors using latest stations.jsonl dump. (Implies '-O system,station,ship')
-	upgrade:      Regenerate Upgrades using latest modules.json dump
-	upvend:       Regenerate UpgradeVendors using latest stations.jsonl dump. (Implies '-O system,station,upgrade')
-	listings:     Update market data using latest listings.csv dump. (Implies '-O item,system,station')
-	all:          Update everything with latest dumpfiles. (Regenerates all tables)
-	clean:        Erase entire database and rebuild from empty. (Regenerates all tables.)
-	skipvend:     Don't regenerate ShipVendors or UpgradeVendors. (Supercedes '-O all', '-O clean').
-	force:        Force regeneration of selected items even if source file not updated since previous run.
-				  (Useful for updating Vendor tables if they were skipped during a '-O clean' run.)
-	fallback:     Fallback to using EDDB.io if Tromador's server isn't working.
-	solo:         Don't download crowd-sourced market data. (Implies '-O skipvend'. Supercedes '-O all', '-O clean', '-O listings'.)
+## Recommended usage
+
+For most users:
+
+    trade.py import -P eddblink
+
+That is usually all you need.
+
+Use `-O all` when there have been significant game-data changes, or when you want to force a full metadata refresh.
+
+On slower computers, `skipvend` can save a lot of time.
+
+`-O clean` completely rebuilds the database from scratch. Use it only if you really want to wipe and rebuild everything.
+
+`-O solo` is for users who do not want crowd-sourced market listings. If you are building a personal database from your own travels, that can be useful for the static tables, but for the actual market-data workflow we now recommend EDMC + UpdateTD instead of the old `.prices` path.
+
+### Options (-O)
+
+    item
+      Update Items from the current server files.
+      (Implies `system,station`.)
+
+    rare
+      Update RareItems from the current server files.
+      (Implies `system,station`.)
+
+    ship
+      Update Ships from the current server files.
+
+    upgrade
+      Update Upgrades from the current server files.
+
+    system
+      Update Systems from the current server files.
+
+    station
+      Update Stations from the current server files.
+      (Implies `system`.)
+
+    shipvend
+      Update ShipVendors from the current server files.
+      (Implies `system,station,ship`.)
+
+    upvend
+      Update UpgradeVendors from the current server files.
+      (Implies `system,station,upgrade`.)
+
+    listings
+      Update market data from the current listings dump.
+      (Implies `item,system,station`.)
+
+    all
+      Update everything from the current dump files.
+
+    clean
+      Erase the database and rebuild it from scratch from the current dump files.
+
+    skipvend
+      Skip ShipVendor and UpgradeVendor regeneration.
+
+    force
+      Force regeneration even if TD thinks the source files have not changed.
+
+    purge
+      Remove empty systems that previously held fleet carriers.
+
+    optimize
+      Vacuum/optimize the database after processing.
+
+    solo
+      Do not download crowd-sourced market data.
+      (Also implies `skipvend` and overrides `all`, `clean`, and `listings`.)
+
+    7days
+      Ignore listing data older than 7 days and expire old records after import.
+
+    units
+      Treat listing entries with zero units as unavailable, zeroing the corresponding
+      demand/supply price.
+
+# Spansh
+
+The Spansh plugin imports market/station data from the Spansh galaxy dump, currently:
+
+<https://downloads.spansh.co.uk/galaxy_stations.json>
+
+`spansh` is fully supported.
+
+It is an important part of the modern TD ecosystem, especially for bulk refreshes, server-side processing, and authoritative resets of data. It is not, however, usually the best choice for ordinary end users: the dump is very large, imports can take a long time, and `eddblink` is a better fit for most day-to-day use.
+
+## Basic Usage
+
+```bash
+# download and import the current dump from the default location:
+trade.py import -P spansh
+
+# download the data from an alternate location:
+trade.py import -P spansh -O url=https://example.com/alternate/source/galaxy_stations.json
+
+# import the data from a previously downloaded file:
+trade.py import -P spansh -O file=previously/downloaded/galaxy_stations.json
+
+# ignore service entries older than a given number of days:
+trade.py import -P spansh -O maxage=7
+```
+
+## Notes
+
+- For most users, prefer `eddblink`.
+- `spansh` is still a perfectly valid import path if you explicitly want a full bulk import from the Spansh dump.
+- Advanced/server-oriented options exist; use `trade.py import -P spansh -O help` for the current full list.
+
+## Common Options (-O)
+
+    url=<URL>
+      Download the dump from the specified URL instead of the default one.
+
+    file=<PATH>
+      Import from a local dump file instead of downloading it.
+
+    maxage=<days>
+      Skip per-service data older than the specified age in days.
+
+Everything else should be considered advanced/special-purpose; use `-O help` if you need it.
 
 # EDMC_Batch
-This plugin is designed to import multiple Elite Dangerous Market Connector .prices files all at once, either by passing it a list of files, a folder containing multiple files, or both. The plugin only works with files that contain one and only one station per file, such as EDMC generates.
 
-Accepts two options: "files", a ';' separated list of files; and "folder", which contains a single path. For both options, if the folder or any of the files have one or more spaces in the path, the entirety must be enclosed in quotes.
+`edmc_batch` exists to support the old `.prices` workflow.
 
-Examples:
-```
+This is mainly relevant for so-called "solo" players: people who do not want a large shared market database and instead want TD to reflect only their own travels and discoveries.
+
+[EDMarketConnector (EDMC)](https://github.com/EDCD/EDMarketConnector) can still read market data from the game and write `.prices` files from it. Those files can then be imported into TD.
+
+That workflow still works, but it is now considered deprecated.
+
+## Strong Recommendation For Solo Players
+
+If you want a TD database built from your own journeys rather than from crowd-sourced listings, the preferred modern solution is now [UpdateTD](https://github.com/bgol/UpdateTD), Bernd "Gazelle" Gollesch's EDMC plugin.
+
+It updates a TD database directly, without using `.prices` as an intermediate format, and is the route we now recommend to solo/self-curated users.
+
+Use `edmc_batch` only if you specifically want or need the older `.prices` workflow.
+
+## What `edmc_batch` does
+
+This plugin imports multiple EDMC-generated `.prices` files at once, either by passing:
+
+- a list of files,
+- a folder containing multiple files,
+- or both.
+
+It only works with files that contain one and only one station per file, which is the format EDMC typically generates.
+
+If you only have a single `.prices` file, you do not need `edmc_batch`; you can just use the normal import command:
+
+    trade.py import somefile.prices
+
+## Options
+
+`edmc_batch` accepts two options:
+
+    files
+      A `;` separated list of `.prices` files to import.
+
+    folder
+      A folder containing `.prices` files to import.
+
+For both options, if the folder or any of the files contain spaces in the path, quote the whole value.
+
+## Examples
+
+```bash
 trade.py import -P edmc_batch -O files=test.prices
 trade.py import -P edmc_batch -O files=test.prices;..\test2\test2.prices
 trade.py import -P edmc_batch -O files="test.prices;..\test2\test2.prices;..\test3\test with space.prices"
 trade.py import -P edmc_batch -O folder=C:\Users\eyeonus\Documents\EDMC
 trade.py import -P edmc_batch -O folder="L:\custom EDMC logging folder"
-trade.py import -P edmc_batch -O folder=C:\Users\eyeonus\Documents\EDMC files="test.prices;..\test2\test2.prices;..\test3\test with space.prices"
+trade.py import -P edmc_batch -O folder=C:\Users\eyeonus\Documents\EDMC -O files="test.prices;..\test2\test2.prices;..\test3\test with space.prices"
 ```
-## Elite Dangerous Mobile API import plugin:
 
-Frontier provides an API for their mobile app. This can be used to report accurate information about your currently docked station such as market prices, shipyard, and other station information. The "edapi" plugin provides a way to accurately import this information into your prices file and optionally report the market prices to EDDN.
+# Other plugins
 
-### Basic usage:
+A few other import plugins are still present in the repository, but they are not supported.
 
-    trade.py import --plug edapi
-      This will query the API for information abotu your currently docked
-      station and import any market prices and shipyard information
-      available. You will be prompted to enter any missing station information.
+If they work for you, great. If they don't, you are very much on your own.
 
-    trade.py imp -P edapi -O eddn
-      This will do the same thing, but also post your market, shipyard, and
-      outfitting modules to EDDN.
+## `journal`
 
-    trade.py imp -P edapi -O test=tmp/profile.20160707_202255.json
-      This will load a API-response from the given file and work with that
-      instead of querying to the companion API. If the EDDN option is also
-      given, it will use the "test" schema instead of the production one
-      and print out the sent message(s).
+`journal` reads the local live market JSON and imports the values it finds.
 
-### Options (-O):
+Basic usage:
 
-    csvs:  Merge shipyards into ShipVendor.csv.
-    edcd:  Call the EDCD plugin first (see below).
-    eddn:  Post market, shipyard and outfitting to EDDN.
-    name:  Do not obfuscate commander name for EDDN submit.
-    save:  Save the API response (tmp/profile.YYYYMMDD_HHMMSS.json).
-    test:  Test the plugin with a json file (test=[FILENAME]).
-    warn:  Ask for station update if a API<->DB diff is encountered.
-    login: Ask for login credentials.
+    trade.py import -P journal
 
-## Elite Dangerous netLog parser import plugin:
+It does not support any plugin options.
 
-Elite Dangerous writes a logfile which includes the name and position data of the system you are in.
+## `edcd`
 
-This plugin tries to extract these information and store it in the database.
+`edcd` downloads and processes EDCD CSV files.
 
-In order do find the log files, the environment variable "FDEVLOGDIR" must be set to the correct path. Take a look at 'scripts/README.txt' how the varibale "TRADEDIR" is set and just do it for "FDEVLOGDIR".
+Basic usage:
 
-- Q: And how do I find the correct path?
-- A: Yeah, well, that depends on your installation. Take a look at the **NetLog** entry from the [Frontier support FAQ](https://support.frontier.co.uk/kb/faq.php?id=108)
+    trade.py import -P edcd -O csvs
 
-### Basic usage:
+Supported options are:
 
-    trade.py import --plug netlog
-      This will parse all found netlog files and adds new systems to the database.
+    local
+      Use local EDCD CSV files.
 
-    trade.py import --plug netlog -O last
-      This will parse the newest netlog file and adds new systems to the database.
+    shipyard
+      Download/process `shipyard.csv`.
 
-    trade.py imp -P netlog -O show
-      This will parse all found netlog files but will only display the new systems
-      without adding them to the database.
+    commodity
+      Download/process `commodity.csv`.
 
-    trade.py imp -P netlog -O date=2016-01,last
-      This will parse the newest netlog file from January 2016 and adds new systems
-      to the database.
-      The date given can be given in the form [YY]YY[-MM[-DD]]. Year is mandatory
-      in 2- or 4-digit form, month and day are optional 2-digits, separator
-      is the hyphen "-".
+    outfitting
+      Download/process `outfitting.csv`.
 
-### Options (-O):
+    csvs
+      Download/process all supported EDCD CSV files.
 
-    last:  Only parse the last (newest) netLog file.
-    date:  Only parse netLog files from date, format=[YY]YY[-MM[-DD]].
-    show:  Only show the system name and position. Don't update the DB.
+For normal users, this plugin should not be necessary. Current supported workflows already ship the needed reference data through the supported import paths.
 
-    (All options can be combined.)
+## Older docs and removed plugins
 
-## Elite Dangerous Journal parser import plugin:
+Older copies of this page may mention plugins such as `edapi` or `netlog`.
 
-Elite Dangerous writes a journal-file which includes system and station data.
-
-This plugin tries to extract these information and store them in the database.
-
-In order do find the log files, the environment variable "FDEVJRNDIR" must be set to the correct path. Take a look at 'scripts/README.txt' how the varibale "TRADEDIR" is set and just do it for "FDEVJRNDIR".
-
-- Q: And how do I find the correct path?
-- A: The journal files are written into the user's Saved Games folder, eg, for Windows: `C:\Users\[User Name]\Saved Games\Frontier Developments\Elite Dangerous`
-
-### Basic usage:
-
-    trade.py import --plug journal
-      This will parse all found journal files and adds new systems/stations
-      to the database and maybe update some station data.
-
-    trade.py import --plug journal -O last
-      This will parse the newest journal file and adds new systems/stations
-      to the database and maybe update some station data.
-
-    trade.py imp -P journal -O show
-      This will parse all found journal files but will only display new systems
-      and stations without adding them to the database.
-
-    trade.py imp -P journal -O date=2017-05,last
-      This will parse the newest journal file from May 2017 and adds new
-      systems/stations to the database and maybe update some station data.
-      The date given can be given in the form [YY]YY[-MM[-DD]]. Year is mandatory
-      in 2- or 4-digit form, month and day are optional 2-digits, separator
-      is the hyphen "-".
-
-### Options (-O):
-
-    last:  Only parse the last (newest) Journal file.
-    date:  Only parse Journal files from date, format=[YY]YY[-MM[-DD]].
-    show:  Only show the system or station. Don't update the DB.
-
-    (All options can be combined.)
-
-## Elite Dangerous Community Developers (EDCD) import plugin:
-
-In the provided API for their mobile app Frontier sends IDs. These IDs are unique and could be used to map the FDevIDs to internal database names (or IDs). This plugin synchronises the FDevIDs (from EDCD) with the TD database, which should help the EDAPI (and the included EDDN) to be more accurate.
-
-### Basic usage:
-
-    trade.py import --plug edcd
-      This does nothing.
-
-    trade.py imp -P edapi -O csvs
-      This will download all three (shipyard, commodity, outfitting) FDevIDs
-      CSV-files and import them into the database.
-
-### Options (-O):
-
-    local:      Use local EDCD CSV-files.
-    shipyard:   Download and process EDCD shipyard.csv
-    commodity:  Download and process EDCD commodity.csv
-    outfitting: Download and process EDCD outfitting.csv
-    csvs:       Download and process all EDCD CSV-files.
+Those are not current TD import plugins and should be considered obsolete for present-day TD documentation.
