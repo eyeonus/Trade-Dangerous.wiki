@@ -1,15 +1,49 @@
-## Core Pages
+## [Home](Home)
 
-- [Home](Home)
-- [Setup Guide](Setup-Guide)
-- [Command Line Options](Command-Line-Options)
-- [Plugin Options](Plugin-Options)
-- [Graphical User Interface](Graphical-User-Interface)
+## [Setup Guide](Setup-Guide)
+- [Windows Python Install](Setup-Guide#windows-python-install)
+- [Install Trade Dangerous](Setup-Guide#install-trade-dangerous)
+- [Running Trade Dangerous](Setup-Guide#running-trade-dangerous)
+- [Get Market Data](Setup-Guide#get-market-data)
+- [Upgrading](Setup-Guide#upgrading)
+- [Python 3.14 Warning](Setup-Guide#python-314-warning)
+- [Solo Stuff](Setup-Guide#solo-stuff)
+- [Mac/Linux](Setup-Guide#maclinux)
+- [Virtual Environment Stuff](Setup-Guide#virtual-environment-stuff)
+- [Troubleshooting](Setup-Guide#troubleshooting)
+
+## [Command Line Options](Command-Line-Options)
+- [Common Options](Command-Line-Options#common-options)
+- [Run](Command-Line-Options#run-sub-command)
+- [Buy](Command-Line-Options#buy-sub-command)
+- [Sell](Command-Line-Options#sell-sub-command)
+- [Trade](Command-Line-Options#trade-sub-command)
+- [Market](Command-Line-Options#market-sub-command)
+- [Local](Command-Line-Options#local-sub-command)
+- [Nav](Command-Line-Options#nav-sub-command)
+- [Old Data](Command-Line-Options#olddata-sub-command)
+- [Rares](Command-Line-Options#rares-sub-command)
+- [Import](Command-Line-Options#import-sub-command-and-plugins)
+
+## [Plugin Options](Plugin-Options)
+- [EDDBlink](Plugin-Options#eddblink)
+- [Spansh](Plugin-Options#spansh)
+- [EDMC Batch](Plugin-Options#edmc_batch)
+- [Other Plugins](Plugin-Options#other-plugins)
+
+## [Graphical User Interface](Graphical-User-Interface)
+- [Starting The GUI](Graphical-User-Interface#starting-the-gui)
+- [How The GUI Is Laid Out](Graphical-User-Interface#how-the-gui-is-laid-out)
+- [Commander Baseline And Ship Profiles](Graphical-User-Interface#commander-baseline-and-ship-profiles)
+- [Workspaces](Graphical-User-Interface#workspaces)
+- [Import](Graphical-User-Interface#import)
+- [Results And Diagnostics](Graphical-User-Interface#results-and-diagnostics)
+- [Saved State](Graphical-User-Interface#saved-state)
+- [Troubleshooting](Graphical-User-Interface#troubleshooting)
 
 ---
 
 ## Other Pages
-
 - [User Guide](User-Guide)
 - [Python Quick Peek](Python-Quick-Peek)
 - [Prices](Price-Data)
