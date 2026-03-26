@@ -1,27 +1,27 @@
 # What is Trade Dangerous? <img align="right" src="https://raw.githubusercontent.com/wiki/eyeonus/Trade-Dangerous/TradeDangerousCrest.png" alt="Trade Dangerous Crest">
 
-TradeDangerous is set of powerful trading tools for Elite Dangerous, organized around one of the most powerful trade run optimizers (TRO) available.
+TradeDangerous is a set of powerful trading tools for Elite Dangerous, organized around one of the most powerful trade run optimizers (TRO) available.
 
-The TRO is a heavy hitter that can calculate complex routes with multiple-stops while taking into account the profits you make along the route.
+The TRO is a heavy hitter that can calculate complex routes with multiple stops while taking into account the profits you make along the route.
 
-The price data in TradeDangerous is either manually entered (by you) or crowd sourced. (e.g. using the included eddblink plugin to access EDDN data.)
+The price data in TradeDangerous is either manually entered (by you) or crowd-sourced. (e.g. using the included eddblink plugin to access EDDN data.)
 
 # What can it do for me?
 
-You're in a ship with 8 cargo spaces that can make 8.56 ly per jump; you're willing to make upto 2 jumps between stations, and we want to see how much money we can make if in 2 trade stops (hops).
+You're in a ship with 8 cargo spaces that can make 8.56 ly per jump; you're willing to make up to 2 jumps between stations, and we want to see how much money we can make in 2 trade stops (hops).
 
-    trade.py run --credits 5000 --capacity 8 --ly-per 8.56 --jumps 2 --hops 2
+    trade run --credits 5000 --capacity 8 --ly-per 8.56 --jumps-per 2 --hops 2
 
 If we ran this, TD would search the galaxy for trade runs. But it could take us days to reach some of them. So lets say we're currently at Kummer City in the Andere system.
 
-    trade.py run --from "andere/kummer city"
-        --credits 5000 --capacity 8 --ly-per 8.56 --jumps 2 --hops 2
+    trade run --from "andere/kummer city"
+        --credits 5000 --capacity 8 --ly-per 8.56 --jumps-per 2 --hops 2
 
 (The above represents a single line)
 
 That's a lot to type. TD is designed to support laziness when it comes to typing, so it allows for all kinds of short-cuts.
 
-    trade.py ru
+    trade ru
         --fr and/kumm     find a station matching 'kumm' in a
                           system matching 'and'
         --cr 5k           'k', 'm' and 'b' are recognized suffixes
@@ -33,7 +33,7 @@ The default for hops is 2, so I didn't have to include it.
 
 You can also use "=" to connect an option with its values:
 
-    trade.py ru --fr=and/kumm --cr=5k --cap=8 --ly=8.56 --ju=2
+    trade ru --fr=and/kumm --cr=5k --cap=8 --ly=8.56 --ju=2
 
 With the data at the time I write this, this produces:
 
@@ -50,7 +50,7 @@ Note that it could have just told us to pick up 6 Titanium (the max we could aff
 
 Consider the last hop of a route as "best dumping ground". It is the only step TD doesn't think about "what next", so it's possible to arrive at a station that doesn't have much (or anything) worth buying. To avoid this, it's worth asking TD for 1 or 2 additional hops.
 
-    trade.py ru --fr=and/kumm --cr=6.2k --cap=8 --ly=8.56 --ju=2 --hops 5
+    trade ru --fr=and/kumm --cr=6.2k --cap=8 --ly=8.56 --ju=2 --hops 5
     ANDERE/Kummer City -> G 224-46/Lorrah Dock
       ANDERE/Kummer City: 7 x Titanium, 1 x Copper,
       G 224-46/Lorrah Dock: 8 x Coltan,
@@ -69,7 +69,7 @@ TD takes into account the money you make along a trip (see --margin), in the 5 h
 
 While one of TD's sub-commands, "nav", can help with that:
 
-    trade.py nav and/kumm --via g224-46 andere --ly=8.56
+    trade nav and/kumm --via g224-46 andere --ly-per=8.56
     System     JumpLy
     -----------------
     ANDERE       0.00
@@ -91,7 +91,7 @@ We can also just ask TD to give us more detail with our trade run using the "--s
 
 All TD commands can be asked more or less detail using either "--detail" (short-cut -v) or "--quiet" (short-cut -q). These are incremental, so "-vvv" or "-v v v" ask for 3 levels of increase, "-qq" asks for 2 levels of quiet.
 
-    trade.py run --fr And/Kum --cr 5k --cap 8 --ly 8.56 -J -vv
+    trade run --fr And/Kum --cr 5k --cap 8 --ly 8.56 -J -vv
     ANDERE/Kummer City -> ANDERE/Malzberg Vision (score: 8035.649800)
       Load from ANDERE/Kummer City (1.18Kls, BMk:N, Pad:L, Shp:Y, Out:Y, Ref:Y):
             6 x Titanium        803cr vs    1,306cr, 20 days vs 53 days
@@ -114,7 +114,7 @@ There's a lot going on here:
 
 Most users tend to use the in-game route planner and prefer the cleaner "--summary" presentation:
 
-    trade.py run --fr And/Kum --cr 5k --cap 8 --ly 8.56 -vv --summary
+    trade run --fr And/Kum --cr 5k --cap 8 --ly 8.56 -vv --summary
     ANDERE/Kummer City -> ANDERE/Malzberg Vision (score: 8035.649800)
 
       Load from ANDERE/Kummer City (1.18Kls, BMk:N, Pad:L, Shp:Y, Out:Y, Ref:Y):
@@ -134,6 +134,9 @@ Most users tend to use the in-game route planner and prefer the cleaner "--summa
 So you installed TD and you got crazy and you asked it to calculate 150 hops for you, and there was silence. If you specify the "--progress" option it'll tell you what's going on.
 
 # TradeDangerous: Setup
-At the moment, the primary interface to TradeDangerous' goodness is through a command line tool, "trade.py". I've built TD in a modular, open source way so that other programmers can use it to power their own tools; hopefully tools with web or graphical interfaces.
+
+At the moment, the primary interfaces to TradeDangerous' goodness are the command line tool, `trade`, and the GUI launcher, `tradegui`. TD is built in a modular, open source way so that other programmers can use it to power their own tools too.
+
+If you are running TD directly from a source checkout, `trade.py` also works.
 
 For instructions on how to get setup see the [setup guide](https://github.com/eyeonus/Trade-Dangerous/wiki/Setup-Guide "Setup Guide").
