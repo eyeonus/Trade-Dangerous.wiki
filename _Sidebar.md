@@ -1,6 +1,6 @@
 ## Core Pages
 
-- [Homepage](Home)
+- [Home](Home)
 - [Setup Guide](Setup-Guide)
 - [Command Line Options](Command-Line-Options)
 - [Plugin Options](Plugin-Options)
