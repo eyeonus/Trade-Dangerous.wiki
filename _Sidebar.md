@@ -52,7 +52,18 @@
 
 ---
 
-## Other Pages 
+## Developers
 
-- [Python Quick Peek](Python-Quick-Peek)
-- [Prices](Price-Data)
+## [Python Quick Peek](Python-Quick-Peek)
+- [Getting Started](Python-Quick-Peek#getting-started)
+- [Importing Trade Dangerous](Python-Quick-Peek#importing-trade-dangerous)
+- [Creating a TradeDB](Python-Quick-Peek#creating-a-tradedb)
+- [Looking Things Up](Python-Quick-Peek#looking-things-up)
+- [Disambiguation](Python-Quick-Peek#disambiguation)
+- [Exploring Objects](Python-Quick-Peek#exploring-objects)
+- [A Slightly More Interesting Example](Python-Quick-Peek#a-slightly-more-interesting-example)
+- [Writing a Small Helper Function](Python-Quick-Peek#writing-a-small-helper-function)
+- [Other Useful Parts of TD](Python-Quick-Peek#other-useful-parts-of-td)
+- [Want To Go Further](Python-Quick-Peek#want-to-go-further)
+
+## [Prices (deprecated)](Price-Data)
