@@ -12,6 +12,25 @@
 - [Virtual Environment Stuff](Setup-Guide#virtual-environment-stuff)
 - [Troubleshooting](Setup-Guide#troubleshooting)
 
+## [User Guide](User-Guide)
+- [Getting Started](#getting-started)
+- [Conventions](#conventions)
+- [Using Trade Dangerous](#using-trade-dangerous)
+- [Obtaining Data](#obtaining-data)
+- [Shortcuts](#shortcuts)
+- [Local Price Data](#local-price-data)
+- [Programming](#programming)
+
+## [Graphical User Interface](Graphical-User-Interface)
+- [Starting The GUI](Graphical-User-Interface#starting-the-gui)
+- [How The GUI Is Laid Out](Graphical-User-Interface#how-the-gui-is-laid-out)
+- [Commander Baseline And Ship Profiles](Graphical-User-Interface#commander-baseline-and-ship-profiles)
+- [Workspaces](Graphical-User-Interface#workspaces)
+- [Import](Graphical-User-Interface#import)
+- [Results And Diagnostics](Graphical-User-Interface#results-and-diagnostics)
+- [Saved State](Graphical-User-Interface#saved-state)
+- [Troubleshooting](Graphical-User-Interface#troubleshooting)
+
 ## [Command Line Options](Command-Line-Options)
 - [Common Options](Command-Line-Options#common-options)
 - [Run](Command-Line-Options#run-sub-command)
@@ -31,19 +50,9 @@
 - [EDMC Batch](Plugin-Options#edmc_batch)
 - [Other Plugins](Plugin-Options#other-plugins)
 
-## [Graphical User Interface](Graphical-User-Interface)
-- [Starting The GUI](Graphical-User-Interface#starting-the-gui)
-- [How The GUI Is Laid Out](Graphical-User-Interface#how-the-gui-is-laid-out)
-- [Commander Baseline And Ship Profiles](Graphical-User-Interface#commander-baseline-and-ship-profiles)
-- [Workspaces](Graphical-User-Interface#workspaces)
-- [Import](Graphical-User-Interface#import)
-- [Results And Diagnostics](Graphical-User-Interface#results-and-diagnostics)
-- [Saved State](Graphical-User-Interface#saved-state)
-- [Troubleshooting](Graphical-User-Interface#troubleshooting)
-
 ---
 
-## Other Pages
-- [User Guide](User-Guide)
+## Other Pages 
+
 - [Python Quick Peek](Python-Quick-Peek)
 - [Prices](Price-Data)
