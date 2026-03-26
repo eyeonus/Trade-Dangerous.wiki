@@ -50,6 +50,21 @@
 - [EDMC Batch](Plugin-Options#edmc_batch)
 - [Other Plugins](Plugin-Options#other-plugins)
 
+## [Cookbook](Cookbook)
+- [Read This First](Cookbook#read-this-first)
+- [Refresh Your Data The Normal Way](Cookbook#refresh-your-data-the-normal-way)
+- [List Stations In A System](Cookbook#list-stations-in-a-system)
+- [Find Systems Near A System](Cookbook#find-systems-near-a-system)
+- [Find Trading Stations Near You](Cookbook#find-trading-stations-near-you)
+- [Plan An In-System Trading Tour](Cookbook#plan-an-in-system-trading-tour)
+- [Plan A Route That Comes Back Home](Cookbook#plan-a-route-that-comes-back-home)
+- [Compare Two Stations Directly](Cookbook#compare-two-stations-directly)
+- [Find Somewhere To Buy An Item](Cookbook#find-somewhere-to-buy-an-item)
+- [Find Somewhere To Sell An Item](Cookbook#find-somewhere-to-sell-an-item)
+- [Inspect One Station Market](Cookbook#inspect-one-station-market)
+- [Find Old Data To Refresh](Cookbook#find-old-data-to-refresh)
+- [Find Rares Near A System](Cookbook#find-rares-near-a-system)
+
 ---
 
 ## Developers
