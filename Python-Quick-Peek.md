@@ -1,220 +1,386 @@
-Curious about what it takes to command the power of Trade Dangerous to your own nefarious or perfectly legitimate and under supported needs? Or, now that you've installed the "Python" thing, perhaps you'd just like to know wtf that was?
+Curious about what it takes to bend the power of Trade Dangerous to your own nefarious, noble, or gloriously over-engineered purposes?
 
-*Based on http://pastebin.com/EB6FYskA*
+This page is a very small introduction to poking TD from Python. It is not a full Python tutorial, and it is not the full TD API reference. It is just enough to get you to the point where you can start asking sensible questions and making the machine do tricks.
 
-Python is designed to be "interactive", and TD is built in a way that tries to take advantage of that - but feel free to call me out where it doesn't do it so well.
+If you have not installed TD yet, see the [Setup Guide](https://github.com/eyeonus/Trade-Dangerous/wiki/Setup-Guide).
 
-This quick guide will walk you through some of the powerful things you can do very easily, show you a little bit of Python, and then probably not call you back the next day.
+If you want to know what the CLI commands do, see [Command Line Options](https://github.com/eyeonus/Trade-Dangerous/wiki/Command-Line-Options).
 
-To get started: Start an instance of Python (at the command prompt, type `python`), or the GUI editor that ships with Python, "IDLE" (Open the start menu and type `IDLE`). Alternatively, you could get bold and install "ipython" (by typing `pip install ipython`) and then at the command prompt, type `ipython`.
+---
 
-Whichever you choose, get to the `>>>` Python prompt and then walk through the following. If you make errors or want to re-run a line, just press the up-arrow on your keyboard. Each of the tools keeps a history of commands, some are just better at it than others.
+### Contents
+* [Getting Started](#getting-started)
+* [Importing Trade Dangerous](#importing-trade-dangerous)
+* [Creating a TradeDB](#creating-a-tradedb)
+* [Looking Things Up](#looking-things-up)
+* [Disambiguation](#disambiguation)
+* [Exploring Objects](#exploring-objects)
+* [A Slightly More Interesting Example](#a-slightly-more-interesting-example)
+* [Writing a Small Helper Function](#writing-a-small-helper-function)
+* [Other Useful Parts of TD](#other-useful-parts-of-td)
+* [Want To Go Further](#want-to-go-further)
+---
 
-*Ideal approach: Type or paste each non-comment line and observe the results*
+# Getting Started
 
-The core of TradeDangerous is `tradedb.py`, or in python terms, the `tradedb` module.
+Start a Python interpreter.
 
-Python only loads the modules you ask it for, and the`import` command is the way to ask.
+On Windows, that might be:
 
+```powershell
+python
 ```
-#!python
+
+or:
+
+```powershell
+py
+```
+
+On Mac or Linux, it is usually:
+
+```bash
+python3
+```
+
+If you already know your way around Python, `ipython` is also a nice choice:
+
+```bash
+pip install ipython
+ipython
+```
+
+Whichever route you take, get yourself to a Python prompt that looks something like:
+
+```python
+>>>
+```
+
+The ideal way to use this page is to type or paste each non-comment line and see what happens.
+
+# Importing Trade Dangerous
+
+Older code snippets may show imports like:
+
+```python
 import tradedb
 ```
 
-You can now reference things in the module by modulename.thingname The cornerstone of TD is the TradeDB class and most of what you can do with TD depends on you creating an instance of TradeDB. (Imagine you ask a barman for a beer and he hands you a pint glass full of beer; beer is a general concept, the frothy cold one on the bar is an instance of that concept)
+That is not the modern public entry point you should be using.
 
-```
-#!python
-import tradedb
-tdb = tradedb.TradeDB()
-```
+Use this instead:
 
-Or in our beer drinking terms: `frothyColdOne = bar.Beer()`.
-
-`tradedb.TradeDB()` is a function call that returns a TradeDangerous DB object, which is loaded up with all kinds of data and has a whole bunch of routines you can call to query that data.
-
-Lets start by asking it to look up a particular system.
-
-```
-#!python
-# Look up a particular system
-sol = tdb.lookupSystem("sol")
+```python
+import tradedangerous as td
 ```
 
-How did I know the command was 'lookupSystem'? I found it in the TradeDB help: don't try to read it all right now...
+That gives you access to the main top-level TD objects in a way that is intended to be used by other code.
 
+# Creating a TradeDB
+
+The cornerstone of TD is the `TradeDB` class.
+
+Create one like this:
+
+```python
+import tradedangerous as td
+tdb = td.TradeDB()
 ```
-#!python
+
+That gives you a live Trade Dangerous database object, loaded with systems, stations, items, and the various lookup/query machinery TD uses.
+
+This can take a little while, because `TradeDB()` loads a lot of data.
+
+If you want to know what is hanging off it:
+
+```python
 help(tdb)
 ```
 
-The `sol` thing, what's that then? Well, its the system that was looked up.
+# Looking Things Up
 
-```
-#!python
-print("Sol is at {}, {}, {}.".format(sol.posX, sol.posY, sol.posZ))
+A lot of useful TD work starts with lookups.
 
-# in a normal python program, this next line does nothing. in
-# interactive python, it's a shortcut for "print(sol.stations)".
+## Systems
 
-sol.stations
-```
-
-How did I know it has posX, posY and posZ, or stations?
-
-```
-#!python
-help(sol)
+```python
+sol = tdb.lookupSystem("sol")
+print(sol.name())
+print(sol.posX, sol.posY, sol.posZ)
 ```
 
-(this actually gives me help from the type-of-thing that sol is)
+## Stations
 
-More things we can do:
-
-```
-#!python
-# Look up a station
+```python
 abe = tdb.lookupStation("Abraham Lincoln")
-# go on ... find out more... use help
+print(abe.name())
+print(abe.system.name())
+```
 
-# Look up a station in a particular system
+If you already have the system, you can narrow the station lookup to that system:
+
+```python
 abe = tdb.lookupStation("Abraham Lincoln", sol)
+```
 
-# Look up a system or station using the flexible naming mechanism
+## Flexible place lookup
+
+`lookupPlace()` is the flexible one. It can return either a `System` or a `Station` depending on what you asked for.
+
+```python
 phoenix = tdb.lookupPlace("ascendingp")
-type(phoenix)	# tell me what type of thing "phoenix" is...
+type(phoenix)
 
 sol = tdb.lookupPlace("@sol")
 type(sol)
-lave = tdb.lookupPlace("lave")
 
 abe = tdb.lookupPlace("sol/hamlinc")
-```
-Lets do something more complex and show off a wee-bit of Python.
-
-* Pick an 'origin' system,
-* Pick 5 random systems,
-* Work out which is closest to 'origin',
-* Tell me how to get there.
-
-`tdb` has a lookup table - an index, where the numeric database ID is the key and the `System` object is the value. This is `tdb.systemByID`. It's implemented using Python's `dict` (dictionary) class, which is handy because we can get a list of all systems known to your TD by doing this:
-
-```
-#!python
-systemTable = tdb.systemByID.values()
-len(systemTable)
-# first entry in a python list is entry 0
-systemTable[0]
-# you can use negative numbers to start from the back
-systemTable[-1].name()
+type(abe)
 ```
 
-How about that picking 5 at random. That's going to be fiddly, isn't it? Nope. In Python there's almost always a module for whatever ails you.
+# Disambiguation
 
+This is one of the more useful bits of TD to understand.
+
+A bare name can be ambiguous. It might match a system, or a station, or several of each.
+
+## Force a system match with `@`
+
+```python
+sol = tdb.lookupPlace("@sol")
 ```
-#!python
+
+## Force a station match with `/`
+
+```python
+abe = tdb.lookupPlace("/abraham lincoln")
+```
+
+## Match a station within a system
+
+```python
+abe = tdb.lookupPlace("sol/hamlinc")
+```
+
+or, if you want to be explicit that the left-hand side is a system:
+
+```python
+abe = tdb.lookupPlace("@sol/hamlinc")
+```
+
+## Duplicate system names
+
+TD also supports indexed system disambiguation when more than one system shares the same name.
+
+If TD offers you something like:
+
+```text
+Some System@1
+Some System@2
+```
+
+then you can use that exact indexed form:
+
+```python
+system = tdb.lookupSystem("Lorionis-SOC 13@2")
+```
+
+The important thing to remember is that `@` is doing two related but different jobs:
+
+- `@name` means "this is definitely a system name"
+- `name@2` means "pick the second matching system with this name"
+
+# Exploring Objects
+
+Once you have looked something up, Python gives you a couple of good ways to poke at it.
+
+## `type()`
+
+```python
+type(sol)
+type(abe)
+```
+
+## `help()`
+
+```python
+help(sol)
+help(abe)
+```
+
+## `dir()`
+
+```python
+dir(sol)
+dir(abe)
+```
+
+You can also just inspect attributes directly:
+
+```python
+print(sol.posX, sol.posY, sol.posZ)
+print(sol.stations)
+print(abe.system.name())
+print(abe.lsFromStar)
+```
+
+# A Slightly More Interesting Example
+
+Let us do something a bit more fun:
+
+- pick an origin system
+- pick five random systems
+- work out which is closest
+- ask TD how to get there
+
+First, build a proper list of systems.
+
+`tdb.systemByID.values()` is a dictionary view, not an indexable list, so turn it into a list first:
+
+```python
+system_table = list(tdb.systemByID.values())
+len(system_table)
+system_table[0]
+system_table[-1].name()
+```
+
+Now grab a few systems at random:
+
+```python
 import random
-help(random.sample)
-visitMe = random.sample(list(systemTable), 5)
-print(visitMe)
-visitMe[0]
-visitMe[0].name()
+
+visit_me = random.sample(system_table, 5)
+print(visit_me)
+print(visit_me[0].name())
 ```
 
-The `list(systemTable)` is there because I'm taking some short cuts. Forgetaboutit.
+Pick an origin:
 
-So now we have our list of 5 systems. Which is closest to "Eranin"? (Feel free to replace Eranin with a system of your own choosing)
-
+```python
+origin = tdb.lookupSystem("Eranin")
 ```
-#!python
-origin = tdb.lookupPlace("Eranin")
 
-# Call distanceTo(origin) on every member of visitMe and
-# then retrieve the one with the lowest distance.
-closest = min(visitMe, key=lambda candidate: candidate.distanceTo(origin))
+Find the closest:
+
+```python
+closest = min(visit_me, key=lambda candidate: candidate.distanceTo(origin))
+
 print("{start} -> {dest}: {dist:.2f} ly".format(
-	start=origin.name(), dest=closest.name(),
-	dist=origin.distanceTo(closest),
+    start=origin.name(),
+    dest=closest.name(),
+    dist=origin.distanceTo(closest),
 ))
 ```
 
-That's great, and all, but how would we get there?
+Now ask TD for a route:
 
-```
-#!python
+```python
 help(tdb.getRoute)
 
 route = tdb.getRoute(origin, closest, 15)
 if not route:
-	print("Shame, couldn't find a route.")
+    print("Shame, couldn't find a route.")
 else:
-	# Route is a list of Systems. Turn it into a list of
-	# System names...
-	routeNames = [ system.name() for system, distance in route ]
-	print("Route:", routeNames)
+    route_names = [system.name() for system, distance in route]
+    print("Route:", route_names)
 ```
 
-Oh, that's handy. But what if I want to do that for several difference groups of places? It would be nice if there was some way to repeat a given set of operations for arbitrary combinations of parameters.
+`getRoute()` returns a list of `(system, distance_so_far)` pairs, not just raw system names, so remember to unpack both values.
 
-It's called a function, denoted by a `def`inition with a list of the parameters we'll take. The function ends when we stop indenting.
+# Writing a Small Helper Function
 
-```
-#!python
-def route_to_closest(origin, destinations, maxLy=15):
-    
+Doing the same thing repeatedly is what functions are for.
+
+Here is a tiny helper that finds the closest destination and shows the route:
+
+```python
+def route_to_closest(origin, destinations, max_ly=15):
     closest = min(destinations, key=lambda candidate: candidate.distanceTo(origin))
-    print("Closest:", closest.name(), closest.distanceTo(origin))
-    route = tdb.getRoute(origin, closest, maxLy)
+    print("Closest:", closest.name(), "{:.2f} ly".format(origin.distanceTo(closest)))
+
+    route = tdb.getRoute(origin, closest, max_ly)
     if not route:
         print("No route found.")
     else:
         print("Route:", ", ".join(system.name() for system, distance in route))
-
-# hit return a few times to end the block
 ```
 
-This defines a function (aka a sub-routine, a callable piece of code) that takes some parameters. The `=15` makes `maxLy` optional; it will assume a value of 15 if we don't call it with a value of our own.
+Now try it:
 
-```
-#!python
-route_to_closest(origin, visitMe)
-route_to_closest(origin, visitMe, 20)
+```python
+route_to_closest(origin, visit_me)
+route_to_closest(origin, visit_me, 20)
 
-# lets change origin
 origin = tdb.lookupSystem("Diso")
-route_to_closest(origin, visitMe)
+route_to_closest(origin, visit_me)
 
-# python also lets you name which parameters you are passing:
-
-route_to_closest(origin=origin, destinations=visitMe, maxLy=9)
-
-# lets try a different route:
 sol = tdb.lookupSystem("sol")
 lave = tdb.lookupSystem("lave")
 sirius = tdb.lookupSystem("sirius")
 
-# in python, you can make a list by saying:
-#  list( thing1, thing2, ..., thingN )
-# or
-# [ thing1, thing2, ..., thingN ]
-# our function is expecting "destinations" to be a list,
-
-route_to_closest(sol, [ lave, sirius ])
+route_to_closest(sol, [lave, sirius])
 ```
 
-This made a list (containing lave and sirius) and passed that as destination. If we'd tried to do `route_to_closest(sol, lave, sirius)` Python would have thought `sirius` was our answer to `maxLy`...
+Python also lets you name parameters explicitly:
 
-   
-Other interesting parts of tradedb:
+```python
+route_to_closest(origin=origin, destinations=visit_me, max_ly=9)
+```
 
-- tradeenv.TradeEnv for putting together command parameters,
-- tradecalc.TradeCalc for trading calculations,
-- formatting,
-- transfers, for upload/download
+# Other Useful Parts of TD
 
-See also: help(tradedb.TradeDB)
+`TradeDB` is the old warhorse, but it is not the only useful thing exported by TD.
 
-**Want to do more?**
+## `TradeEnv`
 
-Python has excellent online documentation: https://docs.python.org/3/
-Look into "ipython": http://ipython.org/, in particular "ipython qtconsole" (requires pyside and pygments: `pip install pyside pygments`)
+`TradeEnv` carries environment/configuration state such as debug and detail settings.
+
+```python
+import tradedangerous as td
+
+tdenv = td.TradeEnv(debug=1)
+tdb = td.TradeDB(tdenv=tdenv)
+```
+
+## `TradeORM`
+
+`TradeORM` is the ORM-backed interface to the TD database.
+
+```python
+import tradedangerous as td
+
+tdenv = td.TradeEnv()
+tdo = td.TradeORM(tdenv=tdenv)
+```
+
+If you are building tools that want to work closer to the database and modern ORM session model, this is worth a look.
+
+## `TradeCalc`
+
+`TradeCalc` contains the trade calculation machinery.
+
+If you are trying to do route/profit calculation programmatically rather than just looking things up, this is one of the places you will end up.
+
+## Exceptions
+
+TD also exports the important exception types at the top level, for example:
+
+- `TradeException`
+- `SimpleAbort`
+
+# Want To Go Further
+
+A few useful next steps are:
+
+- `help(td)`
+- `help(td.TradeDB)`
+- `help(td.TradeORM)`
+- `help(td.TradeCalc)`
+
+If you are learning Python as well as TD, the official Python docs are here:
+
+https://docs.python.org/3/
+
+If you are building against TD in a serious way, the source is the real reference. The public top-level imports in `tradedangerous` are the best place to start.
+
+And if you do build something fun, useful, cursed, or all three, do let us know.
