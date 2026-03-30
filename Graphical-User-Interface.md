@@ -2,23 +2,24 @@
 ### Contents
 * [What The GUI Is](#what-the-gui-is)
 * [Starting The GUI](#starting-the-gui)
-* [Before You Start Clicking](#before-you-start-clicking)
+* [Before You Start](#before-you-start)
 * [How The GUI Is Laid Out](#how-the-gui-is-laid-out)
 * [Commander Baseline And Ship Profiles](#commander-baseline-and-ship-profiles)
 * [Workspaces](#workspaces)
-  - [Run](#run)
-  - [Buy](#buy)
-  - [Sell](#sell)
-  - [Trade](#trade)
-  - [Local](#local)
-  - [Market](#market)
-  - [Nav](#nav)
-  - [Old Data](#old-data)
-  - [Rares](#rares)
-  - [Import](#import)
-  - [Settings](#settings)
+* [Run](#run)
+* [Buy](#buy)
+* [Sell](#sell)
+* [Trade](#trade)
+* [Local](#local)
+* [Market](#market)
+* [Nav](#nav)
+* [Old Data](#old-data)
+* [Rares](#rares)
+* [Import](#import)
+* [Settings](#settings)
 * [Results And Diagnostics](#results-and-diagnostics)
 * [Saved State](#saved-state)
+* [Persistent Drafts](#persistent-drafts)
 * [What The GUI Does Not Do](#what-the-gui-does-not-do)
 * [A Sensible First Session](#a-sensible-first-session)
 * [Troubleshooting](#troubleshooting)
@@ -26,14 +27,14 @@
 
 # What The GUI Is
 
-The new GUI is a graphical front-end for the same Trade Dangerous engine used by the CLI.
+The GUI is a graphical front-end for the same Trade Dangerous engine used by the CLI.
 
 In other words:
 
 - `tradegui` is the GUI front-end
 - `trade` is the command-line front-end
 - both use the same Trade Dangerous database and import pipeline
-- both are working with the same current TD command set, not the old deprecated one
+- both work with the same current TD command set
 
 This page is about how the GUI behaves and how to use it sensibly.
 
@@ -43,24 +44,44 @@ For the full command-line reference behind the GUI, see [Command Line Options](h
 
 # Starting The GUI
 
-If you installed Trade Dangerous normally with `pip`, start the GUI with:
+How you start the GUI depends on how you installed Trade Dangerous.
+
+## If you used the Windows installer
+
+Start Trade Dangerous from the Start Menu.
+
+If you chose the desktop shortcut during install, you can start it from there instead.
+
+This is the packaged GUI install.
+
+## If you installed with pip
+
+Start the GUI with:
 
 ```bash
 tradegui
 ```
 
-That starts the supported native GUI.
+## If you are running from source
 
-# Before You Start Clicking
+Start the GUI with:
 
-The GUI is not a separate database, and it does not magically come with useful trading data already loaded.
+```bash
+python tradegui.py
+```
 
-If you have not yet imported data, go and read the [Setup Guide](https://github.com/eyeonus/Trade-Dangerous/wiki/Setup-Guide) first, then come back.
+If you have not yet imported any market data, the GUI will still open, but most command workspaces will not have anything useful to work with until you import data.
+
+# Before You Start
+
+The GUI uses the same TD data as the CLI. It does not come with a magically useful market database already loaded.
+
+If you have not yet set TD up, go and read the [Setup Guide](https://github.com/eyeonus/Trade-Dangerous/wiki/Setup-Guide) first, then come back.
 
 The short version is:
 
 1. install TD
-2. start `tradegui`
+2. start the GUI
 3. use the `Import` workspace to bring in data
 4. then start using `Run`, `Buy`, `Sell`, `Trade`, and so on
 
@@ -156,13 +177,25 @@ The command selector switches between the current supported GUI workspaces.
 
 The GUI is intentionally built around current TD workflows, not around old deprecated commands.
 
-## Run
+At time of writing, the supported workspaces are:
 
-This is the main trade run optimizer workspace.
+- Run
+- Buy
+- Sell
+- Trade
+- Local
+- Market
+- Nav
+- Old Data
+- Rares
+- Import
+- Settings
+
+## Run
 
 CLI equivalent: `trade run`
 
-This workspace makes the heaviest use of the left pane.
+This is the main trade run optimizer workspace, and it makes the heaviest use of the left pane.
 
 In particular:
 
@@ -172,8 +205,6 @@ In particular:
 
 The main Run pane focuses on the common route-shaping inputs. Less common options live under `Extended Options`.
 
-The full meaning of the underlying run options is documented in [Command Line Options](https://github.com/eyeonus/Trade-Dangerous/wiki/Command-Line-Options#run-sub-command).
-
 GUI-specific behaviour to note:
 
 - the left pane baseline is part of the execution context
@@ -181,9 +212,9 @@ GUI-specific behaviour to note:
 - `Copy from profile` is a GUI convenience and has no direct CLI equivalent
 - the GUI uses the current saved/effective ship profile instead of making you type cargo and jump data every time
 
-## Buy
+For the underlying option meanings, see [Command Line Options](https://github.com/eyeonus/Trade-Dangerous/wiki/Command-Line-Options#run-sub-command).
 
-This workspace searches for places to buy items or ships.
+## Buy
 
 CLI equivalent: `trade buy`
 
@@ -208,11 +239,9 @@ For the underlying option meanings, see [Command Line Options](https://github.co
 
 ## Sell
 
-This workspace searches for places to sell an item.
-
 CLI equivalent: `trade sell`
 
-It is deliberately similar to `Buy`, but simpler.
+This workspace is deliberately similar to `Buy`, but simpler.
 
 GUI-specific behaviour to note:
 
@@ -226,11 +255,9 @@ For the underlying option meanings, see [Command Line Options](https://github.co
 
 ## Trade
 
-This workspace compares two stations and shows profitable trades between them.
-
 CLI equivalent: `trade trade <origin> <dest>`
 
-Use it when you already know the two stations you care about.
+Use this when you already know the two stations you care about and just want the station-to-station trade table.
 
 GUI-specific behaviour to note:
 
@@ -244,8 +271,6 @@ GUI-specific behaviour to note:
 For the underlying option meanings, see [Command Line Options](https://github.com/eyeonus/Trade-Dangerous/wiki/Command-Line-Options#trade-sub-command).
 
 ## Local
-
-This workspace searches nearby systems and matching stations.
 
 CLI equivalent: `trade local`
 
@@ -265,8 +290,6 @@ For the underlying option meanings, see [Command Line Options](https://github.co
 
 ## Market
 
-This workspace shows the market at a station.
-
 CLI equivalent: `trade market`
 
 You supply a station, and the GUI renders the market in a full-detail table view.
@@ -281,9 +304,9 @@ For the underlying option meanings, see [Command Line Options](https://github.co
 
 ## Nav
 
-This workspace calculates routes between places without worrying about trading profit.
-
 CLI equivalent: `trade nav`
+
+This workspace calculates routes between places without worrying about trading profit.
 
 GUI-specific behaviour to note:
 
@@ -295,11 +318,9 @@ For the underlying option meanings, see [Command Line Options](https://github.co
 
 ## Old Data
 
-This workspace helps you find stale market data that needs refreshing.
-
 CLI equivalent: `trade olddata`
 
-This is useful if you want to revisit old stations rather than just searching for best trades.
+This workspace helps you find stale market data that needs refreshing.
 
 GUI-specific behaviour to note:
 
@@ -312,14 +333,14 @@ For the underlying option meanings, see [Command Line Options](https://github.co
 
 ## Rares
 
-This workspace searches for rare goods.
-
 CLI equivalent: `trade rares`
+
+This workspace searches for rare goods.
 
 GUI-specific behaviour to note:
 
 - the GUI always forces higher detail so the richer rare-goods table can be shown
-- `Legal only` / `Illegal only` map to CLI `--legal` / `--illegal`
+- `Legal only` and `Illegal only` map to CLI `--legal` and `--illegal`
 - `Away distance` and `Away from systems` must be supplied together
 - `Away from systems` may be comma-separated or one-per-line, and becomes repeated CLI `--from` options
 
@@ -327,28 +348,29 @@ For the underlying option meanings, see [Command Line Options](https://github.co
 
 ## Import
 
-This workspace handles the normal TD import/update workflow.
-
 CLI equivalent: `trade import -P eddblink ...`
 
-This is intentionally not a generic “all plugins” front-end. It is aimed at the supported, ordinary user workflow.
+This workspace handles the normal TD import/update workflow.
+
+It is intentionally not a generic “all plugins” front-end. It is aimed at the supported, ordinary user workflow.
 
 GUI-specific behaviour to note:
 
-- the GUI import workspace is hard-wired to `eddblink`
+- the import workspace is hard-wired to `eddblink`
 - it exposes the common `eddblink` options directly
 - import progress is shown live in the GUI
 - stopping an import is cooperative, not an instant hard kill
 
 The most important practical point is this:
 
-- for most users, `All + Skip Vendors` is the sensible fuller refresh
+- the import workspace always opens in the normal `All + Skip Vendors` mode
+- that is the sensible fuller refresh for most users
 - vendor tables take a very long time and are not needed by most people
 
 So in GUI terms:
 
-- normal update: use the Import workspace with simple/default options
-- fuller refresh: use `All` and usually also `Skip Vendors`
+- normal update: use the Import workspace in its normal default mode
+- heavier work: turn on the extra import options only when you actually mean it
 
 For the underlying option meanings, see [Plugin Options](https://github.com/eyeonus/Trade-Dangerous/wiki/Plugin-Options).
 
@@ -358,13 +380,17 @@ This is a GUI-only workspace.
 
 It does not execute a TD command.
 
-At time of writing it currently provides:
+At time of writing it provides:
 
 - theme selection
+- advanced launcher-port settings
 
-That is intentionally small.
+The available themes are:
 
-There is an `Advanced Settings` button, but advanced GUI/network settings are not wired yet.
+- Default
+- Elite Dark
+
+The Advanced Settings dialog lets you set the local application port used when the GUI starts. Most users can ignore this completely.
 
 # Results And Diagnostics
 
@@ -393,29 +419,49 @@ If something fails, start there.
 
 It is the GUI equivalent of asking “what did TD actually say?”
 
-## Persistent Drafts
+# Saved State
 
-The GUI is designed to remember what you were doing.
+The GUI remembers quite a lot between sessions.
 
-In general, values entered into the GUI are persisted across sessions, including:
+It saves:
 
-- commander baseline values
+- selected command
+- commander baseline
 - ship profiles
 - per-command drafts
-- most command-specific options and filters
+- theme/layout choices
+- launcher-port preference
 
-The idea is simple: once you have entered the way you normally search, route, filter, and inspect data, you should not have to keep typing the same things over and over again every time you restart the GUI.
+This state is stored in a sidecar JSON file called:
+
+```text
+tradegui_state.json
+```
+
+It lives in the TD data directory.
+
+So:
+
+- the GUI remembers your working setup
+- but that GUI state file is separate from the actual TD market database
+
+For packaged Windows installs, this will normally be under:
+
+```text
+%LOCALAPPDATA%\TradeDangerous\data
+```
+
+For `pip` and source-based runs, it will normally be wherever your TD data directory lives unless you have explicitly set `TD_DATA`.
+
+# Persistent Drafts
+
+The GUI persists almost everything you enter.
+
+This includes commander defaults, ship profiles, and the drafts for the individual command workspaces. The intention is that once you have set TD up the way you like, you should not have to keep re-entering the same values every time you open the GUI.
 
 The main exception is the `Import` workspace.
 
-Two import options are intentionally treated as one-shot actions and are cleared after use:
-
-- `Clean`
-- `Optimize`
-
-This is deliberate.
-
-Those options are useful in the right circumstances, but they are not the sort of thing most users should run repeatedly by accident. Clearing them after use helps avoid unnecessary rebuilds and other time-wasting import runs when all the user actually wanted was a normal refresh of current data.
+Unlike the other workspaces, Import does not try to remember every checkbox exactly as you last used it. It always opens in the normal `All + Skip Vendors` mode, and the heavier action-style options such as `Clean`, `Optimize`, and `Force` are cleared after use. This is intentional: those options are occasionally useful, but they are not the sort of thing most users should run repeatedly by accident.
 
 # What The GUI Does Not Do
 
@@ -428,7 +474,6 @@ In particular:
 - it does not expose the deprecated `update` command
 - it does not expose the deprecated `station` command
 - it does not expose the deprecated `shipvendor` command
-- it does not currently provide a general browser-mode workflow for users
 - it does not currently expose every possible historical import path through the GUI
 
 That is deliberate.
@@ -437,7 +482,7 @@ That is deliberate.
 
 If you are opening the GUI for the first time, a sensible order is:
 
-1. start `tradegui`
+1. start the GUI
 2. fill in your commander baseline
 3. fill in your ship details
 4. save the ship profile
