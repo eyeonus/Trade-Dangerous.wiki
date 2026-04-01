@@ -3,6 +3,7 @@
 #### For nearly all end users, `eddblink` is the recommended choice.
 #### `spansh` is fully supported and an important current part of the TD ecosystem, especially for bulk/server-side authoritative imports, but it is usually slower and less convenient for ordinary user machines.
 #### `edmc_batch` still works for legacy `.prices` workflows, but it is deprecated. Solo players (people who only want TD to reflect their own travels) should now prefer [bgol's UpdateTD plugin](https://github.com/bgol/bgol) for [EDMarketConnector (EDMC)](https://github.com/EDCD/EDMarketConnector).
+#### At time of writing `edmc_batch` has received its last compatibility fix. If future changes cause it to cease correct function, it will be dropped. As of now, this plugin is unsupported and is subject to the same disclaimer as "Other plugins" below.
 #### Other plugins are included "as is". If anything bad happens as a result of using them, your data gets ruined, or your dog gets pregnant, please don't ask us for help.
 ---
 
