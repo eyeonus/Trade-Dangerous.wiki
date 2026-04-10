@@ -69,7 +69,7 @@ or:
 py --version
 ```
 
-If one of those reports Python 3.10 or newer, continue.
+If one of those reports Python 3.12 or newer, continue.
 
 # Install Trade Dangerous
 
