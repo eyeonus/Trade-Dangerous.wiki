@@ -268,7 +268,7 @@ Legacy `.prices` import still works, but it is now a deprecated workflow.
 
 Trade Dangerous is cross-platform.
 
-On Mac or Linux, install Python 3.10 or newer using your preferred package manager or python.org, then install TD with `pip`:
+On Mac or Linux, install Python 3.12 or newer using your preferred package manager or python.org, then install TD with `pip`:
 
 ```bash
 python3 -m pip install --upgrade tradedangerous
