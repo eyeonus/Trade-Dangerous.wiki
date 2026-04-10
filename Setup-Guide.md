@@ -316,7 +316,7 @@ Check these first:
 
 - If you used the Windows installer, did you start TD from the Start Menu or desktop shortcut?
 - If you want to use the CLI on Windows, did you use the Python/pip install route rather than the packaged GUI installer?
-- If you used Python/pip, are you using Python 3.10 or newer?
+- If you used Python/pip, are you using Python 3.12 or newer?
 - If you are using Python 3.14, have you upgraded TD to 12.17.1 or later?
 - Did `pip install --upgrade tradedangerous` complete successfully?
 - If you are using the pip/source route, are you running TD from the folder where you want it to keep its data?
