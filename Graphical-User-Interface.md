@@ -5,6 +5,7 @@
 * [Before You Start](#before-you-start)
 * [How The GUI Is Laid Out](#how-the-gui-is-laid-out)
 * [Commander Baseline And Ship Profiles](#commander-baseline-and-ship-profiles)
+* [Autocomplete And Place Entry](#autocomplete-and-place-entry)
 * [Workspaces](#workspaces)
 * [Run](#run)
 * [Buy](#buy)
@@ -171,6 +172,31 @@ A small but important detail:
 - commander/global values save as you change them
 - ship profile edits affect the current session immediately, but are not permanently saved until you click `Save`
 
+# Autocomplete And Place Entry
+
+Many of the GUI fields that deal with systems, stations, and common search terms now use autocomplete.
+
+In practice that means the GUI will often help you choose a valid entry instead of making you type the whole thing exactly from memory.
+
+This is most noticeable in fields such as:
+
+- `From`
+- `To`
+- `Near`
+- `Via`
+- `Avoid`
+- `Buy` search
+- `Sell` search
+
+A few practical points are worth knowing:
+
+- system fields usually autocomplete on system names
+- station fields are shown separately where the GUI needs an explicit system/station pair
+- where a station depends on a chosen system, the station suggestions are scoped to that system
+- list-style fields such as `Via` and `Avoid` are stored as explicit GUI selections and then expanded back into the repeated CLI options TD expects
+
+This is a GUI convenience layer. It does not change the underlying TD engine behaviour.
+
 # Workspaces
 
 The command selector switches between the current supported GUI workspaces.
@@ -211,6 +237,10 @@ GUI-specific behaviour to note:
 - command-local override fields win over the left pane
 - `Copy from profile` is a GUI convenience and has no direct CLI equivalent
 - the GUI uses the current saved/effective ship profile instead of making you type cargo and jump data every time
+- `From` and `To` use separate system and station inputs rather than a single raw CLI-style station string
+- `Via` is edited as a list of explicit system or system/station entries under `Extended Options`
+- `Avoid` is also edited under `Extended Options`, and may contain systems, system/station pairs, or item names
+- the GUI stores those `Via` and `Avoid` entries canonically and expands them into repeated CLI `--via` and `--avoid` options at execution time
 
 For the underlying option meanings, see [Command Line Options](https://github.com/eyeonus/Trade-Dangerous/wiki/Command-Line-Options#run-sub-command).
 
@@ -231,6 +261,8 @@ Less common constraints and sorting options live under `Extended Options`.
 GUI-specific behaviour to note:
 
 - multiple search terms can be entered as comma-separated values
+- the main search field uses autocomplete to help with common valid search terms
+- `Near` uses system autocomplete
 - the left-pane `Max data age` is passed through as the CLI `--age` filter
 - the GUI field labelled `Distance` maps to CLI `--ly`
 - GUI `Sort by units` is the CLI `--units-sort`
@@ -245,7 +277,9 @@ This workspace is deliberately similar to `Buy`, but simpler.
 
 GUI-specific behaviour to note:
 
+- the search field uses autocomplete
 - the GUI only uses the first search term for `Sell`
+- `Near` uses system autocomplete
 - the left-pane `Max data age` is passed through as CLI `--age`
 - the GUI field labelled `Distance` maps to CLI `--ly-per`, not `--ly`
 
@@ -282,6 +316,7 @@ Typical uses include:
 
 GUI-specific behaviour to note:
 
+- `Near` uses system autocomplete
 - the left-pane `Max data age` is inherited and passed to CLI `--age`
 - the GUI always forces detailed output so station/service results can be shown properly
 - the service checkboxes are GUI wrappers around the normal CLI service filters
@@ -325,6 +360,7 @@ This workspace helps you find stale market data that needs refreshing.
 GUI-specific behaviour to note:
 
 - unlike many other workspaces, this does **not** use the left-pane `Max data age`
+- `Near` uses system autocomplete
 - `Sort to shortest path` is CLI `--route`
 - `Limit` and `LS max` are tucked away in `Extended Options`
 - `Near` is required if you want to use distance filtering or route sorting
@@ -339,6 +375,7 @@ This workspace searches for rare goods.
 
 GUI-specific behaviour to note:
 
+- `Near` uses system autocomplete
 - the GUI always forces higher detail so the richer rare-goods table can be shown
 - `Legal only` and `Illegal only` map to CLI `--legal` and `--illegal`
 - `Away distance` and `Away from systems` must be supplied together
@@ -456,6 +493,8 @@ For `pip` and source-based runs, it will normally be wherever your TD data direc
 # Persistent Drafts
 
 The GUI persists almost everything you enter.
+
+This includes commander defaults, ship profiles, and the drafts for the individual command work enter.
 
 This includes commander defaults, ship profiles, and the drafts for the individual command workspaces. The intention is that once you have set TD up the way you like, you should not have to keep re-entering the same values every time you open the GUI.
 
