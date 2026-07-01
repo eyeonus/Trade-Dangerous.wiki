@@ -12,9 +12,8 @@
 * [Find Somewhere To Sell An Item](#find-somewhere-to-sell-an-item)
 * [Inspect One Station Market](#inspect-one-station-market)
 * [Find Old Data To Refresh](#find-old-data-to-refresh)
-* [Find Rares Near A System](#find-rares-near-a-system)
+* [Find Rare Goods Near A System](#find-rare-goods-near-a-system)
 * [Want The Full Reference](#want-the-full-reference)
-* [A Note On Deprecated Workflows](#a-note-on-deprecated-workflows)
 ---
 
 # Cookbook
@@ -37,7 +36,7 @@ These examples assume a normal installed TD, so the command is:
 trade
 ```
 
-You'd only `trade.py` or `python -m trade` if you've done something mad like download the repo, rather than follow the normal install method.
+You'd only `trade` or `python -m trade` if you've done something mad like download the repo, rather than follow the normal install method.
 
 The examples also use the long option names for clarity. TD accepts many abbreviations, but the longer forms are usually easier to read and easier to come back to later.
 
@@ -108,7 +107,7 @@ That asks for systems within 15ly of Sol, filters to systems with stations, filt
 You can add the usual station filters as well, for example:
 
 ```bash
-trade local @sol --ly 15 --stations --trading --pad L --no-planet -v
+trade local @sol --ly 15 --stations --trading --pad L --planetary N -v
 ```
 
 # Plan An In-System Trading Tour
@@ -156,21 +155,22 @@ If you specify several `--via` places, make sure `--hops` is high enough to allo
 
 # Compare Two Stations Directly
 
-If you already know the two stations you care about, use `trade trade`:
+If you already know the two endpoints you care about, use `trade direct`:
 
 ```bash
-trade trade "sol/abraham lincoln" "lave/lave station"
+trade direct "sol/abraham lincoln" "lave/lave station"
 ```
 
 A few useful variants:
 
 ```bash
-trade trade "sol/abraham lincoln" "lave/lave station" --limit 10
-trade trade "sol/abraham lincoln" "lave/lave station" --fill
-trade trade "sol/abraham lincoln" "lave/lave station" --reverse
+trade direct "sol/abraham lincoln" "lave/lave station" --limit 10
+trade direct "sol/abraham lincoln" "lave/lave station" --fill
+trade direct "sol/abraham lincoln" "lave/lave station" --reverse
+trade direct sol --local --limit 20
 ```
 
-Use this when you want the station-to-station trade table, rather than a full route search.
+Use this when you want a direct endpoint-to-endpoint trade table, rather than a full route search.
 
 # Find Somewhere To Buy An Item
 
@@ -252,27 +252,25 @@ trade olddata --near @sol --ly 20 --route --min-age 7
 
 That is useful if you are deliberately revisiting old stations to refresh your local data.
 
-# Find Rares Near A System
+# Find Rare Goods Near A System
 
-Use `rares`:
+Use `buy --rare`:
 
 ```bash
-trade rares @lave --ly 180
+trade buy --rare --near @lave --ly 180
 ```
 
 If you want to sort by price rather than distance:
 
 ```bash
-trade rares @lave --ly 180 --price-sort --limit 10
+trade buy --rare --near @lave --ly 180 --price-sort --limit 10
 ```
 
-If you want rares near one place but at least a certain distance away from another:
+If you want to filter for a particular rare by name, include the item name:
 
 ```bash
-trade rares @lave --ly 180 --away 120 --from @sol
+trade buy --rare lavian --near @lave --ly 180
 ```
-
-`--away` and `--from` are a pair. If you use one, you need the other.
 
 # Want The Full Reference
 
@@ -285,16 +283,4 @@ For the full detail, use:
 - [Plugin Options](https://github.com/eyeonus/Trade-Dangerous/wiki/Plugin-Options)
 - [Graphical User Interface](https://github.com/eyeonus/Trade-Dangerous/wiki/Graphical-User-Interface)
 
-# A Note On Deprecated Workflows
-
-Older copies of the documentation talked a lot about `update`, `station`, direct station editing, and similar early-era workflows.
-
-Those are no longer the normal supported way of working with TD.
-
-For current use, prefer:
-
-- `trade import -P eddblink`
-- `trade import -P spansh` when you specifically want that path
-- EDMC + UpdateTD for solo/self-curated database workflows
-
-If you are reading old examples on the internet and they tell you to build your workflow around `update` or `station`, assume you are looking at archaeology rather than current documentation.
+For notes on moving older examples and scripts to the current command surface, see [v12 to v13 Transition Notes](V12-to-V13-Transition).

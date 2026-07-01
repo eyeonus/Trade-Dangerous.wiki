@@ -36,12 +36,12 @@
 - [Run](Command-Line-Options#run-sub-command)
 - [Buy](Command-Line-Options#buy-sub-command)
 - [Sell](Command-Line-Options#sell-sub-command)
-- [Trade](Command-Line-Options#trade-sub-command)
+- [Direct](Command-Line-Options#direct-sub-command)
 - [Market](Command-Line-Options#market-sub-command)
 - [Local](Command-Line-Options#local-sub-command)
 - [Nav](Command-Line-Options#nav-sub-command)
 - [Old Data](Command-Line-Options#olddata-sub-command)
-- [Rares](Command-Line-Options#rares-sub-command)
+- [Rare Goods](Command-Line-Options#rare-goods)
 - [Import](Command-Line-Options#import-sub-command-and-plugins)
 
 ## [Plugin Options](Plugin-Options)
@@ -63,7 +63,10 @@
 - [Find Somewhere To Sell An Item](Cookbook#find-somewhere-to-sell-an-item)
 - [Inspect One Station Market](Cookbook#inspect-one-station-market)
 - [Find Old Data To Refresh](Cookbook#find-old-data-to-refresh)
-- [Find Rares Near A System](Cookbook#find-rares-near-a-system)
+- [Find Rare Goods Near A System](Cookbook#find-rare-goods-near-a-system)
+
+## Temporary
+- [v12 to v13 Transition Notes](V12-to-V13-Transition)
 
 ---
 
@@ -72,7 +75,7 @@
 ## [Python Quick Peek](Python-Quick-Peek)
 - [Getting Started](Python-Quick-Peek#getting-started)
 - [Importing Trade Dangerous](Python-Quick-Peek#importing-trade-dangerous)
-- [Creating a TradeDB](Python-Quick-Peek#creating-a-tradedb)
+- [Creating a TradeORM](Python-Quick-Peek#creating-a-tradeorm)
 - [Looking Things Up](Python-Quick-Peek#looking-things-up)
 - [Disambiguation](Python-Quick-Peek#disambiguation)
 - [Exploring Objects](Python-Quick-Peek#exploring-objects)

@@ -10,12 +10,11 @@
 * [Run](#run)
 * [Buy](#buy)
 * [Sell](#sell)
-* [Trade](#trade)
+* [Direct](#direct)
 * [Local](#local)
 * [Market](#market)
 * [Nav](#nav)
 * [Old Data](#old-data)
-* [Rares](#rares)
 * [Import](#import)
 * [Settings](#settings)
 * [Results And Diagnostics](#results-and-diagnostics)
@@ -84,7 +83,7 @@ The short version is:
 1. install TD
 2. start the GUI
 3. use the `Import` workspace to bring in data
-4. then start using `Run`, `Buy`, `Sell`, `Trade`, and so on
+4. then start using `Run`, `Buy`, `Sell`, `Direct`, and so on
 
 # How The GUI Is Laid Out
 
@@ -201,19 +200,17 @@ This is a GUI convenience layer. It does not change the underlying TD engine beh
 
 The command selector switches between the current supported GUI workspaces.
 
-The GUI is intentionally built around current TD workflows, not around old deprecated commands.
-
 At time of writing, the supported workspaces are:
 
 - Run
 - Buy
 - Sell
-- Trade
+- Direct
 - Local
 - Market
 - Nav
 - Old Data
-- Rares
+- rare goods through Buy
 - Import
 - Settings
 
@@ -287,11 +284,11 @@ That last point is worth knowing because `Buy` and `Sell` are not symmetrical in
 
 For the underlying option meanings, see [Command Line Options](https://github.com/eyeonus/Trade-Dangerous/wiki/Command-Line-Options#sell-sub-command).
 
-## Trade
+## Direct
 
-CLI equivalent: `trade trade <origin> <dest>`
+CLI equivalent: `trade direct <origin> <dest>`
 
-Use this when you already know the two stations you care about and just want the station-to-station trade table.
+Use this when you already know the two endpoints you care about and just want the direct trade table.
 
 GUI-specific behaviour to note:
 
@@ -302,7 +299,7 @@ GUI-specific behaviour to note:
   - `Full load from scratch` -> `--full-load`
 - `Reverse route` is CLI `--reverse`
 
-For the underlying option meanings, see [Command Line Options](https://github.com/eyeonus/Trade-Dangerous/wiki/Command-Line-Options#trade-sub-command).
+For the underlying option meanings, see [Command Line Options](https://github.com/eyeonus/Trade-Dangerous/wiki/Command-Line-Options#direct-sub-command).
 
 ## Local
 
@@ -367,21 +364,19 @@ GUI-specific behaviour to note:
 
 For the underlying option meanings, see [Command Line Options](https://github.com/eyeonus/Trade-Dangerous/wiki/Command-Line-Options#olddata-sub-command).
 
-## Rares
+## Rare goods
 
-CLI equivalent: `trade rares`
+CLI equivalent: `trade buy --rare`
 
-This workspace searches for rare goods.
+Rare goods are searched through the Buy workspace by enabling the rare filter.
 
 GUI-specific behaviour to note:
 
 - `Near` uses system autocomplete
-- the GUI always forces higher detail so the richer rare-goods table can be shown
-- `Legal only` and `Illegal only` map to CLI `--legal` and `--illegal`
-- `Away distance` and `Away from systems` must be supplied together
-- `Away from systems` may be comma-separated or one-per-line, and becomes repeated CLI `--from` options
+- item/category fields can be left empty to list rare commodities found in live market data
+- ordinary Buy filters such as pad size, planetary state, fleet-carrier state, settlement state, data age, and price sorting still apply
 
-For the underlying option meanings, see [Command Line Options](https://github.com/eyeonus/Trade-Dangerous/wiki/Command-Line-Options#rares-sub-command).
+For the underlying option meanings, see [Command Line Options](https://github.com/eyeonus/Trade-Dangerous/wiki/Command-Line-Options#buy-sub-command).
 
 ## Import
 
@@ -444,7 +439,7 @@ Where possible, the GUI renders structured results rather than plain text.
 For example:
 
 - `Run` shows routes, hops, and per-hop commodity tables
-- `Trade`, `Buy`, `Sell`, `Local`, `Nav`, `Market`, `Old Data`, and `Rares` are rendered as richer tables where possible
+- `Direct`, `Buy`, `Sell`, `Local`, `Nav`, `Market`, and `Old Data` are rendered as richer tables where possible
 
 If a suitable structured renderer is not available, the GUI falls back to the normal TD text output.
 
@@ -502,21 +497,6 @@ The main exception is the `Import` workspace.
 
 Unlike the other workspaces, Import does not try to remember every checkbox exactly as you last used it. It always opens in the normal `All + Skip Vendors` mode, and the heavier action-style options such as `Clean`, `Optimize`, and `Force` are cleared after use. This is intentional: those options are occasionally useful, but they are not the sort of thing most users should run repeatedly by accident.
 
-# What The GUI Does Not Do
-
-The GUI is intentionally built around the current supported TD workflows.
-
-It does not try to be a museum exhibit for every old command TD ever had.
-
-In particular:
-
-- it does not expose the deprecated `update` command
-- it does not expose the deprecated `station` command
-- it does not expose the deprecated `shipvendor` command
-- it does not currently expose every possible historical import path through the GUI
-
-That is deliberate.
-
 # A Sensible First Session
 
 If you are opening the GUI for the first time, a sensible order is:
@@ -527,12 +507,12 @@ If you are opening the GUI for the first time, a sensible order is:
 4. save the ship profile
 5. go to `Import`
 6. import data
-7. return to `Run`, `Buy`, `Sell`, `Trade`, or whatever you actually want to use
+7. return to `Run`, `Buy`, `Sell`, `Direct`, or whatever you actually want to use
 8. use `Results` and `Diagnostics` to inspect what happened
 
 If your main interest is the trade run optimizer, start with `Run`.
 
-If you want to inspect or compare specific stations, `Market` and `Trade` are often quicker.
+If you want to inspect or compare specific stations, `Market` and `Direct` are often quicker.
 
 # Troubleshooting
 

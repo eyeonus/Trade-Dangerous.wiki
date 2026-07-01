@@ -4,12 +4,12 @@
 #### `spansh` is fully supported and an important current part of the TD ecosystem, especially for bulk/server-side authoritative imports, but it is usually slower and less convenient for ordinary user machines.
 #### `edmc_batch` still works for legacy `.prices` workflows, but it is deprecated. Solo players (people who only want TD to reflect their own travels) should now prefer [bgol's UpdateTD plugin](https://github.com/bgol/UpdateTD) for [EDMarketConnector (EDMC)](https://github.com/EDCD/EDMarketConnector).
 #### At time of writing `edmc_batch` has received its last compatibility fix. If future changes cause it to cease correct function, it will be dropped. As of now, this plugin is unsupported and is subject to the same disclaimer as "Other plugins" below.
-#### Other plugins are included "as is". If anything bad happens as a result of using them, your data gets ruined, or your dog gets pregnant, please don't ask us for help.
+#### Other plugins are included "as is"; use them at your own risk.
 ---
 
 You can get plugin-specific help at any time with:
 
-    trade.py import -P <plugin> -O help
+    trade import -P <plugin> -O help
 
 # EDDBlink
 
@@ -20,20 +20,20 @@ For nearly all end users, this is the recommended import plugin.
 
 ### Basic usage:
 
-    trade.py import -P eddblink
+    trade import -P eddblink
       The normal/recommended update path for most users.
 
-    trade.py import -P eddblink -O all
+    trade import -P eddblink -O all
       Refresh everything from the current server-side dump files.
 
-    trade.py import -P eddblink -O all,skipvend
+    trade import -P eddblink -O all,skipvend
       Like `-O all`, but skips the vendor tables. This can help on slower machines.
 
-    trade.py import -P eddblink -O clean,skipvend
+    trade import -P eddblink -O clean,skipvend
       Wipes the database and rebuilds it from the downloaded files.
       This is the "nuclear option" and is only for when you really mean it.
 
-    trade.py import -P eddblink -O solo
+    trade import -P eddblink -O solo
       Refreshes the static/reference data without downloading crowd-sourced
       market listings.
 
@@ -41,7 +41,7 @@ For nearly all end users, this is the recommended import plugin.
 
 For most users:
 
-    trade.py import -P eddblink
+    trade import -P eddblink
 
 That is usually all you need.
 
@@ -59,15 +59,8 @@ On slower computers, `skipvend` can save a lot of time.
       Update Items from the current server files.
       (Implies `system,station`.)
 
-    rare
-      Update RareItems from the current server files.
-      (Implies `system,station`.)
-
     ship
       Update Ships from the current server files.
-
-    upgrade
-      Update Upgrades from the current server files.
 
     system
       Update Systems from the current server files.
@@ -80,10 +73,6 @@ On slower computers, `skipvend` can save a lot of time.
       Update ShipVendors from the current server files.
       (Implies `system,station,ship`.)
 
-    upvend
-      Update UpgradeVendors from the current server files.
-      (Implies `system,station,upgrade`.)
-
     listings
       Update market data from the current listings dump.
       (Implies `item,system,station`.)
@@ -95,7 +84,7 @@ On slower computers, `skipvend` can save a lot of time.
       Erase the database and rebuild it from scratch from the current dump files.
 
     skipvend
-      Skip ShipVendor and UpgradeVendor regeneration.
+      Skip ShipVendor regeneration.
 
     force
       Force regeneration even if TD thinks the source files have not changed.
@@ -131,23 +120,23 @@ It is an important part of the modern TD ecosystem, especially for bulk refreshe
 
 ```bash
 # download and import the current dump from the default location:
-trade.py import -P spansh
+trade import -P spansh
 
 # download the data from an alternate location:
-trade.py import -P spansh -O url=https://example.com/alternate/source/galaxy_stations.json
+trade import -P spansh -O url=https://example.com/alternate/source/galaxy_stations.json
 
 # import the data from a previously downloaded file:
-trade.py import -P spansh -O file=previously/downloaded/galaxy_stations.json
+trade import -P spansh -O file=previously/downloaded/galaxy_stations.json
 
 # ignore service entries older than a given number of days:
-trade.py import -P spansh -O maxage=7
+trade import -P spansh -O maxage=7
 ```
 
 ## Notes
 
 - For most users, prefer `eddblink`.
 - `spansh` is still a perfectly valid import path if you explicitly want a full bulk import from the Spansh dump.
-- Advanced/server-oriented options exist; use `trade.py import -P spansh -O help` for the current full list.
+- Advanced/server-oriented options exist; use `trade import -P spansh -O help` for the current full list.
 
 ## Common Options (-O)
 
@@ -192,7 +181,7 @@ It only works with files that contain one and only one station per file, which i
 
 If you only have a single `.prices` file, you do not need `edmc_batch`; you can just use the normal import command:
 
-    trade.py import somefile.prices
+    trade import somefile.prices
 
 ## Options
 
@@ -209,12 +198,12 @@ For both options, if the folder or any of the files contain spaces in the path, 
 ## Examples
 
 ```bash
-trade.py import -P edmc_batch -O files=test.prices
-trade.py import -P edmc_batch -O files=test.prices;..\test2\test2.prices
-trade.py import -P edmc_batch -O files="test.prices;..\test2\test2.prices;..\test3\test with space.prices"
-trade.py import -P edmc_batch -O folder=C:\Users\eyeonus\Documents\EDMC
-trade.py import -P edmc_batch -O folder="L:\custom EDMC logging folder"
-trade.py import -P edmc_batch -O folder=C:\Users\eyeonus\Documents\EDMC -O files="test.prices;..\test2\test2.prices;..\test3\test with space.prices"
+trade import -P edmc_batch -O files=test.prices
+trade import -P edmc_batch -O files=test.prices;..\test2\test2.prices
+trade import -P edmc_batch -O files="test.prices;..\test2\test2.prices;..\test3\test with space.prices"
+trade import -P edmc_batch -O folder=C:\Users\eyeonus\Documents\EDMC
+trade import -P edmc_batch -O folder="L:\custom EDMC logging folder"
+trade import -P edmc_batch -O folder=C:\Users\eyeonus\Documents\EDMC -O files="test.prices;..\test2\test2.prices;..\test3\test with space.prices"
 ```
 
 # Other plugins
@@ -229,7 +218,7 @@ If they work for you, great. If they don't, you are very much on your own.
 
 Basic usage:
 
-    trade.py import -P journal
+    trade import -P journal
 
 It does not support any plugin options.
 
@@ -239,7 +228,7 @@ It does not support any plugin options.
 
 Basic usage:
 
-    trade.py import -P edcd -O csvs
+    trade import -P edcd -O csvs
 
 Supported options are:
 

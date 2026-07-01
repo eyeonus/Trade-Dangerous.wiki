@@ -1,101 +1,59 @@
-Curious about what it takes to bend the power of Trade Dangerous to your own nefarious, noble, or gloriously over-engineered purposes?
-
-This page is a very small introduction to poking TD from Python. It is not a full Python tutorial, and it is not the full TD API reference. It is just enough to get you to the point where you can start asking sensible questions and making the machine do tricks.
-
-If you have not installed TD yet, see the [Setup Guide](https://github.com/eyeonus/Trade-Dangerous/wiki/Setup-Guide).
-
-If you want to know what the CLI commands do, see [Command Line Options](https://github.com/eyeonus/Trade-Dangerous/wiki/Command-Line-Options).
-
----
-
 ### Contents
+
 * [Getting Started](#getting-started)
 * [Importing Trade Dangerous](#importing-trade-dangerous)
-* [Creating a TradeDB](#creating-a-tradedb)
+* [Creating a TradeORM](#creating-a-tradeorm)
 * [Looking Things Up](#looking-things-up)
 * [Disambiguation](#disambiguation)
 * [Exploring Objects](#exploring-objects)
-* [A Slightly More Interesting Example](#a-slightly-more-interesting-example)
-* [Writing a Small Helper Function](#writing-a-small-helper-function)
+* [Running a command from Python](#running-a-command-from-python)
 * [Other Useful Parts of TD](#other-useful-parts-of-td)
 * [Want To Go Further](#want-to-go-further)
----
 
 # Getting Started
 
-Start a Python interpreter.
+Trade Dangerous is primarily an application, but it can also be imported from Python.
 
-On Windows, that might be:
-
-```powershell
-python
-```
-
-or:
-
-```powershell
-py
-```
-
-On Mac or Linux, it is usually:
-
-```bash
-python3
-```
-
-If you already know your way around Python, `ipython` is also a nice choice:
-
-```bash
-pip install ipython
-ipython
-```
-
-Whichever route you take, get yourself to a Python prompt that looks something like:
-
-```python
->>>
-```
-
-The ideal way to use this page is to type or paste each non-comment line and see what happens.
+This page is a quick peek for people who want to poke around, write small helpers, or understand how the command layer talks to the database. It is not a frozen public API reference; for serious development, read the source and the developer docs in the repository.
 
 # Importing Trade Dangerous
 
-Older code snippets may show imports like:
-
-```python
-import tradedb
-```
-
-That is not the modern public entry point you should be using.
-
-Use this instead:
+Use the package import:
 
 ```python
 import tradedangerous as td
 ```
 
-That gives you access to the main top-level TD objects in a way that is intended to be used by other code.
-
-# Creating a TradeDB
-
-The cornerstone of TD is the `TradeDB` class.
-
-Create one like this:
+Common imports:
 
 ```python
-import tradedangerous as td
-tdb = td.TradeDB()
+from tradedangerous import TradeEnv, TradeORM
+from tradedangerous.version import __version__
 ```
 
-That gives you a live Trade Dangerous database object, loaded with systems, stations, items, and the various lookup/query machinery TD uses.
-
-This can take a little while, because `TradeDB()` loads a lot of data.
-
-If you want to know what is hanging off it:
+Check the version:
 
 ```python
-help(tdb)
+print(__version__)
 ```
+
+# Creating a TradeORM
+
+The current database-facing interface is `TradeORM`.
+
+```python
+from tradedangerous import TradeEnv, TradeORM
+
+tdenv = TradeEnv()
+tdb = TradeORM(tdenv=tdenv)
+
+try:
+    print(tdb.tradingStationCount)
+finally:
+    tdb.close(final=True)
+```
+
+`TradeORM` opens the configured Trade Dangerous database and provides the resolver/query interface used by the command layer. It does not preload the galaxy into an old-style in-memory database object.
 
 # Looking Things Up
 
@@ -104,86 +62,74 @@ A lot of useful TD work starts with lookups.
 ## Systems
 
 ```python
-sol = tdb.lookupSystem("sol")
-print(sol.name())
-print(sol.posX, sol.posY, sol.posZ)
+sol = tdb.lookup_system("sol")
+print(sol.name)
+print(sol.pos_x, sol.pos_y, sol.pos_z)
 ```
 
 ## Stations
 
 ```python
-abe = tdb.lookupStation("Abraham Lincoln")
-print(abe.name())
-print(abe.system.name())
-```
-
-If you already have the system, you can narrow the station lookup to that system:
-
-```python
-abe = tdb.lookupStation("Abraham Lincoln", sol)
+abe = tdb.lookup_station("sol/abraham lincoln")
+print(abe.dbname())
+print(abe.system.name)
 ```
 
 ## Flexible place lookup
 
-`lookupPlace()` is the flexible one. It can return either a `System` or a `Station` depending on what you asked for.
+`lookup_place()` can return either a `System` or a `Station`.
 
 ```python
-phoenix = tdb.lookupPlace("ascendingp")
-type(phoenix)
+place = tdb.lookup_place("sol")
+print(type(place), place.name)
 
-sol = tdb.lookupPlace("@sol")
-type(sol)
+place = tdb.lookup_place("@sol")
+print(type(place), place.name)
 
-abe = tdb.lookupPlace("sol/hamlinc")
-type(abe)
+place = tdb.lookup_place("sol/abraham lincoln")
+print(type(place), place.dbname())
+```
+
+## Items, categories, and ships
+
+```python
+gold = tdb.lookup_item("gold")
+metals = tdb.lookup_category("metals")
+asp = tdb.lookup_ship("asp")
 ```
 
 # Disambiguation
 
-This is one of the more useful bits of TD to understand.
-
-A bare name can be ambiguous. It might match a system, or a station, or several of each.
+The resolver uses the same naming syntax as the CLI.
 
 ## Force a system match with `@`
 
 ```python
-sol = tdb.lookupPlace("@sol")
+sol = tdb.lookup_place("@sol")
 ```
 
 ## Force a station match with `/`
 
 ```python
-abe = tdb.lookupPlace("/abraham lincoln")
+abe = tdb.lookup_place("/abraham lincoln")
 ```
 
 ## Match a station within a system
 
 ```python
-abe = tdb.lookupPlace("sol/hamlinc")
-```
-
-or, if you want to be explicit that the left-hand side is a system:
-
-```python
-abe = tdb.lookupPlace("@sol/hamlinc")
+abe = tdb.lookup_place("sol/abraham lincoln")
 ```
 
 ## Duplicate system names
 
-TD also supports indexed system disambiguation when more than one system shares the same name.
-
-If TD offers you something like:
+When more than one real system shares a name, TD reports candidates with indexed names such as:
 
 ```text
 Some System@1
 Some System@2
 ```
 
-then you can use that exact indexed form:
-
-```python
-system = tdb.lookupSystem("Lorionis-SOC 13@2")
-```
+Use the indexed form to choose the one you want.
 
 The important thing to remember is that `@` is doing two related but different jobs:
 
@@ -192,195 +138,73 @@ The important thing to remember is that `@` is doing two related but different j
 
 # Exploring Objects
 
-Once you have looked something up, Python gives you a couple of good ways to poke at it.
-
-## `type()`
+Once you have looked something up, Python gives you a couple of good ways to inspect it.
 
 ```python
 type(sol)
-type(abe)
-```
-
-## `help()`
-
-```python
 help(sol)
-help(abe)
-```
-
-## `dir()`
-
-```python
 dir(sol)
-dir(abe)
 ```
 
-You can also just inspect attributes directly:
+You can also inspect useful attributes directly:
 
 ```python
-print(sol.posX, sol.posY, sol.posZ)
-print(sol.stations)
-print(abe.system.name())
-print(abe.lsFromStar)
+print(sol.name, sol.pos_x, sol.pos_y, sol.pos_z)
+print(abe.name, abe.ls_from_star, abe.max_pad_size)
+print(abe.system.name)
 ```
 
-# A Slightly More Interesting Example
+The objects you get back are SQLAlchemy ORM objects from `tradedangerous.db.orm_models`.
 
-Let us do something a bit more fun:
+# Running a command from Python
 
-- pick an origin system
-- pick five random systems
-- work out which is closest
-- ask TD how to get there
+The command layer parses argv through `CommandIndex`, then runs the command against a backend selected from the command's declared needs.
 
-First, build a proper list of systems.
-
-`tdb.systemByID.values()` is a dictionary view, not an indexable list, so turn it into a list first:
+Minimal example:
 
 ```python
-system_table = list(tdb.systemByID.values())
-len(system_table)
-system_table[0]
-system_table[-1].name()
+from tradedangerous.commands import CommandIndex
+from tradedangerous import TradeORM
+
+argv = ["trade", "market", "sol/abraham lincoln"]
+cmdenv = CommandIndex().parse(argv)
+tdb = TradeORM(tdenv=cmdenv, require_db=True)
+
+try:
+    results = cmdenv.run(tdb)
+    if results:
+        results.render()
+finally:
+    tdb.close(final=True)
 ```
 
-Now grab a few systems at random:
-
-```python
-import random
-
-visit_me = random.sample(system_table, 5)
-print(visit_me)
-print(visit_me[0].name())
-```
-
-Pick an origin:
-
-```python
-origin = tdb.lookupSystem("Eranin")
-```
-
-Find the closest:
-
-```python
-closest = min(visit_me, key=lambda candidate: candidate.distanceTo(origin))
-
-print("{start} -> {dest}: {dist:.2f} ly".format(
-    start=origin.name(),
-    dest=closest.name(),
-    dist=origin.distanceTo(closest),
-))
-```
-
-Now ask TD for a route:
-
-```python
-help(tdb.getRoute)
-
-route = tdb.getRoute(origin, closest, 15)
-if not route:
-    print("Shame, couldn't find a route.")
-else:
-    route_names = [system.name() for system, distance in route]
-    print("Route:", route_names)
-```
-
-`getRoute()` returns a list of `(system, distance_so_far)` pairs, not just raw system names, so remember to unpack both values.
-
-# Writing a Small Helper Function
-
-Doing the same thing repeatedly is what functions are for.
-
-Here is a tiny helper that finds the closest destination and shows the route:
-
-```python
-def route_to_closest(origin, destinations, max_ly=15):
-    closest = min(destinations, key=lambda candidate: candidate.distanceTo(origin))
-    print("Closest:", closest.name(), "{:.2f} ly".format(origin.distanceTo(closest)))
-
-    route = tdb.getRoute(origin, closest, max_ly)
-    if not route:
-        print("No route found.")
-    else:
-        print("Route:", ", ".join(system.name() for system, distance in route))
-```
-
-Now try it:
-
-```python
-route_to_closest(origin, visit_me)
-route_to_closest(origin, visit_me, 20)
-
-origin = tdb.lookupSystem("Diso")
-route_to_closest(origin, visit_me)
-
-sol = tdb.lookupSystem("sol")
-lave = tdb.lookupSystem("lave")
-sirius = tdb.lookupSystem("sirius")
-
-route_to_closest(sol, [lave, sirius])
-```
-
-Python also lets you name parameters explicitly:
-
-```python
-route_to_closest(origin=origin, destinations=visit_me, max_ly=9)
-```
+For normal user workflows, prefer running `trade ...` directly. Programmatic command execution is mainly useful for tools that intentionally embed TD.
 
 # Other Useful Parts of TD
 
-`TradeDB` is the old warhorse, but it is not the only useful thing exported by TD.
-
 ## `TradeEnv`
 
-`TradeEnv` carries environment/configuration state such as debug and detail settings.
-
-```python
-import tradedangerous as td
-
-tdenv = td.TradeEnv(debug=1)
-tdb = td.TradeDB(tdenv=tdenv)
-```
+`TradeEnv` carries environment/config/debug/detail settings.
 
 ## `TradeORM`
 
-`TradeORM` is the ORM-backed interface to the TD database.
+`TradeORM` is the current database and resolver interface.
 
-```python
-import tradedangerous as td
+## Planner modules
 
-tdenv = td.TradeEnv()
-tdo = td.TradeORM(tdenv=tdenv)
-```
-
-If you are building tools that want to work closer to the database and modern ORM session model, this is worth a look.
-
-## `TradeCalc`
-
-`TradeCalc` contains the trade calculation machinery.
-
-If you are trying to do route/profit calculation programmatically rather than just looking things up, this is one of the places you will end up.
+The route planner lives under `tradedangerous.planner`. The command layer converts CLI input into a `RunRequest`; the planner returns a `RunResult`; renderers turn that result into CLI/GUI output.
 
 ## Exceptions
 
-TD also exports the important exception types at the top level, for example:
-
-- `TradeException`
-- `SimpleAbort`
+Most TD-specific exceptions live under `tradedangerous.tradeexcept` or the command-layer exception modules.
 
 # Want To Go Further
 
-A few useful next steps are:
+Read the developer docs in the repository:
 
-- `help(td)`
-- `help(td.TradeDB)`
-- `help(td.TradeORM)`
-- `help(td.TradeCalc)`
+- `docs/Developers/RESOLVER_CONTRACT.md`
+- `docs/Developers/ORM_Schema_reference.md`
+- `docs/Developers/db_engine_reference.md`
+- `docs/Developers/planner-internals.md`
 
-If you are learning Python as well as TD, the official Python docs are here:
-
-https://docs.python.org/3/
-
-If you are building against TD in a serious way, the source is the real reference. The public top-level imports in `tradedangerous` are the best place to start.
-
-And if you do build something fun, useful, cursed, or all three, do let us know.
+And when in doubt, check the current source. It is the real reference for internals.

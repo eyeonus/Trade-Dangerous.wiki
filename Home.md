@@ -45,19 +45,19 @@ If you prefer the GUI, the `Run` workspace does the same kind of job without you
 
 That's a lot to type. TD is designed to support laziness when it comes to typing, so it allows for all kinds of short-cuts.
 
-    trade ru
-        --fr and/kumm     find a station matching 'kumm' in a
+    trade run
+        --from and/kumm   find a station matching 'kumm' in a
                           system matching 'and'
-        --cr 5k           'k', 'm' and 'b' are recognized suffixes
-        --cap 8           8 units of cargo
-        --ly 8.56         maximum distance *per jump*
-        --ju 2            maximum 2 jumps
+        --credits 5k      'k', 'm' and 'b' are recognized suffixes
+        --capacity 8      8 units of cargo
+        --ly-per 8.56     maximum distance *per jump*
+        --jumps-per 2     maximum 2 jumps
 
 The default for hops is 2, so I didn't have to include it.
 
 You can also use "=" to connect an option with its values:
 
-    trade ru --fr=and/kumm --cr=5k --cap=8 --ly=8.56 --ju=2
+    trade run --from=and/kumm --credits=5k --capacity=8 --ly-per=8.56 --jumps-per=2
 
 With the data at the time I write this, this produces:
 
@@ -74,7 +74,7 @@ Note that it could have just told us to pick up 6 Titanium (the max we could aff
 
 Consider the last hop of a route as "best dumping ground". It is the only step TD doesn't think about "what next", so it's possible to arrive at a station that doesn't have much (or anything) worth buying. To avoid this, it's worth asking TD for 1 or 2 additional hops.
 
-    trade ru --fr=and/kumm --cr=6.2k --cap=8 --ly=8.56 --ju=2 --hops 5
+    trade run --from=and/kumm --credits=6.2k --capacity=8 --ly-per=8.56 --jumps-per=2 --hops 5
     ANDERE/Kummer City -> G 224-46/Lorrah Dock
       ANDERE/Kummer City: 7 x Titanium, 1 x Copper,
       G 224-46/Lorrah Dock: 8 x Coltan,
@@ -102,7 +102,7 @@ While one of TD's sub-commands, `nav`, can help with that:
     LTT 14542    3.71
     ANDERE       6.16
 
-We can also just ask TD to give us more detail with our trade run using the `--show-jumps` option or its short-cut `-J`:
+We can also just ask TD to give us more detail with our trade run using the `-v` option:
 
     ANDERE/Kummer City -> ANDERE/Malzberg Vision
       ANDERE/Kummer City: 6 x Titanium, 2 x Polymers,
@@ -115,7 +115,7 @@ We can also just ask TD to give us more detail with our trade run using the `--s
 
 All TD commands can be asked for more or less detail using either `--detail` (short-cut `-v`) or `--quiet` (short-cut `-q`). These are incremental, so `-vvv` or `-v v v` ask for 3 levels of increase, `-qq` asks for 2 levels of quiet.
 
-    trade run --fr And/Kum --cr 5k --cap 8 --ly 8.56 -J -vv
+    trade run --from And/Kum --credits 5k --capacity 8 --ly-per 8.56 -vv
     ANDERE/Kummer City -> ANDERE/Malzberg Vision (score: 8035.649800)
       Load from ANDERE/Kummer City (1.18Kls, BMk:N, Pad:L, Shp:Y, Out:Y, Ref:Y):
             6 x Titanium        803cr vs    1,306cr, 20 days vs 53 days
@@ -138,7 +138,7 @@ There's a lot going on here:
 
 Most users tend to use the in-game route planner and prefer the cleaner `--summary` presentation:
 
-    trade run --fr And/Kum --cr 5k --cap 8 --ly 8.56 -vv --summary
+    trade run --from And/Kum --credits 5k --capacity 8 --ly-per 8.56 -vv --summary
     ANDERE/Kummer City -> ANDERE/Malzberg Vision (score: 8035.649800)
 
       Load from ANDERE/Kummer City (1.18Kls, BMk:N, Pad:L, Shp:Y, Out:Y, Ref:Y):

@@ -1,10 +1,10 @@
 # Command Line Options
 
-TD functionality is broken up into "sub-commands". For instance, when we refer to the `run` command, we mean `trade.py run …`.
+TD functionality is broken up into "sub-commands". For instance, when we refer to the `run` command, we mean `trade run …`.
 
-If you run `trade.py` without any commands, or ask for top-level help, it will give you a list of the sub-commands available. You can find out more details about a specific command, such as `local`, by typing:
+If you run `trade` without any commands, or ask for top-level help, it will give you a list of the sub-commands available. You can find out more details about a specific command, such as `local`, by typing:
 
-    trade.py local --help
+    trade local --help
 
 Each command has a number of optional and/or required arguments that can be specified.
 
@@ -24,7 +24,7 @@ You can also provide your own fromfile explicitly by prefixing the filename with
 
 ## Basic Usage:
 
-    trade.py command arguments
+    trade command arguments
 
 ### Common Options:
 
@@ -54,72 +54,58 @@ These can be used with all TD commands.
      -c
        Enables colored output where supported.
 
-     --link-ly N.NN
-     -L N.NN
-       DEFAULT: 64.0
-       Sets the maximum lightyears between systems that TD treats as linked
-       when it needs a default range.
-
 ### Sub Commands:
 
 For additional help on a specific command, use:
 
-    trade.py <command> --help
+    trade <command> --help
 
 Current commands include:
 
-    trade.py run …
+    trade run …
       Calculates a trade run
 
-    trade.py trade …
-      Lists profitable trades between two stations
+    trade direct …
+      Lists profitable trades between two endpoints without routing
 
-    trade.py buy …
+    trade buy …
       Finds places to buy a given item or ship
 
-    trade.py sell …
+    trade sell …
       Finds places to sell a given item
 
-    trade.py market …
+    trade market …
       Summarizes the market at a specific station
 
-    trade.py nav …
+    trade nav …
       Calculates a route between two systems
 
-    trade.py local …
+    trade local …
       Lists nearby systems and, optionally, stations
 
-    trade.py olddata …
+    trade olddata …
       Lists old station data
 
-    trade.py rares …
+    trade buy --rare …
       Helps to find rare items
 
-    trade.py import …
+    trade import …
       Imports price/station data, either from legacy `.prices` files or via plugins
 
-    trade.py export …
+    trade export …
       Exports data from the database to `.csv` files
 
-    trade.py buildcache …
+    trade buildcache …
       Rebuilds the cache/database from source files
-
-    trade.py update …
-      Deprecated; no longer updates price data directly
-
-    trade.py station …
-      Deprecated; no longer edits station data directly
-
-    trade.py shipvendor …
-      Deprecated; no longer used. You can use the buy command instead.
 
 ### Advanced Commands:
 
-    trade.py buildcache
+    trade buildcache
       Rebuilds the cache/database from source files.
-      Note: this command is now considered legacy/deprecated for most users.
+      Note: for most users, import plugins are the normal way to build and
+      refresh local data.
 
-    trade.py export …
+    trade export …
       Exports data from the db to `.csv` files
 
 ## RUN sub-command:
@@ -174,6 +160,12 @@ This is TD's primary trade run calculator.
          --margin 0      (no margin)
          --margin 0.01   (1% margin)
 
+     --max-price N
+     --mp N
+       DEFAULT: 1,500,000
+       Maximum commodity market price to use.
+       Use `0` to disable this cap.
+
 ### Route options:
 
      --from <station or system>
@@ -201,12 +193,6 @@ This is TD's primary trade run calculator.
 
      --loop
        Looks for routes that return to the starting station.
-
-     --shorten
-       Requires `--to`.
-       Allows TD to return a shorter route than `--hops` if that route
-       produces a better result.
-       Cannot be used with `--loop`.
 
      --loop-interval N
      -li N
@@ -286,9 +272,6 @@ This is TD's primary trade run calculator.
          --pad-size ?
          --pad-size L
 
-     --no-planet
-       Require stations to be in space.
-
      --planetary YN?
        Limit results to stations matching the specified planetary attribute.
          --planetary Y?
@@ -300,15 +283,15 @@ This is TD's primary trade run calculator.
          --fc Y?
          --fc N
 
-     --odyssey YN?
-     --od YN?
-       Limit results to stations matching the specified odyssey attribute.
-         --od Y?
-         --od N
+     --settlement YN?
+     --stl YN?
+       Limit results to stations matching the specified settlement attribute.
+         --stl Y?
+         --stl N
 
-     --black-market
-     --bm
-       Only consider stations known to have a black market.
+     --black-market YN?
+     --bm YN?
+       Limit results by black-market state.
 
      --ls-penalty N.NN
      --lsp N.NN
@@ -316,6 +299,10 @@ This is TD's primary trade run calculator.
        Applies a percentage penalty for station distance from star,
        helping TD prefer shorter supercruise legs.
        `0` disables this feature.
+
+     --sco
+       Declare an SCO (Supercruise Overcharge) drive; ignore `--ls-penalty`
+       so distant stations are not penalised.
 
      --ls-max N
        DEFAULT: 0
@@ -337,16 +324,6 @@ This is TD's primary trade run calculator.
      --unique
        Only show routes which do not visit any station twice.
 
-     --prune-score N.NN
-       DEFAULT: 0
-       From the configured prune hop onward, only keep routes that are
-       within this percentage of the current best route's score.
-       `0` disables pruning.
-
-     --prune-hops N
-       DEFAULT: 3
-       Controls which hop `--prune-score` starts applying from.
-
 ### Other options:
 
      --summary
@@ -356,46 +333,41 @@ This is TD's primary trade run calculator.
      -P
        Shows progress updates as TD calculates the route.
 
-     --show-jumps
-     -J
+     -v
        Shows the jumps between each hop.
 
      --routes N
        DEFAULT: 1
        Shows the top N completed routes.
 
-     --max-routes N
-       DEFAULT: 0
-       Caps how many partial routes are kept after each hop.
-       `0` means no extra cap.
-
      --checklist
        Walks you through the purchases, sales and jumps of the chosen route.
        Note: this is intended for a single selected route.
 
-     --x52-pro
-       Enables experimental X52 Pro MFD output for checklist mode.
-
 ### Examples:
 
-    trade.py run --from "andere/kummer city" --credits 5k --capacity 8 --ly-per 8.56
-    trade.py run --from iBootis --to LiuBese --capacity 128 --credits 5m --ly-per 18 --hops 4
-    trade.py run --from iBootis --loop --capacity 128 --credits 5m --ly-per 18 --hops 4
-    trade.py run --from lave --to leesti --capacity 96 --credits 2m --ly-per 20 --show-jumps --progress
+    trade run --from "andere/kummer city" --credits 5k --capacity 8 --ly-per 8.56
+    trade run --from iBootis --to LiuBese --capacity 128 --credits 5m --ly-per 18 --hops 4
+    trade run --from iBootis --loop --capacity 128 --credits 5m --ly-per 18 --hops 4
+    trade run --from lave --to leesti --capacity 96 --credits 2m --ly-per 20 -v --progress
 
-## TRADE sub-command:
+## DIRECT sub-command:
 
-Lists profitable trades between two stations.
+Lists profitable trades between two endpoints without planning a route.
+Endpoints may be stations or whole systems.
 
 Specify `-v`, `-vv`, or higher for more detail.
 
 ### Options:
 
     origin
-      Station you are purchasing from.
+      Station or system you are purchasing from.
 
     dest
-      Station you are selling to.
+      Station or system you are selling to.
+
+    --local
+      Show the best trades between stations within the origin system.
 
     --gain-per-ton credits
     --gpt credits
@@ -435,7 +407,7 @@ Specify `-v`, `-vv`, or higher for more detail.
 
 ### Notes:
 
-    The `trade` command also understands the following journal-driven shortcuts
+    The `direct` command also understands the following journal-driven shortcuts
     when game data is available:
 
       ~
@@ -449,24 +421,12 @@ Specify `-v`, `-vv`, or higher for more detail.
 
 ### Examples:
 
-    trade.py trade "sol/daedalus" "groom/frank"
-    trade.py trade "sol/daedalus" "groom/frank" -v
-    trade.py trade "sol/daedalus" "groom/frank" -vv
-    trade.py trade --reverse "sol/daedalus" "groom/frank"
-    trade.py trade --fill "sol/daedalus" "groom/frank"
-
-## UPDATE sub-command:
-
-This command is deprecated.
-
-It no longer edits station price lists and no longer modifies the database directly. It is retained only as a compatibility stub and will print a deprecation banner when run.
-
-Use one of these instead:
-
-    trade.py import -P spansh
-    trade.py import -P eddblink
-
-Solo/offline players should use the TradeDangerous DB-Update plugin for EDMC.
+    trade direct "sol/daedalus" "groom/frank"
+    trade direct "sol/daedalus" "groom/frank" -v
+    trade direct "sol/daedalus" "groom/frank" -vv
+    trade direct --reverse "sol/daedalus" "groom/frank"
+    trade direct --fill "sol/daedalus" "groom/frank"
+    trade direct sol --local --limit 20
 
 ## IMPORT sub-command and plugins:
 
@@ -493,14 +453,14 @@ The legacy `.prices` path is deprecated, but still available for compatibility.
 
 TD also supports "import plugins". These can fetch data from external sources and populate the local database. Current built-in examples include:
 
-    trade.py import -P spansh
-    trade.py import -P eddblink
+    trade import -P spansh
+    trade import -P eddblink
 
 Plugin-specific options are passed with `-O`. Use `-O help` for a plugin's own help.
 
 ### Options:
 
-    trade.py import
+    trade import
         [-q | -v] [--ignore-unknown] [--reset-all | --merge-import]
         [filename | --url URL | -P <plugin> -O <options>]
 
@@ -572,22 +532,22 @@ Lists items bought and/or sold at a given station.
 
 ### Examples:
 
-    trade.py market ramoncity
-    trade.py market --buying ramoncity
-    trade.py market --selling ramoncity
-    trade.py market ramoncity -v
-    trade.py market ramoncity -vv
+    trade market ramoncity
+    trade market --buying ramoncity
+    trade market --selling ramoncity
+    trade market ramoncity -v
+    trade market ramoncity -vv
 
 ## NAV sub-command:
 
 Provides route details between two systems without considering trade profitability.
 
-    trade.py nav [-q | -v] [--ly-per N.NN] from to
+    trade nav [-q | -v] [--ly-per N.NN] from to
                  [--avoid SYSTEM] [--via PLACE[,PLACE,...]]
-                 [--stations] [--refuel-jumps N]
+                 [--stations]
                  [--pad-size SML?]
-                 [--no-planet | --planetary YN?]
-                 [--fleet-carrier YN?] [--odyssey YN?]
+                 [--planetary YN?]
+                 [--fleet-carrier YN?] [--settlement YN?]
 
 ### Options:
 
@@ -605,15 +565,9 @@ Provides route details between two systems without considering trade profitabili
     -S
       Lists stations at each stop.
 
-    --refuel-jumps N
-      Require a station after this many jumps.
-
     --pad-size SML?
     -p SML?
       Filters which stations are shown/used when station details are included.
-
-    --no-planet
-      Require stations to be in space.
 
     --planetary YN?
       Limit station details to the specified planetary attribute.
@@ -622,9 +576,9 @@ Provides route details between two systems without considering trade profitabili
     --fc YN?
       Limit station details to the specified fleet-carrier attribute.
 
-    --odyssey YN?
-    --od YN?
-      Limit station details to the specified odyssey attribute.
+    --settlement YN?
+    --stl YN?
+      Limit station details to the specified settlement attribute.
 
     from
       Name of the starting system, or a station in that system.
@@ -634,16 +588,16 @@ Provides route details between two systems without considering trade profitabili
 
 ### Examples:
 
-    trade.py nav mok/be v7/me --ly-per 8.56
-    trade.py nav mok/be v7/me --ly-per 8.56 -vv --stations
-    trade.py nav lave leesti --ly-per 12 --via diso
-    trade.py nav lave leesti --ly-per 12 --refuel-jumps 2
+    trade nav mok/be v7/me --ly-per 8.56
+    trade nav mok/be v7/me --ly-per 8.56 -vv --stations
+    trade nav lave leesti --ly-per 12 --via diso
+    trade nav lave leesti --ly-per 12
 
 ## LOCAL sub-command:
 
 Lists local systems and, with detail enabled, stations near a given system.
 
-    trade.py local [-q | -v] [--ly N.NN] system
+    trade local [-q | -v] [--ly N.NN] system
 
 ### Options:
 
@@ -654,9 +608,6 @@ Lists local systems and, with detail enabled, stations near a given system.
     -p SML?
       Limit stations to those matching one of the specified pad sizes.
 
-    --no-planet
-      Require stations to be in space.
-
     --planetary YN?
       Limit stations to the specified planetary attribute.
 
@@ -664,9 +615,9 @@ Lists local systems and, with detail enabled, stations near a given system.
     --fc YN?
       Limit stations to the specified fleet-carrier attribute.
 
-    --odyssey YN?
-    --od YN?
-      Limit stations to the specified odyssey attribute.
+    --settlement YN?
+    --stl YN?
+      Limit stations to the specified settlement attribute.
 
     --stations
       Limit results to systems which have at least one matching station.
@@ -682,9 +633,9 @@ Lists local systems and, with detail enabled, stations near a given system.
     --shipyard
       Limit stations to those known to have a shipyard.
 
-    --black-market
-    --bm
-      Limit stations to those known to have a black market.
+    --black-market YN?
+    --bm YN?
+      Limit stations by black-market state.
 
     --outfitting
       Limit stations to those known to have outfitting.
@@ -709,26 +660,10 @@ Lists local systems and, with detail enabled, stations near a given system.
 
 ### Examples:
 
-    trade.py local mokosh --ly 6
-    trade.py local mokosh --ly 6 -v
-    trade.py local LAVE --trading --ly 4 -vv
-    trade.py local lave --ly 10 --black-market --shipyard
-
-## STATION sub-command:
-
-This command is deprecated.
-
-It no longer adds, removes, updates, or queries station records directly. It is retained only as a compatibility stub and will print a deprecation banner when run.
-
-For current workflows, use read-only commands such as:
-
-    trade.py local <system> -v
-    trade.py market <station>
-
-For updating station data, use import plugins such as:
-
-    trade.py import -P spansh
-    trade.py import -P eddblink
+    trade local mokosh --ly 6
+    trade local mokosh --ly 6 -v
+    trade local LAVE --trading --ly 4 -vv
+    trade local lave --ly 10 --black-market Y --shipyard
 
 ## BUY sub-command:
 
@@ -736,13 +671,13 @@ Finds stations that are selling a named list of items or ships.
 
 You can search for multiple items/categories, or multiple ships, but not both types in the same command.
 
-    trade.py buy
+    trade buy
         [-q | -v] [--supply N] [--limit N]
         [--near PLACE] [--ly N.NN] [--avoid PLACES]
         [--age N.NN]
-        [--pad-size SML?] [--black-market | --bm]
-        [--no-planet | --planetary YN?]
-        [--fleet-carrier YN?] [--odyssey YN?]
+        [--pad-size SML?] [--black-market YN? | --bm YN?]
+        [--planetary YN?]
+        [--fleet-carrier YN?] [--settlement YN?]
         [--one-stop | --price-sort | --units-sort]
         [--gt N] [--lt N] [--ls-max N]
         category|item [category|item ...]
@@ -772,9 +707,6 @@ You can search for multiple items/categories, or multiple ships, but not both ty
     -MD N.NN
       Limit results to data no older than the specified age.
 
-    --no-planet
-      Require stations to be in space.
-
     --planetary YN?
       Limit results to the specified planetary attribute.
 
@@ -782,13 +714,13 @@ You can search for multiple items/categories, or multiple ships, but not both ty
     --fc YN?
       Limit results to the specified fleet-carrier attribute.
 
-    --odyssey YN?
-    --od YN?
-      Limit results to the specified odyssey attribute.
+    --settlement YN?
+    --stl YN?
+      Limit results to the specified settlement attribute.
 
-    --black-market
-    --bm
-      Only consider stations known to have a black market.
+    --black-market YN?
+    --bm YN?
+      Limit results by black-market state.
 
     --pad-size SML?
     -p SML?
@@ -816,23 +748,23 @@ You can search for multiple items/categories, or multiple ships, but not both ty
 
 ### Examples:
 
-    trade.py buy --near achenar food
-    trade.py buy --near achenar foodcart
-    trade.py buy asp
-    trade.py buy --near achenar food,clothing,scrap --one-stop
-    trade.py buy --near achenar type6,type7 -1
+    trade buy --near achenar food
+    trade buy --near achenar foodcart
+    trade buy asp
+    trade buy --near achenar food,clothing,scrap --one-stop
+    trade buy --near achenar type6,type7 -1
 
 ## SELL sub-command:
 
 Looks for stations buying the specified item.
 
-    trade.py sell
+    trade sell
         [-q | -v] [--demand N] [--limit N]
         [--near PLACE] [--ly-per N] [--avoid PLACES]
         [--age N.NN]
-        [--pad-size SML?] [--black-market | --bm]
-        [--no-planet | --planetary YN?]
-        [--fleet-carrier YN?] [--odyssey YN?]
+        [--pad-size SML?] [--black-market YN? | --bm YN?]
+        [--planetary YN?]
+        [--fleet-carrier YN?] [--settlement YN?]
         [--lt N] [--gt N] [--price-sort]
         item
 
@@ -860,16 +792,13 @@ Looks for stations buying the specified item.
     -MD N.NN
       Limit results to data no older than the specified age.
 
-    --black-market
-    --bm
-      Only consider stations known to have a black market.
+    --black-market YN?
+    --bm YN?
+      Limit results by black-market state.
 
     --pad-size SML?
     -p SML?
       Limit results to stations that match one of the specified pad sizes.
-
-    --no-planet
-      Require stations to be in space.
 
     --planetary YN?
       Limit results to the specified planetary attribute.
@@ -878,9 +807,9 @@ Looks for stations buying the specified item.
     --fc YN?
       Limit results to the specified fleet-carrier attribute.
 
-    --odyssey YN?
-    --od YN?
-      Limit results to the specified odyssey attribute.
+    --settlement YN?
+    --stl YN?
+      Limit results to the specified settlement attribute.
 
     --lt credits
     --gt credits
@@ -892,22 +821,22 @@ Looks for stations buying the specified item.
 
 ### Examples:
 
-    trade.py sell gold
-    trade.py sell gold --near sol --ly-per 20
-    trade.py sell gold --near sol --ly-per 20 --price-sort
-    trade.py sell gold --black-market
+    trade sell gold
+    trade sell gold --near sol --ly-per 20
+    trade sell gold --near sol --ly-per 20 --price-sort
+    trade sell gold --black-market Y
 
 ## OLDDATA sub-command:
 
 Lists stations with the oldest known market data.
 
-    trade.py olddata
+    trade olddata
         [--limit N]
         [--near PLACE] [--ly N.NN] [--route]
         [--min-age N.NN]
         [--pad-size SML?]
-        [--no-planet | --planetary YN?]
-        [--fleet-carrier YN?] [--odyssey YN?]
+        [--planetary YN?]
+        [--fleet-carrier YN?] [--settlement YN?]
         [--ls-max N]
 
 ### Options:
@@ -933,9 +862,6 @@ Lists stations with the oldest known market data.
     -p SML?
       Limit results to stations matching one of the specified pad sizes.
 
-    --no-planet
-      Require stations to be in space.
-
     --planetary YN?
       Limit results to the specified planetary attribute.
 
@@ -943,20 +869,20 @@ Lists stations with the oldest known market data.
     --fc YN?
       Limit results to the specified fleet-carrier attribute.
 
-    --odyssey YN?
-    --od YN?
-      Limit results to the specified odyssey attribute.
+    --settlement YN?
+    --stl YN?
+      Limit results to the specified settlement attribute.
 
     --ls-max N
       Only consider stations up to this many ls from their star.
 
 ### Examples:
 
-    trade.py olddata
-    trade.py olddata --limit 50
-    trade.py olddata --near sol --ly 30
-    trade.py olddata --near sol --ly 30 --route
-    trade.py olddata --min-age 14
+    trade olddata
+    trade olddata --limit 50
+    trade olddata --near sol --ly 30
+    trade olddata --near sol --ly 30 --route
+    trade olddata --min-age 14
 
 ## EXPORT sub-command:
 
@@ -964,7 +890,7 @@ This command generates the CSV data files of the current database. By default it
 
 **CAUTION:** If you have changed any CSV file and did not rebuild the database first, those changes may be overwritten. Use the `buildcache` command first if you need to regenerate the database from CSV/SQL sources.
 
-    trade.py export [--path PATH] [--tables TABLE[,TABLE,…] | --all-tables] [--delete-empty]
+    trade export [--path PATH] [--tables TABLE[,TABLE,…] | --all-tables] [--delete-empty]
 
 ### Options:
 
@@ -984,49 +910,37 @@ This command generates the CSV data files of the current database. By default it
 
 ### Examples:
 
-    trade.py export --path misc
-    trade.py export -T System,Station
-    trade.py export --all-tables
+    trade export --path misc
+    trade export -T System,Station
+    trade export --all-tables
 
-## RARES sub-command:
+## Rare goods:
 
-Looks for known rare items within range of a specified system.
+Rare goods are found with the `buy` command and its `--rare` switch.
 
-Note that the real command name is `rares`.
-
-    trade.py rares <system> [--ly N.NN] [--limit N] [--price-sort] [--reverse]
+    trade buy --rare [ITEM[,ITEM...]] [--near SYSTEM] [--ly N.NN] [--limit N]
 
 ### Options:
 
-     <system>
-       System to center the search on.
+     --rare
+       Limit results to rare commodities.
+
+     ITEM[,ITEM...]
+       Optional item/category names to limit the search. Omit to list rare
+       commodities found in live market data.
+
+     --near SYSTEM
+       System or station to center the search on.
 
      --ly N.NN
-       DEFAULT: 180
-       Maximum distance to search from the center system.
-       `--ly 0` disables the range limit.
+       Search range from `--near`.
 
      --limit N
        Maximum number of results to show.
 
-     --reverse
-     -r
-       Reverse the result order.
-
-     --away N.NN
-     --from SYSTEM1 --from SYSTEM2 … --from SYSTEMN
-       Limits results to systems that are at least a given distance away
-       from one or more additional systems.
-       e.g.
-         trade.py rares --ly 160 sol -r --away 140 --from lave
-         trade.py rares --ly 160 sol -r --away 140 --from lave --from xihe
-
      --pad-size SML?
      -p SML?
        Limit results to stations that match one of the specified pad sizes.
-
-     --no-planet
-       Require stations to be in space.
 
      --planetary YN?
        Limit results to the specified planetary attribute.
@@ -1035,20 +949,16 @@ Note that the real command name is `rares`.
      --fc YN?
        Limit results to the specified fleet-carrier attribute.
 
-     --odyssey YN?
-     --od YN?
-       Limit results to the specified odyssey attribute.
-
-     --legal
-     --illegal
-       Only list items known to be legal or illegal.
+     --settlement YN?
+     --stl YN?
+       Limit results to the specified settlement attribute.
 
      --price-sort
      -P
-       Sort by price rather than proximity.
+       When using `--near`, sort by price rather than proximity.
 
 ### Examples:
 
-    trade.py rares sol --ly 10
-    trade.py rares neto --ly 50 --price-sort --limit 5
-    trade.py rares bast --ly 180 -r --limit 4
+    trade buy --rare --near lave --ly 180
+    trade buy --rare --near neto --ly 50 --price-sort --limit 5
+    trade buy --rare lavian --near lave --ly 180

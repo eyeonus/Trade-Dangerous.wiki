@@ -24,7 +24,7 @@ tradegui
 
 `tradegui` is the graphical interface.
 
-If you installed TD from source rather than with `pip`, your launcher may instead be `trade.py`, or `python trade.py`, but this guide assumes the normal installed commands.
+If you installed TD with `pip`, use `trade` for the command line and `tradegui` for the GUI. `python trade.py` is only for running directly from a cloned source checkout; this guide assumes the normal installed commands.
 
 If you have not installed TD yet, start with the [Setup Guide](https://github.com/eyeonus/Trade-Dangerous/wiki/Setup-Guide).
 
@@ -218,12 +218,6 @@ A simple example looks like this:
 trade run --from "Mokosh/Bethe Station" --credits 20000 --capacity 16 --ly-per 8.56
 ```
 
-or, if you like abbreviations:
-
-```bash
-trade run --fr mok/beth --cr 20000 --cap 16 --ly 8.56
-```
-
 This asks TD to calculate the best trade run it can find given:
 
 - your starting point
@@ -234,8 +228,8 @@ This asks TD to calculate the best trade run it can find given:
 You can add `-v`, `-vv`, and so on for more detail:
 
 ```bash
-trade run --fr mok/beth --cr 20000 --cap 16 --ly 8.56 -v
-trade run --fr mok/beth --cr 20000 --cap 16 --ly 8.56 -vvv
+trade run --from mok/beth --credits 20000 --capacity 16 --ly-per 8.56 -v
+trade run --from mok/beth --credits 20000 --capacity 16 --ly-per 8.56 -vvv
 ```
 
 The more detail you ask for, the more TD will tell you about the route, cargo, and profit calculations.
@@ -277,12 +271,12 @@ Once you have data, the other commands most people use regularly are:
 
 - `trade buy`
 - `trade sell`
-- `trade trade`
+- `trade direct`
 - `trade market`
 - `trade local`
 - `trade nav`
 - `trade olddata`
-- `trade rares`
+- `trade buy --rare`
 
 Again, see [Command Line Options](https://github.com/eyeonus/Trade-Dangerous/wiki/Command-Line-Options) for the full current option details.
 
@@ -373,9 +367,8 @@ Each line corresponds to one position on the command line.
 So this:
 
 ```text
---empty-ly
-30
---ly=20
+--ly-per
+20
 ```
 
 is equivalent to passing those arguments directly.
@@ -399,16 +392,15 @@ If that file exists, its options are read at the start of the command line.
 So if `.tdrc_nav` contains:
 
 ```text
---empty-ly
-30
---ly=20
+--ly-per
+20
 -v
 ```
 
 and you then run:
 
 ```bash
-trade nav sol waruts -vv --ly=21
+trade nav sol waruts -vv --ly-per=21
 ```
 
 TD behaves as though you had typed all of it together.
@@ -442,13 +434,7 @@ and you can still bulk-import them using `edmc_batch` if you specifically want t
 
 See [Plugin Options](https://github.com/eyeonus/Trade-Dangerous/wiki/Plugin-Options#edmc_batch).
 
-## What not to do
-
-Older copies of the docs talk about the `update` command and its GUI/text-editor workflows.
-
-That command is now deprecated and should not be treated as the normal way to maintain TD data.
-
-Use supported imports instead.
+For notes on moving older examples and scripts to the current command surface, see [v12 to v13 Transition Notes](V12-to-V13-Transition).
 
 # Programming
 
@@ -456,10 +442,8 @@ TradeDangerous is organized into modules and is still usable from Python.
 
 Some of the most important top-level objects are:
 
-- `TradeDB`
 - `TradeORM`
 - `TradeEnv`
-- `TradeCalc`
 - `TradeException`
 
 Minimal example:
@@ -468,27 +452,16 @@ Minimal example:
 import tradedangerous as td
 
 tdenv = td.TradeEnv()
-tdb = td.TradeDB(tdenv=tdenv)
+tdb = td.TradeORM(tdenv=tdenv)
 ```
 
-That gives you the classic TD database object.
-
-If you want the ORM-backed interface instead:
-
-```python
-import tradedangerous as td
-
-tdenv = td.TradeEnv()
-tdo = td.TradeORM(tdenv=tdenv)
-```
+That gives you the current ORM-backed database object.
 
 A few useful notes:
 
 - `TradeEnv` carries environment/config/debug/detail settings
-- `TradeDB` is the traditional TD database interface
-- `TradeORM` is the ORM-backed database interface
-- `TradeCalc` contains the trade run calculation logic
+- `TradeORM` is the current database and resolver interface
 
-If you do not need trade data immediately, be aware that loading everything can take time.
+If you do not need trade data immediately, avoid opening a database handle until you need it.
 
 The codebase is a lot more structured now than in the older documentation, so if you are programming against TD, the current source is the real reference.

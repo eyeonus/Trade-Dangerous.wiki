@@ -4,7 +4,29 @@ There are two sides to this database (db): A human readable form, ".prices" and 
 
 # Flow #
 
-The database is populated through ".prices" files. The flow is as follows:
+The current recommended path is to populate the database through import plugins such as `eddblink` or `spansh`. The older ".prices" format is still described below because some commanders still maintain local files.
+
+For normal data updates:
+
+```
+trade import -P eddblink
+```
+
+For a clean rebuild:
+
+```
+trade import -P eddblink -O clean,skipvend
+```
+
+For a Spansh import:
+
+```
+trade import -P spansh
+```
+
+# .prices flow #
+
+When using ".prices" files, the flow is as follows:
 
 . User supplies ".prices" data,
 . TradeDangerous reads ".prices" data,
@@ -13,7 +35,7 @@ The database is populated through ".prices" files. The flow is as follows:
 
 You can supply .prices data several ways:
 
-1. Use the "trade.py update" sub-command (see trade.py update -h for more help),
+1. Import a `.prices` file with `trade import <file.prices>`,
 2. Hand-edit the "data/TradeDangerous.prices" file (caution advised),
 3. Download a TradeDangerous.prices file from another user and copy to your data/ directory.
 
@@ -59,7 +81,7 @@ There are number of additional fields that are not included by default:
 * Supply (demand / stock)
 * Timestamp (when the data was recorded)
 
-These are stored in the TradeDangerous.prices file but can also be accessed by using the "--supply" and "--timestamp" arguments to the "update" sub-command.
+These are stored in the TradeDangerous.prices file and can be supplied directly in the `.prices` data.
 
 ```
 #!text

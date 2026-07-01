@@ -191,7 +191,7 @@ For a fuller refresh, we normally recommend skipping the vendor tables unless yo
 trade import -P eddblink -O all,skipvend
 ```
 
-`skipvend` avoids rebuilding the ShipVendor and UpgradeVendor tables, which take a long time and are not needed by most users.
+`skipvend` avoids rebuilding the ShipVendor table, which can take a long time and is not needed by most users.
 
 If you specifically want vendor data, leave out `skipvend`:
 
