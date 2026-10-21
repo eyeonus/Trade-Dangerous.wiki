@@ -274,6 +274,18 @@ On Mac or Linux, install Python 3.12 or newer using your preferred package manag
 python3 -m pip install --upgrade tradedangerous
 ```
 
+### Linux GUI users
+
+Trade Dangerous uses NiceGUI with pywebview for its graphical interface. On Linux, pywebview requires an additional native window backend, either Qt or GTK.
+
+To install the Qt dependencies, run:
+
+```bash
+python3 -m pip install "pywebview[qt]"
+```
+
+This is only necessary for the native GUI (`tradegui`). The command-line interface (`trade`) and browser mode (`tradegui --browser`) do not require these additional dependencies.
+
 You then run TD with:
 
 ```bash
@@ -286,7 +298,7 @@ or:
 tradegui
 ```
 
-If you are unsure what you are doing, do not replace your system Python. Install a separate Python version for your own use.
+If you are unsure what you are doing, do not replace your system Python. Install a separate Python version for your own use, or use a venv, pipx or uv.
 
 # Virtual Environment Stuff
 
